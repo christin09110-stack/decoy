@@ -73,4 +73,5 @@ PASS if ≥ 12 decoys survive the hand check and ≥ 24 controls are drawn. Othe
 
 ## Deviations
 
-(none yet)
+None adopted. After the frozen result (11 decoys, 19 controls: FAIL), a variant with file count on non-test
+source files was computed for information only (`library/alt/`, described in LIBRARY.md). It is not the result.

@@ -1,0 +1,110 @@
+{"decoy": 9984, "sha": "5dc94b1ff4fc580c240def5bd65daef3840041e0", "ok": false, "why": "25/36 lines of StreamsPartitionAssignor.java no longer blame to C"}
+{"decoy": 9984, "sha": "baea94d9264b87d777f67afcc1e161fb51ac57ec", "ok": false, "why": "no non-trivial added source line"}
+{"decoy": 9984, "sha": "a08e0cfe652dc93cbed07a8912a460d85c579dd8", "ok": false, "why": "19/23 lines of WordCountProcessorDemo.java no longer blame to C"}
+{"decoy": 9984, "sha": "aedb53a4e6313398ed9626fbd2fbd7106e2ce94e", "ok": false, "why": "33/40 lines of KafkaStreams.java no longer blame to C"}
+{"decoy": 9984, "sha": "f4272fd5d38fdc3145f9b0a78f4ab7f0692aecd5", "ok": false, "why": "11/11 lines of KStreamImplJoin.java no longer blame to C"}
+{"decoy": 9984, "sha": "da3f8752561192f3bee24a543b09a5e72f94633d", "ok": false, "why": "1/1 lines of StreamThread.java no longer blame to C"}
+{"decoy": 9984, "sha": "db8f66ae36c9964f096d8f7fca37e09d4c6da1f4", "ok": false, "why": "6/19 lines of AbstractTransactionBuffer.java no longer blame to C"}
+{"decoy": 9984, "sha": "0349f2310c0b8bc94cda673ac66dba1012d2dba6", "ok": false, "why": "streams/src/main/java/org/apache/kafka/streams/processor/internals/PendingUpdateAction.java absent at HEAD"}
+{"decoy": 9984, "sha": "e422a67d3f0a30335a68e50df69690819dd9f511", "ok": false, "why": "48/53 lines of TaskExecutor.java no longer blame to C"}
+{"decoy": 9984, "sha": "53629a28ac6b7d13d2096a0c0b753af736919ff5", "ok": true, "why": "58 lines all blame to C"}
+{"decoy": 9984, "sha": "8e18e49674356f976e9b89fab4df3997faa03f43", "ok": false, "why": "7/32 lines of StoreChangelogReader.java no longer blame to C"}
+{"decoy": 9984, "sha": "9fdd87715ed1c725e268caa14d8415d4f1428ebc", "ok": false, "why": "6/17 lines of HighAvailabilityTaskAssignor.java no longer blame to C"}
+{"decoy": 9984, "sha": "309e0f986e97be966c797f7729eb1e94ef5400a9", "ok": false, "why": "41/45 lines of DefaultStateUpdater.java no longer blame to C"}
+{"decoy": 9984, "sha": "cec5f377b59443a52ed1895d4e76e6f31cd46d66", "ok": false, "why": "11/34 lines of StreamThread.java no longer blame to C"}
+{"decoy": 9984, "sha": "7d9b9847f184ec72c4c80c046edc408789dcc066", "ok": false, "why": "1/22 lines of CorruptedRecord.java no longer blame to C"}
+{"decoy": 9984, "sha": "286bae4251fcea47de58a3e4b77e337201c5b64d", "ok": false, "why": "55/75 lines of DefaultStateUpdater.java no longer blame to C"}
+{"decoy": 9984, "sha": "5316f436d766364b61e4845c5f5f92648539c38d", "ok": false, "why": "1/45 lines of StreamThread.java no longer blame to C"}
+{"decoy": 9984, "sha": "c48c50d3e806f2d0dedbff7570ed11687799dd41", "ok": false, "why": "15/30 lines of DefaultStateUpdater.java no longer blame to C"}
+{"decoy": 9984, "sha": "cda5da9b65f78b51cdfe5371f712a0d392dbdb4d", "ok": false, "why": "11/30 lines of StreamsConfig.java no longer blame to C"}
+{"decoy": 9984, "sha": "fe9847dd4a5671c9821e4e3d04823dd1b47fa069", "ok": true, "why": "21 lines all blame to C"}
+{"decoy": 10921, "sha": "bbe170af701609180387ad4abbfaa2712936266d", "ok": false, "why": "10/17 lines of TaskId.java no longer blame to C"}
+{"decoy": 10921, "sha": "e31a53a2cdee2ad8a1f71c9e8c9f1cab64393df9", "ok": false, "why": "5/6 lines of KafkaProducer.java no longer blame to C"}
+{"decoy": 10921, "sha": "6a5992a814364a41ce7ad34aa6b27cc44d0eb78c", "ok": false, "why": "6/19 lines of InternalTopicManager.java no longer blame to C"}
+{"decoy": 10921, "sha": "01967e48a279e83f836dca557b9e503b73c17106", "ok": true, "why": "23 lines all blame to C"}
+{"decoy": 10921, "sha": "12a1e68aeb2d1e38c06d92c957dabc239e2252d5", "ok": false, "why": "no non-trivial added source line"}
+{"decoy": 10921, "sha": "5eed91d544d29d73147ccbd593d3f4a39b245b0c", "ok": false, "why": "1/8 lines of StreamTask.java no longer blame to C"}
+{"decoy": 10921, "sha": "39400c46ac42518374aefdbd42ea57b6795d5a7c", "ok": false, "why": "11/18 lines of KStreamSessionWindowAggregate.java no longer blame to C"}
+{"decoy": 10921, "sha": "85c43e49e31ba5abcccb57ebfb56377c2636806a", "ok": false, "why": "3/10 lines of TaskManager.java no longer blame to C"}
+{"decoy": 10921, "sha": "e7f6c1e1a7590244cca88622c9e1f6b3545b1dc1", "ok": false, "why": "14/17 lines of RecordCollectorImpl.java no longer blame to C"}
+{"decoy": 10921, "sha": "a48123e2a334702c30487a3d87025d807f9ade9f", "ok": false, "why": "1/2 lines of HeadersSerializer.java no longer blame to C"}
+{"decoy": 10921, "sha": "4deb80676e66311dc919f97dad1cac6131267885", "ok": false, "why": "1/17 lines of KStreamImpl.java no longer blame to C"}
+{"decoy": 10921, "sha": "acea35ddf386deabb13be2155d2de8b2ed4185e5", "ok": true, "why": "20 lines all blame to C"}
+{"decoy": 11151, "sha": "e9c5a3995abcf5ddda16ff4ae4ad19be97035e9a", "ok": false, "why": "no non-trivial added source line"}
+{"decoy": 11151, "sha": "d949f1094e2dc270ecbdd7b84aa8470690c697e4", "ok": false, "why": "2/7 lines of CogroupedKStream.scala no longer blame to C"}
+{"decoy": 11151, "sha": "3a42baa260d4e39b82843d5458b56c1c4026abf7", "ok": false, "why": "8/11 lines of InternalTopologyBuilder.java no longer blame to C"}
+{"decoy": 11151, "sha": "3eff8d39f144644eea31687cf36c8e181fb6405e", "ok": false, "why": "10/10 lines of TaskManager.java no longer blame to C"}
+{"decoy": 11151, "sha": "9078451e37a5e8bc8cd0c9865837fe5379e8f2d0", "ok": false, "why": "1/14 lines of KafkaStreams.java no longer blame to C"}
+{"decoy": 11151, "sha": "f75efb96fae99a22eb54b5d0ef4e23b28fe8cd2d", "ok": false, "why": "8/14 lines of StreamTask.java no longer blame to C"}
+{"decoy": 11151, "sha": "d5eb3c10ecd394015336868f948348c62c0e4e77", "ok": false, "why": "17/22 lines of StreamsMetadataState.java no longer blame to C"}
+{"decoy": 11151, "sha": "769882d9100cccf82fbccd4398a1d7f0a2d80f9d", "ok": true, "why": "10 lines all blame to C"}
+{"decoy": 11151, "sha": "844c1259a9e2ea9caf2635213c4c0a144f6b758f", "ok": false, "why": "10/19 lines of OrderedBytes.java no longer blame to C"}
+{"decoy": 11151, "sha": "872b44455c76affc80837b2ef8971753803edc86", "ok": false, "why": "no non-trivial added source line"}
+{"decoy": 11151, "sha": "9ef52dd2dba51f01f856560132056ebe4bacd51a", "ok": false, "why": "5/5 lines of KTableSource.java no longer blame to C"}
+{"decoy": 11151, "sha": "fb77da941ac2a34513cf2cd5d11137ba9b275575", "ok": false, "why": "1/12 lines of RocksDBGenericOptionsToDbOptionsColumnFamilyOptionsAdapter.java no longer blame to C"}
+{"decoy": 11151, "sha": "aa0f450dada9ac47c5e9874c44eba801051ed899", "ok": true, "why": "1 lines all blame to C"}
+{"decoy": 13592, "sha": "7d61d4505a16f09b85f5eb37adeff9c3534ec02c", "ok": false, "why": "4/6 lines of KTableKTableJoinNode.java no longer blame to C"}
+{"decoy": 13592, "sha": "ee036ed9effe6d38ee737e9360d3dd256a74fa9f", "ok": true, "why": "21 lines all blame to C"}
+{"decoy": 13592, "sha": "bbdf6de88a00a8836f6b278a8affd7bc53d2a748", "ok": false, "why": "10/11 lines of RangeQuery.java no longer blame to C"}
+{"decoy": 13592, "sha": "05c329e61fbfddc1f972403fbec0a24c45d4e173", "ok": false, "why": "5/13 lines of TaskManager.java no longer blame to C"}
+{"decoy": 13592, "sha": "788793dee6fa5d7ba5cb7d756b72c7d043dc8789", "ok": false, "why": "1/3 lines of StateRestoreListener.java no longer blame to C"}
+{"decoy": 13592, "sha": "36a2f7bfd0827158b085a6a12b61cfc1a54b4c1a", "ok": true, "why": "15 lines all blame to C"}
+{"decoy": 13591, "sha": "4f34ce1b49199c151795551876c61fec48627c47", "ok": true, "why": "45 lines all blame to C"}
+{"decoy": 13591, "sha": "5e17dabbc8e7ae1136857d7f4b34336a4f4ad140", "ok": false, "why": "clients/src/main/java/org/apache/kafka/clients/consumer/internals/MembershipManagerImpl.java absent at HEAD"}
+{"decoy": 13591, "sha": "6e44a3f12d753d10881ba9dc5e93205486e3981c", "ok": false, "why": "7/21 lines of ConsumerConfig.java no longer blame to C"}
+{"decoy": 13591, "sha": "c5240c0390892fe9ecbe5285185c370e7be8b2aa", "ok": false, "why": "1/7 lines of Sender.java no longer blame to C"}
+{"decoy": 13591, "sha": "e63f23718fdec514582fe1107536c1d2bacf72a1", "ok": false, "why": "54/57 lines of AsyncKafkaConsumer.java no longer blame to C"}
+{"decoy": 13591, "sha": "0cf227dd4f774e4d3942b3fb87e3f2e13dc8c297", "ok": false, "why": "20/40 lines of AsyncKafkaConsumer.java no longer blame to C"}
+{"decoy": 13591, "sha": "497ddde45eb00dd4ed9455432cc9bf58f70c4893", "ok": true, "why": "86 lines all blame to C"}
+{"decoy": 14115, "sha": "969bc7749ccf3c2df352c8b9579fa820682f8722", "ok": false, "why": "core/src/main/scala/kafka/server/KafkaServer.scala absent at HEAD"}
+{"decoy": 14115, "sha": "b24ccd65b7ae9585de19a9cc1b2bf6a10a542cd8", "ok": false, "why": "9/9 lines of QuorumController.java no longer blame to C"}
+{"decoy": 14115, "sha": "32576f61ce8ef36f4ab265e66815fbd45a158cc5", "ok": false, "why": "2/14 lines of BrokerHeartbeatManager.java no longer blame to C"}
+{"decoy": 14115, "sha": "43db8ac86ac3e609d9e2a993444b8f1b22f7693b", "ok": false, "why": "metadata/src/main/java/org/apache/kafka/controller/StripedReplicaPlacer.java absent at HEAD"}
+{"decoy": 14115, "sha": "ead66451230f71fc85f8b5142e4d5d88dbcfcb68", "ok": false, "why": "1/1 lines of QuorumController.java no longer blame to C"}
+{"decoy": 14115, "sha": "ef65b6e566ef69b2f9b58038c98a5993563d7a68", "ok": false, "why": "3/21 lines of ConfigurationControlManager.java no longer blame to C"}
+{"decoy": 14115, "sha": "0cb1d614136f92529aa2be4958f5c51f277f98da", "ok": false, "why": "3/17 lines of BrokerHeartbeatManager.java no longer blame to C"}
+{"decoy": 14115, "sha": "0ff55c316aab9b54adcb1cfc4d3d3dbedc279270", "ok": false, "why": "6/8 lines of ReplicationControlManager.java no longer blame to C"}
+{"decoy": 14115, "sha": "130bf1054b037d3fbc941dbf9e6d1276a8edfbad", "ok": true, "why": "6 lines all blame to C"}
+{"decoy": 14115, "sha": "22b89b64131c1bd19d68ec8dc78a45ecefcda7c6", "ok": false, "why": "1/17 lines of BootstrapMetadata.java no longer blame to C"}
+{"decoy": 14115, "sha": "ec151c82783f75de3ee755c80ba9ccfbe338c512", "ok": false, "why": "metadata/src/main/java/org/apache/kafka/metadata/migration/KRaftMigrationDriver.java absent at HEAD"}
+{"decoy": 14115, "sha": "54b88f672172f0fe5cc22051e03ff9ff6c8e44d8", "ok": false, "why": "5/14 lines of FeaturesPublisher.java no longer blame to C"}
+{"decoy": 14115, "sha": "7dc17908de540b461b67b71652cef652adc488b0", "ok": false, "why": "36/36 lines of QuorumController.java no longer blame to C"}
+{"decoy": 14115, "sha": "04a77120c9cdc5e752363825df296230da203900", "ok": false, "why": "1/3 lines of PartitionChangeBuilder.java no longer blame to C"}
+{"decoy": 14115, "sha": "2e5cd0b4765bc79bb7b1a29e422e8b3ecc3db6b2", "ok": false, "why": "no non-trivial added source line"}
+{"decoy": 14149, "sha": "bbdf6de88a00a8836f6b278a8affd7bc53d2a748", "ok": false, "why": "10/11 lines of RangeQuery.java no longer blame to C"}
+{"decoy": 14149, "sha": "b903d786ba8b5a7a29d0c41796a9846104bee296", "ok": false, "why": "2/2 lines of RocksDBTimestampedStore.java no longer blame to C"}
+{"decoy": 14149, "sha": "b8d8fcdd6295af1f8de1531772353dbaa2c7b0a6", "ok": false, "why": "1/3 lines of ProductionExceptionHandler.java no longer blame to C"}
+{"decoy": 14149, "sha": "bbd75b80cef2e9ec5413486228bc531725e2fc79", "ok": false, "why": "11/32 lines of Graph.java no longer blame to C"}
+{"decoy": 14149, "sha": "f1eb260fea75de9b861a35678e8c8233fb948e1a", "ok": false, "why": "10/36 lines of ChangedDeserializer.java no longer blame to C"}
+{"decoy": 14149, "sha": "16dc983ad67767ee8debd125a3f8b150a91c7acf", "ok": false, "why": "1/1 lines of TaskExecutionMetadata.java no longer blame to C"}
+{"decoy": 14149, "sha": "1560c5bd7e556ca6c0f49934b5ad3542ed6208fb", "ok": false, "why": "4/18 lines of RocksDBVersionedStore.java no longer blame to C"}
+{"decoy": 14149, "sha": "6f18f6f33561a91990ed693e54692f02d1bb974a", "ok": true, "why": "2 lines all blame to C"}
+{"decoy": 14149, "sha": "add4ca6c7f1b289477aa7d6e918f5d22b78088fe", "ok": false, "why": "17/24 lines of TaskManager.java no longer blame to C"}
+{"decoy": 14149, "sha": "44c6e956ed3e95ef416abb4dc4b6d5bb8ee42cdb", "ok": true, "why": "27 lines all blame to C"}
+{"decoy": 16048, "sha": "8950ed10a7a869488d7f73821f619608caa11819", "ok": false, "why": "2/3 lines of ClientTelemetryReporter.java no longer blame to C"}
+{"decoy": 16048, "sha": "7ac50a86113c9a489667451eecf61b6ab80870db", "ok": false, "why": "clients/src/main/java/org/apache/kafka/clients/consumer/internals/HeartbeatRequestManager.java absent at HEAD"}
+{"decoy": 16048, "sha": "43c635f3a48fcb16dd34eac16def379141912e77", "ok": false, "why": "no non-trivial added source line"}
+{"decoy": 16048, "sha": "c18463ec2d723e46c5b4e4d71d712c1c86f0e893", "ok": true, "why": "3 lines all blame to C"}
+{"decoy": 16048, "sha": "1442862bbd7195b4dde76f9076cf94fcd500d3b9", "ok": true, "why": "2 lines all blame to C"}
+{"decoy": 16217, "sha": "dd80a90dc4652dbed6e96fad7372a28e3f24ba4b", "ok": false, "why": "1/15 lines of CommitRequestManager.java no longer blame to C"}
+{"decoy": 16217, "sha": "2f9b23625917fed841a176a73bbbc02bfa330a2d", "ok": true, "why": "7 lines all blame to C"}
+{"decoy": 16217, "sha": "5cd6944eaac074a0acbddf247f9c794f8d488da1", "ok": false, "why": "10/10 lines of AsyncKafkaConsumer.java no longer blame to C"}
+{"decoy": 16217, "sha": "82844c01d8e0111e9d0eb5cb37293e3b248b147b", "ok": false, "why": "clients/src/main/java/org/apache/kafka/clients/consumer/internals/HeartbeatRequestManager.java absent at HEAD"}
+{"decoy": 16217, "sha": "0ba6f3212d8ed16fa2aa5db0befab0459cb2d778", "ok": false, "why": "no non-trivial added source line"}
+{"decoy": 16217, "sha": "bf49fb23329a12393bf94c60df61fcd4e4d798d0", "ok": false, "why": "7/7 lines of AbstractFetch.java no longer blame to C"}
+{"decoy": 16217, "sha": "8e1516f88b88b2c815ccbca074af5a5c2d14b5c9", "ok": false, "why": "clients/src/main/java/org/apache/kafka/clients/consumer/internals/MembershipManagerImpl.java absent at HEAD"}
+{"decoy": 16217, "sha": "ebeef4eb64a36d46565629d2a370eeb1635a7293", "ok": false, "why": "clients/src/main/java/org/apache/kafka/clients/consumer/internals/SubscriptionState.java absent at HEAD"}
+{"decoy": 16217, "sha": "75bcb9eb42fb305bce0eecd4dda265f935cbd108", "ok": true, "why": "14 lines all blame to C"}
+{"decoy": 17192, "sha": "084fcbd3275ffd22ec0e1841b54de87d986afe0c", "ok": false, "why": "core/src/main/scala/kafka/server/ApiVersionManager.scala absent at HEAD"}
+{"decoy": 17192, "sha": "485d36d3b3c151b3a414508d208896b1e9153942", "ok": false, "why": "core/src/main/scala/kafka/coordinator/group/GroupCoordinator.scala absent at HEAD"}
+{"decoy": 17192, "sha": "9f67ee3a9dc725b78f821633b7ddd47c042750c0", "ok": true, "why": "4 lines all blame to C"}
+{"decoy": 17192, "sha": "f9169b7d3a91fbb229517ba0a19d10edd23233c8", "ok": false, "why": "core/src/main/scala/kafka/coordinator/group/GroupCoordinator.scala absent at HEAD"}
+{"decoy": 17192, "sha": "7e46087570d70f42b85fa6f0e23d3b2441591eb4", "ok": false, "why": "core/src/main/scala/kafka/server/BrokerLifecycleManager.scala absent at HEAD"}
+{"decoy": 17192, "sha": "ceab1fe658eff6345dd0520d515d11411b0b8087", "ok": false, "why": "core/src/main/java/kafka/server/MetadataVersionConfigValidator.java absent at HEAD"}
+{"decoy": 17192, "sha": "3208c5f487b6c7279499167580a8e175a790bcf6", "ok": false, "why": "core/src/main/scala/kafka/controller/PartitionStateMachine.scala absent at HEAD"}
+{"decoy": 17192, "sha": "c00c576b65bef373c39692999fc5c083f8939415", "ok": false, "why": "no non-trivial added source line"}
+{"decoy": 17192, "sha": "217f45ed554b34d5221e1dd3db76e4be892661cf", "ok": false, "why": "core/src/main/scala/kafka/zk/AdminZkClient.scala absent at HEAD"}
+{"decoy": 17192, "sha": "32dedbdb556d89401f9f16846eb6f6d57fe0e8cd", "ok": false, "why": "core/src/main/scala/kafka/server/DelayedRemoteFetch.scala absent at HEAD"}
+{"decoy": 17192, "sha": "ae6725740651cc76280840af3a657f9bb9522e37", "ok": true, "why": "1 lines all blame to C"}
+{"decoy": 17684, "sha": "0ce87e7236493ca77cea4f4bd63b1ed9f8d6f0c9", "ok": false, "why": "1/19 lines of MetadataSchemaCheckerTool.java no longer blame to C"}
+{"decoy": 17684, "sha": "e5335bcb58f0892d8cd6222fc14d6458922a6c2e", "ok": false, "why": "15/23 lines of MessageGenerator.java no longer blame to C"}

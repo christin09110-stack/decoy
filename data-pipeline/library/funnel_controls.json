@@ -1,0 +1,78 @@
+{
+ "trunk (#NNNNN) single-parent non-revert commits since 2019": 12821,
+ "not a B in selected.jsonl, not a decoy": 12701,
+ "size/module/files candidates (sum over decoys)": 782,
+ "blamed": 110,
+ "blame_fail": 91,
+ "referenced_later": 3,
+ "controls drawn": 19,
+ "era-matched (within 183 days)": 11,
+ "per decoy": {
+  "9984": {
+   "band": 38,
+   "era_band": 6,
+   "blamed": 20,
+   "got": 2
+  },
+  "10921": {
+   "band": 64,
+   "era_band": 5,
+   "blamed": 12,
+   "got": 2
+  },
+  "11151": {
+   "band": 93,
+   "era_band": 13,
+   "blamed": 13,
+   "got": 2
+  },
+  "13592": {
+   "band": 77,
+   "era_band": 8,
+   "blamed": 6,
+   "got": 2
+  },
+  "13591": {
+   "band": 55,
+   "era_band": 7,
+   "blamed": 7,
+   "got": 2
+  },
+  "14115": {
+   "band": 15,
+   "era_band": 3,
+   "blamed": 15,
+   "got": 1
+  },
+  "14149": {
+   "band": 88,
+   "era_band": 7,
+   "blamed": 10,
+   "got": 2
+  },
+  "16048": {
+   "band": 181,
+   "era_band": 27,
+   "blamed": 5,
+   "got": 2
+  },
+  "16217": {
+   "band": 128,
+   "era_band": 24,
+   "blamed": 9,
+   "got": 2
+  },
+  "17192": {
+   "band": 41,
+   "era_band": 9,
+   "blamed": 11,
+   "got": 2
+  },
+  "17684": {
+   "band": 2,
+   "era_band": 1,
+   "blamed": 2,
+   "got": 0
+  }
+ }
+}

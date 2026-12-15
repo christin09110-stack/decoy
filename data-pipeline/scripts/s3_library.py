@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DP = os.path.dirname(HERE)
 RES = os.path.join(DP, "..", "..", "research", "decoy", "data")
 REPO = os.path.join(DP, "raw", "kafka.git")
-LIB = os.path.join(DP, "library")
+LIB = os.environ.get("S3_LIB", os.path.join(DP, "library"))  # S3_LIB=library/alt for the non-frozen variant
 CACHE = os.path.join(DP, "raw", "blame_cache")
 os.makedirs(CACHE, exist_ok=True)
 SEED = 20261216
@@ -114,7 +114,7 @@ def stage_decoys():
                       "broken": [{"path": b["path_in_B"], "line": b["orig_line"], "text": b["text"].strip()}
                                  for b in r["broken"]]})
     n_all = sum(1 for c in cands if c["files_all"] <= 5)
-    basis = "all" if n_all >= 12 else "src"
+    basis = os.environ.get("S3_FORCE_BASIS") or ("all" if n_all >= 12 else "src")
     out = [c for c in cands if c["files_" + basis] <= 5]
     funnel[f"4 file count ({basis}) <=5"] = len(out)
     funnel["(for reference) file count (all) <=5"] = n_all
@@ -168,6 +168,8 @@ def stage_controls():
     cand = json.load(open(os.path.join(LIB, "decoy_candidates.json")))
     basis = cand["basis"]
     hand = json.load(open(os.path.join(LIB, "hand_check.json")))
+    if os.environ.get("S3_LIB"):  # variant: frozen hand calls plus the extra ones made for the variant
+        hand = {**json.load(open(os.path.join(DP, "library", "hand_check.json"))), **hand}
     decoys = [c for c in cand["candidates"] if hand[str(c["pr"])]["pass"]]
     for d in decoys:
         d["hand_check"] = hand[str(d["pr"])]["note"]

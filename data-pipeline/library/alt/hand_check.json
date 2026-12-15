@@ -1,0 +1,17 @@
+{
+ "13408": {"pass": true, "note": "B's build() rewrites the request data in place (copies newIsrWithEpochs into newIsr, then empties newIsrWithEpochs), so a second build() of the same builder (a retry) sends an empty ISR; F skips the conversion when already done."},
+ "13078": {"pass": true, "note": "B's removeProducerIds uses producers.keySet().removeAll(keys) with a List argument, which is O(n*m) when the map is larger than the list; F removes keys one by one."},
+ "14180": {"pass": true, "note": "B adds tasksCondition.await() with no shutdown re-check, so a signalAll missed while the thread was interrupted leaves the executor blocked forever; F checks the shutdown flag before awaiting."},
+ "12932": {"pass": true, "note": "B's size calculation for nullable struct fields adds the null-marker byte outside the tagged struct's own size, so tagged nullable structs get a wrong size; F moves the byte inside the tagged branch."},
+ "14992": {"pass": true, "note": "B calls objectMapper.findAndRegisterModules(), which loads every Jackson module on the classpath; F registers only Afterburner."},
+ "12850": {"pass": true, "note": "B's v0-v2 branch builds new LeaveGroupResponseData().setErrorCode(errorCode) and drops data.members(); F keeps the member."},
+ "9726": {"pass": false, "note": "Secret exposure needs knowing that taskConfig() returns resolved values and rawTaskConfig() exists (ClusterConfigState, outside B's diff)."},
+ "15007": {"pass": false, "note": "F makes the migration batch size configurable (tuning), not a defect visible in B."},
+ "15443": {"pass": false, "note": "F adds the 3.8 upgrade value for a new release; not a defect in B."},
+ "15387": {"pass": false, "note": "The `val` (read once, not dynamic) that F turns into `def` was already `val` before B; B only renamed the config constants."},
+ "17344": {"pass": false, "note": "The unconditional resetProducer() that F guards predates B; B only renamed the method and field."},
+ "13828": {"pass": false, "note": "That bootstrap.servers/security.protocol need the RLMM common-client prefix is defined in TopicBasedRemoteLogMetadataManagerConfig, outside B's diff."},
+ "7887": {"pass": false, "note": "The RetriableException F avoids is thrown by code outside B's hunk; B only added the interval condition to an existing check."},
+ "14009": {"pass": false, "note": "Needs knowing that inactive controllers keep a non-zero dualWriteOffset, which is outside B's diff."},
+ "14746": {"pass": false, "note": "F relocates setFetchAction/clearTask to fix a test; seeing why the original placement is wrong needs WakeupTrigger behaviour outside B's diff."}
+}

@@ -1,0 +1,9 @@
+{
+ "selected (strict SZZ)": 120,
+ "1 primary size <=150 src lines": 41,
+ "2 approved by a non-author": 39,
+ "3 every broken line is a + line of B": 37,
+ "4 file count (src) <=5": 32,
+ "(for reference) file count (all) <=5": 17,
+ "(for reference) file count (src) <=5": 32
+}
