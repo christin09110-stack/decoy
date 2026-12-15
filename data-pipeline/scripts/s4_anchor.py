@@ -109,29 +109,30 @@ def anchor(c, lines_b):
                     return {"method": f"LEFT(removed line) placed after {k} ctx lines", "span_B": [pos, pos + 1],
                             "n_matches": n, "side": side, "text": end_rec[1].strip()}
         return {"method": "LEFT, context not found in B", "span_B": None, "side": side, "text": end_rec[1].strip()}
-    for k in (5, 4, 3, 2, 1):
-        blk = [x[1] for x in right[-k:]]
-        if not any(t.strip() for t in blk):
-            continue
-        pos, n = find_block(lines_b, blk, hint)
-        if pos and (n == 1 or k == 1):
-            return {"method": f"text match ({k} lines)", "span_B": [pos - nspan + 1, pos], "n_matches": n,
-                    "side": side, "text": end_rec[1].strip()}
-        if pos:  # ambiguous with this k; keep looking with longer blocks first (already longest), accept nearest
-            return {"method": f"text match ({k} lines, {n} occurrences, nearest to recorded line)",
-                    "span_B": [pos - nspan + 1, pos], "n_matches": n, "side": side, "text": end_rec[1].strip()}
-    # The commented line itself is gone from B (usually edited in answer to the review). Place it by the hunk lines
-    # just before it (exact), then refine with the most similar line in B near that spot (difflib ratio >= 0.6).
+    # Where the hunk's preceding new-side lines sit in B (the spot the commented line occupied).
     pre = right[:-1]
     pos_ctx = None
     for k in (4, 3, 2, 1):
         blk = [x[1] for x in pre[-k:]]
-        if not blk or not any(len(t.strip()) > 3 for t in blk):
+        if not blk or sum(1 for t in blk if len(t.strip()) > 3) < min(k, 2):
             continue
         pos, n = find_block(lines_b, blk, (hint or 1) - 1)
         if pos:
             pos_ctx = (pos + 1, k, n)
             break
+    ref = pos_ctx[0] if pos_ctx else hint
+    for k in (5, 4, 3, 2, 1):
+        blk = [x[1] for x in right[-k:]]
+        if not any(t.strip() for t in blk):
+            continue
+        pos, n = find_block(lines_b, blk, ref)
+        if pos and pos_ctx and k <= 3 and abs(pos - pos_ctx[0]) > 8:
+            continue  # short block matched elsewhere in the file; the commented line was edited, use ctx below
+        if pos:
+            return {"method": f"text match ({k} lines" + (f", {n} occurrences, nearest" if n > 1 else "") + ")",
+                    "span_B": [pos - nspan + 1, pos], "n_matches": n, "side": side, "text": end_rec[1].strip()}
+    # The commented line itself is gone from B (usually edited in answer to the review). Place it by the hunk lines
+    # just before it (exact), then refine with the most similar line in B near that spot (difflib ratio >= 0.6).
     tgt = re.sub(r"\s+", " ", end_rec[1].strip())
     best = None
     for i, x in enumerate(lines_b, 1):
@@ -156,7 +157,9 @@ def anchor(c, lines_b):
 
 def main():
     rows = [json.loads(l) for l in open(os.path.join(RES, "scored.jsonl"))]
-    items = [r for r in rows if r.get("hit")] + [r for r in rows if r["pr"] in SEEDED_MISSES]
+    # PREREG items (every automatic hit + the 10 seeded misses) first, then every other row as an extra check
+    prereg = [r for r in rows if r.get("hit")] + [r for r in rows if r["pr"] in SEEDED_MISSES]
+    items = prereg + [r for r in rows if r not in prereg]
     out = open(os.path.join(DP, "handcheck", "anchors.jsonl"), "w")
     md = open(os.path.join(DP, "handcheck", "anchors.md"), "w")
     for r in items:
@@ -204,11 +207,12 @@ def main():
                         "hunk_tail": "\n".join((root.get("diff_hunk") or "").split("\n")[-4:])})
         rec = {"pr": n, "key": r["key"], "B": r["B"], "F": r["F"], "F_subject": r["F_subject"],
                "primary": r["primary"], "approved": r.get("approved"), "auto_hit": r["hit"],
+               "prereg_item": "hit" if r.get("hit") else ("seeded_miss" if r["pr"] in SEEDED_MISSES else "extra"),
                "reanchored_hit": any_hit, "broken": [(b["path_in_B"], b["orig_line"], b["text"]) for b in r["broken"]],
                "comments": res}
         out.write(json.dumps(rec) + "\n"); out.flush()
         md.write(f"\n## PR #{n} {r['key']} primary={r['primary']} approved={r.get('approved')} auto={r['hit']} "
-                 f"reanchored={any_hit}\nF: {r['F_subject']}\n")
+                 f"reanchored={any_hit} item={'hit' if r.get('hit') else ('seeded_miss' if r['pr'] in SEEDED_MISSES else 'extra')}\nF: {r['F_subject']}\n")
         for b in r["broken"]:
             md.write(f"  broken {b['path_in_B'].split('/')[-1]}:{b['orig_line']}  {b['text'].strip()[:110]}\n")
         for x in sorted(res, key=lambda x: (x["dist_to_broken_in_B"] is None, x["dist_to_broken_in_B"] or 0)):
