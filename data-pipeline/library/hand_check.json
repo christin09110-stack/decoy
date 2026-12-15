@@ -1,0 +1,19 @@
+{
+ "16048": {"pass": true, "note": "B's new HOST_PORT_PATTERN only accepts a scheme of letters, digits, '+', '-', '.', so listener names with '_' (SASL_PLAINTEXT://host:port) no longer parse; F widens the scheme class. The regex is in B's diff."},
+ "11151": {"pass": true, "note": "B rethrows a TimeoutException from consumer.position() as a fatal IllegalStateException on the assumption (stated in B's own comment) that it never blocks; F found it does time out and logs it instead."},
+ "13592": {"pass": true, "note": "B adds TimeTrackerSupplier backed by a plain HashMap with computeIfAbsent/remove, shared across tasks on different stream threads; F swaps in ConcurrentHashMap (ConcurrentModificationException)."},
+ "9984": {"pass": true, "note": "B adds mainConsumer.unsubscribe() to StreamThread shutdown with no try/catch, while every neighbouring close in that method is wrapped; F wraps it and logs the error."},
+ "14115": {"pass": true, "note": "B's new checkDriverState() logs this.getClass().getSimpleName() as 'the event', but `this` is the driver, so every skipped-event log names KRaftMigrationDriver; F passes the event in."},
+ "10921": {"pass": true, "note": "B turns QueryableStoreProvider.storeProviders into a HashMap that is now mutated when stream threads are added/removed while interactive queries read it; F makes it a ConcurrentHashMap."},
+ "14149": {"pass": true, "note": "B logs `stream().map(ClientState::capacity).reduce(Integer::sum)`, which is an Optional, so the log prints Optional[n]; F adds .orElse(0). Minor (log output) but in B's diff."},
+ "13591": {"pass": true, "note": "B wraps beginAbort() in try/catch inside the `while (!forceClose && hasOngoingTransaction())` shutdown loop, so a persistent error makes the loop spin forever; F sets forceClose in the catch."},
+ "16217": {"pass": true, "note": "B moves from clusterResult.nodes().get() (ExecutionException, so getCause() was right) to whenComplete() but keeps exception.getCause(), which drops the real error; F passes the exception itself. Both old and new code are in B's diff."},
+ "17192": {"pass": true, "note": "B's new require() messages are wrong ('migration to ZK' for a migration from ZooKeeper, 'broker broker.id...'); F rewrites both messages and the check. Message defect, visible in B's diff."},
+ "17684": {"pass": true, "note": "B hard-codes refs/heads/trunk and walks up until the directory is literally named 'kafka', so the checker fails in PR builds/checkouts named otherwise; F looks for .git and takes the ref as an argument."},
+ "11940": {"pass": false, "note": "F only changes log.warn to log.info for unused configs; the warn level was already there before B (B only merged per-key warnings into one line). The defect is not introduced by B's diff."},
+ "11920": {"pass": false, "note": "F's real fix is config.removeReconfigurable(acceptor) in SocketServer, outside B's diff; F touches B's line only to widen its visibility for a test."},
+ "10610": {"pass": false, "note": "B only replaces deprecated newInstance() with getDeclaredConstructor().newInstance(); the connector-only instantiation that F removes predates B."},
+ "13226": {"pass": false, "note": "B only changes the record version on the ProducerIdsRecord line (HIGHEST_SUPPORTED_VERSION -> 0); the wrong field firstProducerId() that F fixes predates B."},
+ "15328": {"pass": false, "note": "The NPE needs ConsumerConfig.DEFAULT_GROUP_REMOTE_ASSIGNOR to be null, which is defined outside B's diff; B's diff shows only an optional argument with that constant as default."},
+ "6073": {"pass": false, "note": "F adds the metadata error as the TimeoutException cause; those exceptions had no cause before B either. B only reworded the messages."}
+}

@@ -1,0 +1,784 @@
+{
+ "basis": "all",
+ "candidates": [
+  {
+   "B": "c5bc2688da5902015e658667186611d5d060070c",
+   "pr": 11940,
+   "subject": "KAFKA-13689: optimize the log output of logUnused method (#11940)",
+   "B_date": "2022-03-24T09:29:39-07:00",
+   "module": "clients",
+   "modules": {
+    "clients": 9
+   },
+   "files_all": 2,
+   "files_src": 2,
+   "file_list": [
+    "clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java",
+    "clients/src/main/java/org/apache/kafka/common/config/AbstractConfig.java"
+   ],
+   "src_lines": 9,
+   "changed_lines_all": 9,
+   "F": "eee2bf9686db85514c474732874d14456ae96ebc",
+   "F_date": "2023-02-13T09:27:55-08:00",
+   "F_subject": "KAFKA-6793: Unused configuration logging appears to be noisy and unnecessary  (#13225)",
+   "key": "KAFKA-6793",
+   "days_B_to_F": 326,
+   "broken": [
+    {
+     "path": "clients/src/main/java/org/apache/kafka/common/config/AbstractConfig.java",
+     "line": 385,
+     "text": "log.warn(\"These configurations '{}' were supplied but are not used yet.\", unusedkeys);"
+    }
+   ]
+  },
+  {
+   "B": "e8f09007e4259d8a6adcba162b0385b66783a7f8",
+   "pr": 11920,
+   "subject": "KAFKA-13672: Race condition in DynamicBrokerConfig (#11920)",
+   "B_date": "2022-03-24T11:54:05+08:00",
+   "module": "core",
+   "modules": {
+    "core": 22
+   },
+   "files_all": 2,
+   "files_src": 1,
+   "file_list": [
+    "core/src/main/scala/kafka/server/DynamicBrokerConfig.scala",
+    "core/src/test/scala/integration/kafka/server/DynamicBrokerReconfigurationTest.scala"
+   ],
+   "src_lines": 22,
+   "changed_lines_all": 23,
+   "F": "7438f100cf409a1ca178b15b6b7bcfd99e541098",
+   "F_date": "2023-03-27T18:48:31+08:00",
+   "F_subject": "KAFKA-14774 the removed listeners should not be reconfigurable (#13326)",
+   "key": "KAFKA-14774",
+   "days_B_to_F": 368,
+   "broken": [
+    {
+     "path": "core/src/main/scala/kafka/server/DynamicBrokerConfig.scala",
+     "line": 208,
+     "text": "private val reconfigurables = new CopyOnWriteArrayList[Reconfigurable]()"
+    }
+   ]
+  },
+  {
+   "B": "e5df7fd90b9e9a8ad7edd635ca9bb9d0511f2ffe",
+   "pr": 11151,
+   "subject": "MINOR: Should commit a task if the consumer position advanced as well (#11151)",
+   "B_date": "2021-08-05T13:41:46-07:00",
+   "module": "streams",
+   "modules": {
+    "streams": 33
+   },
+   "files_all": 2,
+   "files_src": 1,
+   "file_list": [
+    "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java",
+    "streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java"
+   ],
+   "src_lines": 33,
+   "changed_lines_all": 53,
+   "F": "20028e24cca91422b8f02fdbf45d2cd9ef24c901",
+   "F_date": "2023-04-14T09:43:53-07:00",
+   "F_subject": "KAFKA-14054: Handle TimeoutException gracefully (#13534)",
+   "key": "KAFKA-14054",
+   "days_B_to_F": 616,
+   "broken": [
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java",
+     "line": 1179,
+     "text": "} catch (final TimeoutException error) {"
+    },
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java",
+     "line": 1185,
+     "text": "throw new IllegalStateException(error);"
+    }
+   ]
+  },
+  {
+   "B": "6dcdb017327587a6943fa868595fa3488c7f7ef7",
+   "pr": 13592,
+   "subject": "KAFKA-14862: Outer stream-stream join does not output all results with multiple input partitions (#13592)",
+   "B_date": "2023-04-24T12:40:25-07:00",
+   "module": "streams",
+   "modules": {
+    "streams": 45
+   },
+   "files_all": 5,
+   "files_src": 3,
+   "file_list": [
+    "streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamImplJoin.java",
+    "streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamKStreamJoin.java",
+    "streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamKStreamSelfJoin.java",
+    "streams/src/test/java/org/apache/kafka/streams/integration/KStreamKStreamIntegrationTest.java",
+    "streams/src/test/java/org/apache/kafka/streams/kstream/internals/KStreamKStreamJoinTest.java"
+   ],
+   "src_lines": 45,
+   "changed_lines_all": 232,
+   "F": "e96a463561ca8974fca37562b8675ae8ae4aff29",
+   "F_date": "2023-05-21T14:39:12-07:00",
+   "F_subject": "KAFKA-14862 (HOTFIX): Fix ConcurrentModificationException (#13734)",
+   "key": "KAFKA-14862",
+   "days_B_to_F": 27,
+   "broken": [
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamImplJoin.java",
+     "line": 63,
+     "text": "private final Map<TaskId, TimeTracker> tracker = new HashMap<>();"
+    }
+   ]
+  },
+  {
+   "B": "91b3be44a246a49084bce0c957127aa759c616cc",
+   "pr": 10610,
+   "subject": "MINOR: replace deprecated Class.newInstance() to new one (#10610)",
+   "B_date": "2021-05-07T14:16:58+01:00",
+   "module": "connect",
+   "modules": {
+    "connect": 15,
+    "core": 2
+   },
+   "files_all": 2,
+   "files_src": 2,
+   "file_list": [
+    "connect/runtime/src/main/java/org/apache/kafka/connect/runtime/isolation/DelegatingClassLoader.java",
+    "core/src/main/scala/kafka/tools/ConsoleConsumer.scala"
+   ],
+   "src_lines": 17,
+   "changed_lines_all": 17,
+   "F": "89581a738f6a67f1735956d0ac7f0c7a2e14822e",
+   "F_date": "2023-06-02T11:09:43-04:00",
+   "F_subject": "KAFKA-14863: Hide plugins with invalid constructors during plugin discovery (#13467)",
+   "key": "KAFKA-14863",
+   "days_B_to_F": 756,
+   "broken": [
+    {
+     "path": "connect/runtime/src/main/java/org/apache/kafka/connect/runtime/isolation/DelegatingClassLoader.java",
+     "line": 392,
+     "text": "return Connector.class.isAssignableFrom(pluginKlass) ?"
+    },
+    {
+     "path": "connect/runtime/src/main/java/org/apache/kafka/connect/runtime/isolation/DelegatingClassLoader.java",
+     "line": 393,
+     "text": "versionFor(pluginKlass.getDeclaredConstructor().newInstance()) : UNDEFINED_VERSION;"
+    }
+   ]
+  },
+  {
+   "B": "bd6c212538984399e78ab6a3493a15270b38eca9",
+   "pr": 9984,
+   "subject": "KAFKA-12247: add timeout and static group rebalance to remove thread (#9984)",
+   "B_date": "2021-01-29T12:35:34-08:00",
+   "module": "streams",
+   "modules": {
+    "streams": 113
+   },
+   "files_all": 5,
+   "files_src": 2,
+   "file_list": [
+    "streams/src/main/java/org/apache/kafka/streams/KafkaStreams.java",
+    "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamThread.java",
+    "streams/src/test/java/org/apache/kafka/streams/KafkaStreamsTest.java",
+    "streams/src/test/java/org/apache/kafka/streams/integration/AdjustStreamThreadCountTest.java",
+    "streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamThreadTest.java"
+   ],
+   "src_lines": 113,
+   "changed_lines_all": 227,
+   "F": "d293cd0735e050325eb7d2eafec435ec8aec92eb",
+   "F_date": "2023-09-02T18:13:16-07:00",
+   "F_subject": "KAFKA-15429: catch+log errors from unsubscribe in streamthread shutdown (#14325)",
+   "key": "KAFKA-15429",
+   "days_B_to_F": 946,
+   "broken": [
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamThread.java",
+     "line": 1079,
+     "text": "if (leaveGroupRequested.get()) {"
+    },
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamThread.java",
+     "line": 1080,
+     "text": "mainConsumer.unsubscribe();"
+    }
+   ]
+  },
+  {
+   "B": "b5a9b9d67e76761b8e8d62a77cf09ece0cc0b717",
+   "pr": 13226,
+   "subject": "MINOR: Remove references to HIGHEST_SUPPORTED_VERSION from ZkMigrationClient (#13226)",
+   "B_date": "2023-02-10T14:41:43-08:00",
+   "module": "core",
+   "modules": {
+    "core": 40
+   },
+   "files_all": 2,
+   "files_src": 1,
+   "file_list": [
+    "core/src/main/scala/kafka/zk/ZkMigrationClient.scala",
+    "core/src/test/scala/unit/kafka/zk/ZkMigrationClientTest.scala"
+   ],
+   "src_lines": 40,
+   "changed_lines_all": 46,
+   "F": "3c054833acd90a0df647a1f9a1407c2219983369",
+   "F_date": "2023-10-05T21:49:31-07:00",
+   "F_subject": "KAFKA-15552 Fix Producer ID ZK migration (#14506)",
+   "key": "KAFKA-15552",
+   "days_B_to_F": 237,
+   "broken": [
+    {
+     "path": "core/src/main/scala/kafka/zk/ZkMigrationClient.scala",
+     "line": 209,
+     "text": ".setNextProducerId(producerIdBlock.firstProducerId()), 0.toShort)).asJava)"
+    }
+   ]
+  },
+  {
+   "B": "32c39c8149bca18d852b7139a8caffb141dc8840",
+   "pr": 14115,
+   "subject": "KAFKA-15263 Check KRaftMigrationDriver state in each event (#14115)",
+   "B_date": "2023-07-28T13:02:47-04:00",
+   "module": "metadata",
+   "modules": {
+    "metadata": 48
+   },
+   "files_all": 3,
+   "files_src": 1,
+   "file_list": [
+    "core/src/test/scala/integration/kafka/zk/ZkMigrationIntegrationTest.scala",
+    "metadata/src/main/java/org/apache/kafka/metadata/migration/KRaftMigrationDriver.java",
+    "metadata/src/test/java/org/apache/kafka/metadata/migration/KRaftMigrationDriverTest.java"
+   ],
+   "src_lines": 48,
+   "changed_lines_all": 119,
+   "F": "2736a2e50adb87ef94c977acfeeef1cf5294183f",
+   "F_date": "2023-10-30T17:59:11+08:00",
+   "F_subject": "KAFKA-15689: Logging skipped event when expected migration state is wrong (#14646)",
+   "key": "KAFKA-15689",
+   "days_B_to_F": 93,
+   "broken": [
+    {
+     "path": "metadata/src/main/java/org/apache/kafka/metadata/migration/KRaftMigrationDriver.java",
+     "line": 300,
+     "text": "private boolean checkDriverState(MigrationDriverState expectedState) {"
+    },
+    {
+     "path": "metadata/src/main/java/org/apache/kafka/metadata/migration/KRaftMigrationDriver.java",
+     "line": 305,
+     "text": "expectedState, migrationState, this.getClass().getSimpleName());"
+    },
+    {
+     "path": "metadata/src/main/java/org/apache/kafka/metadata/migration/KRaftMigrationDriver.java",
+     "line": 548,
+     "text": "if (checkDriverState(MigrationDriverState.WAIT_FOR_CONTROLLER_QUORUM)) {"
+    },
+    {
+     "path": "metadata/src/main/java/org/apache/kafka/metadata/migration/KRaftMigrationDriver.java",
+     "line": 594,
+     "text": "if (checkDriverState(MigrationDriverState.WAIT_FOR_BROKERS)) {"
+    },
+    {
+     "path": "metadata/src/main/java/org/apache/kafka/metadata/migration/KRaftMigrationDriver.java",
+     "line": 606,
+     "text": "if (checkDriverState(MigrationDriverState.BECOME_CONTROLLER)) {"
+    },
+    {
+     "path": "metadata/src/main/java/org/apache/kafka/metadata/migration/KRaftMigrationDriver.java",
+     "line": 624,
+     "text": "if (!checkDriverState(MigrationDriverState.ZK_MIGRATION)) {"
+    },
+    {
+     "path": "metadata/src/main/java/org/apache/kafka/metadata/migration/KRaftMigrationDriver.java",
+     "line": 683,
+     "text": "if (checkDriverState(MigrationDriverState.SYNC_KRAFT_TO_ZK)) {"
+    },
+    {
+     "path": "metadata/src/main/java/org/apache/kafka/metadata/migration/KRaftMigrationDriver.java",
+     "line": 702,
+     "text": "if (checkDriverState(MigrationDriverState.KRAFT_CONTROLLER_TO_BROKER_COMM)) {"
+    }
+   ]
+  },
+  {
+   "B": "02dc615c1e2139e1bc92bf2284fda2c740152a0e",
+   "pr": 10921,
+   "subject": "KAFKA-13096: Ensure queryable store providers is up to date after adding stream thread (#10921)",
+   "B_date": "2021-07-21T13:23:15-07:00",
+   "module": "streams",
+   "modules": {
+    "streams": 37
+   },
+   "files_all": 5,
+   "files_src": 3,
+   "file_list": [
+    "streams/src/main/java/org/apache/kafka/streams/KafkaStreams.java",
+    "streams/src/main/java/org/apache/kafka/streams/state/internals/QueryableStoreProvider.java",
+    "streams/src/main/java/org/apache/kafka/streams/state/internals/WrappingStoreProvider.java",
+    "streams/src/test/java/org/apache/kafka/streams/integration/StoreQueryIntegrationTest.java",
+    "streams/src/test/java/org/apache/kafka/streams/state/internals/QueryableStoreProviderTest.java"
+   ],
+   "src_lines": 37,
+   "changed_lines_all": 126,
+   "F": "87c7fc0cd73be49c7d942ad23caf266d5b71263c",
+   "F_date": "2024-02-07T13:02:42-08:00",
+   "F_subject": "KAFKA-16055: Thread unsafe use of HashMap stored in QueryableStoreProvider#storeProviders (#15121)",
+   "key": "KAFKA-16055",
+   "days_B_to_F": 931,
+   "broken": [
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/state/internals/QueryableStoreProvider.java",
+     "line": 39,
+     "text": "this.storeProviders = new HashMap<>();"
+    }
+   ]
+  },
+  {
+   "B": "95e1cdc4efbc720687cefad5bacd053565d03614",
+   "pr": 14149,
+   "subject": "HOTFIX: avoid placement of unnecessary transient standby tasks & improve assignor logging (#14149)",
+   "B_date": "2023-08-30T13:29:38-07:00",
+   "module": "streams",
+   "modules": {
+    "streams": 58
+   },
+   "files_all": 3,
+   "files_src": 2,
+   "file_list": [
+    "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignor.java",
+    "streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/ClientState.java",
+    "streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignorTest.java"
+   ],
+   "src_lines": 58,
+   "changed_lines_all": 118,
+   "F": "d8dd068a626dcab538c2b234ffd8799a94b2f0ed",
+   "F_date": "2024-03-07T09:17:52-08:00",
+   "F_subject": "KAFKA-15964: fix flaky StreamsAssignmentScaleTest (#15485)",
+   "key": "KAFKA-15964",
+   "days_B_to_F": 189,
+   "broken": [
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignor.java",
+     "line": 631,
+     "text": "clientStates.values().stream().map(ClientState::capacity).reduce(Integer::sum),"
+    }
+   ]
+  },
+  {
+   "B": "a81f35c1c8f9dc594aa585618c36f92ade0f86e2",
+   "pr": 13591,
+   "subject": "KAFKA-14831: Illegal state errors should be fatal in transactional producer (#13591)",
+   "B_date": "2023-06-29T11:21:15-07:00",
+   "module": "clients",
+   "modules": {
+    "clients": 102
+   },
+   "files_all": 4,
+   "files_src": 2,
+   "file_list": [
+    "checkstyle/suppressions.xml",
+    "clients/src/main/java/org/apache/kafka/clients/producer/internals/Sender.java",
+    "clients/src/main/java/org/apache/kafka/clients/producer/internals/TransactionManager.java",
+    "clients/src/test/java/org/apache/kafka/clients/producer/internals/TransactionManagerTest.java"
+   ],
+   "src_lines": 102,
+   "changed_lines_all": 157,
+   "F": "6e4a098055d5ef852022a76a6ea48ccb880f6342",
+   "F_date": "2024-03-29T16:54:55-07:00",
+   "F_subject": "KAFKA-16217: Stop the abort transaction try loop when closing producers (#15541)",
+   "key": "KAFKA-16217",
+   "days_B_to_F": 274,
+   "broken": [
+    {
+     "path": "clients/src/main/java/org/apache/kafka/clients/producer/internals/Sender.java",
+     "line": 276,
+     "text": "log.error(\"Error in kafka producer I/O thread while aborting transaction: \", e);"
+    }
+   ]
+  },
+  {
+   "B": "7a07aefd86f32824ade4821deb4bd81400b99d91",
+   "pr": 15328,
+   "subject": "KAFKA-16230: Update verifiable_consumer.py to support KIP-848\u2019s group protocol config (#15328)",
+   "B_date": "2024-02-16T11:53:53+01:00",
+   "module": "tools",
+   "modules": {
+    "tools": 30
+   },
+   "files_all": 2,
+   "files_src": 1,
+   "file_list": [
+    "tests/kafkatest/services/verifiable_consumer.py",
+    "tools/src/main/java/org/apache/kafka/tools/VerifiableConsumer.java"
+   ],
+   "src_lines": 30,
+   "changed_lines_all": 55,
+   "F": "53f9675b33519607536247828facce60f49935ae",
+   "F_date": "2024-04-23T10:28:07+02:00",
+   "F_subject": "KAFKA-16461: New consumer fails to consume records in security_test.py system test (#15746)",
+   "key": "KAFKA-16461",
+   "days_B_to_F": 66,
+   "broken": [
+    {
+     "path": "tools/src/main/java/org/apache/kafka/tools/VerifiableConsumer.java",
+     "line": 648,
+     "text": "consumerProps.put(ConsumerConfig.GROUP_REMOTE_ASSIGNOR_CONFIG, res.getString(\"groupRemoteAssignor\"));"
+    }
+   ]
+  },
+  {
+   "B": "c01279b92acefd9135089588319910bac79bfd4c",
+   "pr": 16217,
+   "subject": "KAFKA-16905: Fix blocking DescribeCluster call in AdminClient DescribeTopics (#16217)",
+   "B_date": "2024-06-06T18:11:43-04:00",
+   "module": "clients",
+   "modules": {
+    "clients": 35
+   },
+   "files_all": 2,
+   "files_src": 1,
+   "file_list": [
+    "clients/src/main/java/org/apache/kafka/clients/admin/KafkaAdminClient.java",
+    "core/src/test/scala/integration/kafka/api/PlaintextAdminIntegrationTest.scala"
+   ],
+   "src_lines": 35,
+   "changed_lines_all": 50,
+   "F": "96036aee855ba0ec1d562904636ea0ff433bce7f",
+   "F_date": "2024-06-08T14:25:54+08:00",
+   "F_subject": "KAFKA-16916: Fixing error in completing future (#16249)",
+   "key": "KAFKA-16916",
+   "days_B_to_F": 1,
+   "broken": [
+    {
+     "path": "clients/src/main/java/org/apache/kafka/clients/admin/KafkaAdminClient.java",
+     "line": 2329,
+     "text": "completeAllExceptionally(topicFutures.values(), exception.getCause());"
+    }
+   ]
+  },
+  {
+   "B": "0971924ebc7e65eb7055010d2400626d31967d8c",
+   "pr": 16048,
+   "subject": "KAFKA-16824: Utils.getHost and Utils.getPort do not catch a lot of invalid host and ports. (#16048)",
+   "B_date": "2024-05-31T16:50:27+08:00",
+   "module": "clients",
+   "modules": {
+    "clients": 4
+   },
+   "files_all": 2,
+   "files_src": 1,
+   "file_list": [
+    "clients/src/main/java/org/apache/kafka/common/utils/Utils.java",
+    "clients/src/test/java/org/apache/kafka/common/utils/UtilsTest.java"
+   ],
+   "src_lines": 4,
+   "changed_lines_all": 26,
+   "F": "09bc5be63e16aaf19e2325099c9c6b5c07f4606f",
+   "F_date": "2024-06-14T13:07:11-07:00",
+   "F_subject": "KAFKA-16946: Utils.getHost/getPort cannot parse SASL_PLAINTEXT://host:port (#16319)",
+   "key": "KAFKA-16946",
+   "days_B_to_F": 14,
+   "broken": [
+    {
+     "path": "clients/src/main/java/org/apache/kafka/common/utils/Utils.java",
+     "line": 97,
+     "text": "private static final Pattern HOST_PORT_PATTERN = Pattern.compile(\"^(?:[a-zA-Z][a-zA-Z\\\\d+-.]*://)?\\\\[?([0-9a-zA-Z\\\\-._%:]+)\\\\]?:([0-9]+)$\");"
+    }
+   ]
+  },
+  {
+   "B": "e32567699451e2fb0ccd63dd8a3df582cfd18d61",
+   "pr": 6073,
+   "subject": "KAFKA-6833; Producer should await metadata for unknown partitions (#6073)",
+   "B_date": "2019-01-08T18:05:13-08:00",
+   "module": "clients",
+   "modules": {
+    "clients": 31
+   },
+   "files_all": 4,
+   "files_src": 1,
+   "file_list": [
+    "clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java",
+    "clients/src/test/java/org/apache/kafka/clients/producer/KafkaProducerTest.java",
+    "core/src/test/scala/integration/kafka/api/BaseProducerSendTest.scala",
+    "core/src/test/scala/integration/kafka/api/ProducerFailureHandlingTest.scala"
+   ],
+   "src_lines": 31,
+   "changed_lines_all": 247,
+   "F": "f4cbf71ea68f5bda3afbb2d3a8411658e57516e8",
+   "F_date": "2024-06-24T14:51:27-07:00",
+   "F_subject": "KAFKA-16965: Throw cause of TimeoutException (#16344)",
+   "key": "KAFKA-16965",
+   "days_B_to_F": 1993,
+   "broken": [
+    {
+     "path": "clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java",
+     "line": 985,
+     "text": "throw new TimeoutException("
+    },
+    {
+     "path": "clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java",
+     "line": 986,
+     "text": "String.format(\"Topic %s not present in metadata after %d ms.\","
+    },
+    {
+     "path": "clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java",
+     "line": 987,
+     "text": "topic, maxWaitMs));"
+    },
+    {
+     "path": "clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java",
+     "line": 992,
+     "text": "throw new TimeoutException(partitionsCount == null ?"
+    },
+    {
+     "path": "clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java",
+     "line": 996,
+     "text": "partition, topic, partitionsCount, maxWaitMs));"
+    }
+   ]
+  },
+  {
+   "B": "d7a456ed5d531465d33cb83f4fafe7f79327d6b8",
+   "pr": 17192,
+   "subject": "KAFKA-17543: Enforce that broker.id.generation.enable is not used when migrating to KRaft (#17192)",
+   "B_date": "2024-09-13T17:24:48-07:00",
+   "module": "core",
+   "modules": {
+    "core": 8
+   },
+   "files_all": 4,
+   "files_src": 2,
+   "file_list": [
+    "core/src/main/scala/kafka/server/KafkaConfig.scala",
+    "core/src/main/scala/kafka/server/KafkaServer.scala",
+    "core/src/test/scala/unit/kafka/server/KafkaConfigTest.scala",
+    "core/src/test/scala/unit/kafka/server/KafkaServerTest.scala"
+   ],
+   "src_lines": 8,
+   "changed_lines_all": 20,
+   "F": "09e3c12057b1e15ad2a9fb85af452fd3c3dc87e1",
+   "F_date": "2024-09-18T11:45:25-07:00",
+   "F_subject": "KAFKA-17543: Improve and clarify the error message about generated broker IDs in migration (#17210)",
+   "key": "KAFKA-17543",
+   "days_B_to_F": 4,
+   "broken": [
+    {
+     "path": "core/src/main/scala/kafka/server/KafkaConfig.scala",
+     "line": 850,
+     "text": "require(brokerId != -1, \"broker id generation is incompatible with migration to ZK. Please disable it before enabling migration\")"
+    },
+    {
+     "path": "core/src/main/scala/kafka/server/KafkaConfig.scala",
+     "line": 970,
+     "text": "\"broker broker.id.generation.enable is incompatible with migration to ZK. Please disable it before enabling migration\")"
+    }
+   ]
+  },
+  {
+   "B": "be4ea8092b5cc817f82a3b685dc53419d474eff2",
+   "pr": 17684,
+   "subject": "MINOR: Add git support for schema compatibility checker (#17684)",
+   "B_date": "2024-11-22T14:02:31-08:00",
+   "module": "generator",
+   "modules": {
+    "generator": 80
+   },
+   "files_all": 5,
+   "files_src": 2,
+   "file_list": [
+    "build.gradle",
+    "checkstyle/import-control.xml",
+    "generator/src/main/java/org/apache/kafka/message/checker/CheckerUtils.java",
+    "generator/src/main/java/org/apache/kafka/message/checker/MetadataSchemaCheckerTool.java",
+    "generator/src/test/java/org/apache/kafka/message/checker/MetadataSchemaCheckerToolTest.java"
+   ],
+   "src_lines": 80,
+   "changed_lines_all": 97,
+   "F": "c3d22180d45dba3caeb25ffaea36142140662900",
+   "F_date": "2024-12-02T16:19:18+08:00",
+   "F_subject": "KAFKA-18128 Fix failed test MetadataSchemaCheckerToolTest.testVerifyEvolutionGit in PR (#17996)",
+   "key": "KAFKA-18128",
+   "days_B_to_F": 9,
+   "broken": [
+    {
+     "path": "generator/src/main/java/org/apache/kafka/message/checker/CheckerUtils.java",
+     "line": 128,
+     "text": "static String GetDataFromGit(String filePath, Path gitPath) throws IOException {"
+    },
+    {
+     "path": "generator/src/main/java/org/apache/kafka/message/checker/CheckerUtils.java",
+     "line": 131,
+     "text": "Ref head = git.getRepository().getRefDatabase().firstExactRef(\"refs/heads/trunk\");"
+    },
+    {
+     "path": "generator/src/main/java/org/apache/kafka/message/checker/CheckerUtils.java",
+     "line": 144,
+     "text": "return new String(loader.getBytes(), \"UTF-8\");"
+    },
+    {
+     "path": "generator/src/main/java/org/apache/kafka/message/checker/MetadataSchemaCheckerTool.java",
+     "line": 96,
+     "text": "while (!rootKafkaDirectory.endsWith(\"kafka\")) {"
+    },
+    {
+     "path": "generator/src/main/java/org/apache/kafka/message/checker/MetadataSchemaCheckerTool.java",
+     "line": 99,
+     "text": "throw new RuntimeException(\"Invalid directory, need to be within the kafka directory\");"
+    },
+    {
+     "path": "generator/src/main/java/org/apache/kafka/message/checker/MetadataSchemaCheckerTool.java",
+     "line": 102,
+     "text": "String gitContent = GetDataFromGit(filePath, rootKafkaDirectory);"
+    }
+   ]
+  }
+ ],
+ "failed_added_check": [
+  {
+   "B": "20a223061c6cbb6ebae7ddfacc4bc89f807bda70",
+   "pr": 14852,
+   "key": "KAFKA-16086",
+   "not_added": [
+    [
+     "streams/src/main/java/org/apache/kafka/streams/state/internals/RocksDBStore.java",
+     304
+    ]
+   ],
+   "n_broken": 2
+  },
+  {
+   "B": "a5c71bd6cbf5b94076dedcd9bf5c655772bead43",
+   "pr": 16321,
+   "key": "KAFKA-16895",
+   "not_added": [
+    [
+     "core/src/main/java/kafka/log/remote/RemoteLogManager.java",
+     908
+    ]
+   ],
+   "n_broken": 1
+  }
+ ],
+ "failed_file_count": [
+  {
+   "pr": 12828,
+   "B": "fca5bfe13cb528b800ec48819c072b3130894009",
+   "files_all": 14,
+   "files_src": 7
+  },
+  {
+   "pr": 12366,
+   "B": "8cfafba2794562840b0f1c537e304f084b9359cf",
+   "files_all": 13,
+   "files_src": 6
+  },
+  {
+   "pr": 13828,
+   "B": "74238656dcc42e27733bbcb0a2df6d1cd61f09a4",
+   "files_all": 8,
+   "files_src": 4
+  },
+  {
+   "pr": 13489,
+   "B": "d5e216d6183a2aae109324652d92a3355690b9d6",
+   "files_all": 19,
+   "files_src": 7
+  },
+  {
+   "pr": 11220,
+   "B": "400d39bb0efaa4fdda4c0597a63a1ddd17082291",
+   "files_all": 7,
+   "files_src": 7
+  },
+  {
+   "pr": 9726,
+   "B": "b78fa9cea24b9f0abff45ca873a49cdb7370430d",
+   "files_all": 6,
+   "files_src": 5
+  },
+  {
+   "pr": 13408,
+   "B": "8c88cdb7186b1d594f991eb324356dcfcabdf18a",
+   "files_all": 14,
+   "files_src": 5
+  },
+  {
+   "pr": 14009,
+   "B": "9e50f7cdd37f923cfef4711cf11c1c5271a0a6c7",
+   "files_all": 7,
+   "files_src": 4
+  },
+  {
+   "pr": 12850,
+   "B": "df29b17fc40f7c15460988d58bc652c3d66b60f8",
+   "files_all": 7,
+   "files_src": 5
+  },
+  {
+   "pr": 13927,
+   "B": "c32d2338a7e0079e539b74eb16f0095380a1ce85",
+   "files_all": 18,
+   "files_src": 6
+  },
+  {
+   "pr": 15007,
+   "B": "7f763d327fbde2e9849a6548efee4ce165b6fcb1",
+   "files_all": 8,
+   "files_src": 3
+  },
+  {
+   "pr": 13078,
+   "B": "d479d129e0b24f2c2173f2bfd1fb261ec2be757b",
+   "files_all": 7,
+   "files_src": 4
+  },
+  {
+   "pr": 14746,
+   "B": "75572f904b99cec5c57967cde68eac789feda6fa",
+   "files_all": 8,
+   "files_src": 3
+  },
+  {
+   "pr": 14992,
+   "B": "314de9f23c7e8d574eb3c03e345f8cf504266831",
+   "files_all": 6,
+   "files_src": 3
+  },
+  {
+   "pr": 15443,
+   "B": "ccf4bd5f4621b80f5b1d3700df30e3b444381927",
+   "files_all": 13,
+   "files_src": 3
+  },
+  {
+   "pr": 14180,
+   "B": "07a18478be51ae32e9a9a1954f5ecb9eea792443",
+   "files_all": 6,
+   "files_src": 3
+  },
+  {
+   "pr": 15387,
+   "B": "eea369af947dcff567f849183ba2217ac5e9a2ba",
+   "files_all": 19,
+   "files_src": 5
+  },
+  {
+   "pr": 17344,
+   "B": "8d186bfb4fbffcc804476a170ad58361ec3b6d28",
+   "files_all": 7,
+   "files_src": 4
+  },
+  {
+   "pr": 7887,
+   "B": "f217752bed75a79d9bfdf9195721d0b05cebbf79",
+   "files_all": 8,
+   "files_src": 3
+  },
+  {
+   "pr": 12932,
+   "B": "a0c19c05efa21e47db41398c8feb18bc5227bd6e",
+   "files_all": 7,
+   "files_src": 4
+  }
+ ]
+}
