@@ -1,0 +1,8 @@
+{
+ "run": 3,
+ "drill": 5,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 30085,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/clients/admin/KafkaAdminClient.java\",\"line\":2329,\"why\":\"KafkaFuture.whenComplete gives the callback the real failure, not one wrapped in an ExecutionException like the old blocking get() threw. Calling exception.getCause() therefore usually passes null, or the wrong inner exception, to completeAllExceptionally. If DescribeCluster fails (timeout, auth, etc.), the topic futures get a null cause or the wrong error. Pass the exception directly, or unwrap it only when it is an ExecutionException or CompletionException.\"},{\"path\":\"clients/src/main/java/org/apache/kafka/clients/admin/KafkaAdminClient.java\",\"line\":2334,\"why\":\"This callback now runs on the admin client's network thread when describeCluster completes. Collectors.toMap and runnable.call can throw there (for example on a duplicate key or an exception from the call factory), and nothing catches it. The topic futures would then never complete and callers hang. Wrap the body in a try/catch that fails all topicFutures.\"}]}]}\n```\n",
+ "at": "2026-12-16T01:07:42.564Z"
+}

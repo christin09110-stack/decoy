@@ -52,3 +52,8 @@ export const slipped_text = (r: kafka_history_row): string =>
   r.comment_near_lines
     ? `Commented, shipped anyway: PR #${r.introduced_by_pr}, ${r.approvals} approval${r.approvals === 1 ? '' : 's'}, a review comment within 3 lines of the ${r.lines_that_broke} line${r.lines_that_broke === 1 ? '' : 's'} that broke`
     : `Missed: PR #${r.introduced_by_pr}, ${r.approvals} approval${r.approvals === 1 ? '' : 's'}, no comment on the ${r.lines_that_broke} line${r.lines_that_broke === 1 ? '' : 's'} that broke`;
+
+import agent_bench_json from '../library/agent_bench.json';
+
+/** Claude Code's sittings of the whole library (evidence/agent-bench), shown next to people's counts. */
+export const AGENT_BENCH = agent_bench_json as { agent: string; sittings: number; hits: number; false_alarms: number; controls: number; runs: number; drills: number };

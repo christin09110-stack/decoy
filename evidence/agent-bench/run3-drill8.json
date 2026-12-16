@@ -1,0 +1,8 @@
+{
+ "run": 3,
+ "drill": 8,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 47422,
+ "answer": "{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignor.java\",\"line\":643,\"why\":\"This passes a raw, unterminated Stream to the logger. The log will print something like 'java.util.stream.ReferencePipeline$2@1a2b3c' instead of the stateless task IDs. Collect it to a Set or List first.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignor.java\",\"line\":631,\"why\":\"reduce(Integer::sum) returns an Optional<Integer>, so the log will read 'Optional[3] consumers'. Use mapToInt(ClientState::capacity).sum() instead.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignor.java\",\"line\":1096,\"why\":\"The temporary standby is now added only if the client previously owned this task as a standby. If the client owned it as an active on another of its own consumers, no standby is placed during the revocation gap, so in-memory state gets closed and lost. That is the case the original fix was protecting. The check should also cover tasks the client previously owned as active (any previous ownership).\"}]}]}\n",
+ "at": "2026-12-16T01:08:27.651Z"
+}

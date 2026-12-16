@@ -1,0 +1,8 @@
+{
+ "run": 3,
+ "drill": 7,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 35575,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/state/internals/QueryableStoreProvider.java\",\"line\":39,\"why\":\"storeProviders is a plain HashMap, but addStreamThread/removeStreamThread change it while IQ threads read it. getStore() also passes the live storeProviders.values() view to WrappingStoreProvider, which loops over it on every store lookup. A thread added or removed during a query can throw ConcurrentModificationException or give an inconsistent view. Use a ConcurrentHashMap, or a copy-on-write map, or pass a snapshot.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/state/internals/QueryableStoreProvider.java\",\"line\":62,\"why\":\"storeProviders.values() is a live view of a non-thread-safe map, not a snapshot. The returned store keeps iterating over it while threads are added or removed elsewhere.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/KafkaStreams.java\",\"line\":1082,\"why\":\"The provider is only removed on this one success path. It stays registered when the thread is the last one and removes itself (the else branch), and when a dead thread is replaced or cleaned up through the uncaught-exception handler. A DEAD thread's StreamThreadStateStoreProvider will then make IQ lookups throw InvalidStateStoreException. Remove the provider wherever a thread is removed from `threads`.\"}]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T01:08:12.445Z"
+}

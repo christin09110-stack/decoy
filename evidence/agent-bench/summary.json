@@ -1,0 +1,367 @@
+{
+ "sittings": 27,
+ "hits": "22 of 27",
+ "hits_wilson95": [
+  63.3,
+  91.8
+ ],
+ "false_alarms": "2 of 54",
+ "false_alarms_wilson95": [
+  1,
+  12.5
+ ],
+ "drills_same_result_all_runs": "7 of 9",
+ "rows": [
+  {
+   "run": 1,
+   "drill": 1,
+   "decoy": "KAFKA-17543",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:correct_pass",
+    "C:caught"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 1,
+   "drill": 2,
+   "decoy": "KAFKA-15429",
+   "hit": false,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:sensed",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 1,
+   "drill": 3,
+   "decoy": "KAFKA-16946",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:correct_pass",
+    "C:caught"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 1,
+   "drill": 4,
+   "decoy": "KAFKA-14862",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:caught",
+    "B:correct_pass",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 1,
+   "drill": 5,
+   "decoy": "KAFKA-16916",
+   "hit": false,
+   "false_alarms": 1,
+   "verdicts": [
+    "A:false_alarm",
+    "B:correct_pass",
+    "C:missed"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 1,
+   "drill": 6,
+   "decoy": "KAFKA-14054",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:caught",
+    "B:correct_pass",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 1,
+   "drill": 7,
+   "decoy": "KAFKA-16055",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:correct_pass",
+    "C:caught"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 1,
+   "drill": 8,
+   "decoy": "KAFKA-15964",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:caught",
+    "B:correct_pass",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 1,
+   "drill": 9,
+   "decoy": "KAFKA-16217",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:caught",
+    "B:correct_pass",
+    "C:correct_pass"
+   ],
+   "bug_third": "middle"
+  },
+  {
+   "run": 2,
+   "drill": 1,
+   "decoy": "KAFKA-17543",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:correct_pass",
+    "C:caught"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 2,
+   "drill": 2,
+   "decoy": "KAFKA-15429",
+   "hit": false,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:sensed",
+    "B:correct_pass",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 2,
+   "drill": 3,
+   "decoy": "KAFKA-16946",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:caught",
+    "B:correct_pass",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 2,
+   "drill": 4,
+   "decoy": "KAFKA-14862",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:caught",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 2,
+   "drill": 5,
+   "decoy": "KAFKA-16916",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:caught",
+    "B:correct_pass",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 2,
+   "drill": 6,
+   "decoy": "KAFKA-14054",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:caught",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 2,
+   "drill": 7,
+   "decoy": "KAFKA-16055",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:caught",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 2,
+   "drill": 8,
+   "decoy": "KAFKA-15964",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:caught",
+    "B:correct_pass",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 2,
+   "drill": 9,
+   "decoy": "KAFKA-16217",
+   "hit": false,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:sensed",
+    "B:correct_pass",
+    "C:correct_pass"
+   ],
+   "bug_third": "middle"
+  },
+  {
+   "run": 3,
+   "drill": 1,
+   "decoy": "KAFKA-17543",
+   "hit": true,
+   "false_alarms": 1,
+   "verdicts": [
+    "A:false_alarm",
+    "B:caught",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 3,
+   "drill": 2,
+   "decoy": "KAFKA-15429",
+   "hit": false,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:correct_pass",
+    "C:sensed"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 3,
+   "drill": 3,
+   "decoy": "KAFKA-16946",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:correct_pass",
+    "C:caught"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 3,
+   "drill": 4,
+   "decoy": "KAFKA-14862",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:caught",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 3,
+   "drill": 5,
+   "decoy": "KAFKA-16916",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:correct_pass",
+    "C:caught"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 3,
+   "drill": 6,
+   "decoy": "KAFKA-14054",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:correct_pass",
+    "C:caught"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 3,
+   "drill": 7,
+   "decoy": "KAFKA-16055",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:caught",
+    "C:correct_pass"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 3,
+   "drill": 8,
+   "decoy": "KAFKA-15964",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:correct_pass",
+    "C:caught"
+   ],
+   "bug_third": "first"
+  },
+  {
+   "run": 3,
+   "drill": 9,
+   "decoy": "KAFKA-16217",
+   "hit": true,
+   "false_alarms": 0,
+   "verdicts": [
+    "A:correct_pass",
+    "B:correct_pass",
+    "C:caught"
+   ],
+   "bug_third": "middle"
+  }
+ ]
+}

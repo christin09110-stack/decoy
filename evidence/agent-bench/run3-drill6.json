@@ -1,0 +1,8 @@
+{
+ "run": 3,
+ "drill": 6,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 12320,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java\",\"line\":1170,\"why\":\"commitNeeded() is now a side-effecting call that runs mainConsumer.position() on every partition in consumedOffsets. Nothing checks that the partition is still assigned to the consumer. During a rebalance or revocation, or when commitNeeded() is called on a task being closed or suspended, position() throws IllegalStateException ('No current assignment for partition'). That exception is neither a TimeoutException nor a KafkaException, so it escapes uncaught and kills the stream thread. Guard with mainConsumer.assignment().contains(partition), or only do this check while the task is RUNNING.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java\",\"line\":1177,\"why\":\"A boolean getter now changes consumedOffsets and commitNeeded. It is called from several places, including the TaskManager loops and tests. The offsets that get committed then depend on when and how often commitNeeded() was called. Move this into prepareCommit or the commit path instead.\"}]}]}\n```\n",
+ "at": "2026-12-16T01:07:54.779Z"
+}
