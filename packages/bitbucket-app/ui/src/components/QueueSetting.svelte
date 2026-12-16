@@ -19,7 +19,7 @@
   };
 </script>
 
-<section class="mt-14 max-w-measure border-t border-rule pt-8" aria-labelledby="queue-h">
+<section class="mt-14 border-t border-rule pt-8" aria-labelledby="queue-h"><div class="max-w-measure">
   <h2 id="queue-h" class="font-display text-title font-semibold">Drills in the review queue</h2>
   {#if dealing.on}
     <p class="mt-2 text-muted">
@@ -35,4 +35,4 @@
     <button class="btn-quiet mt-3" onclick={flip} disabled={busy}>{busy ? 'Turning on…' : 'Deal drills into the queue'}</button>
   {/if}
   {#if error}<p class="mt-2 text-small" role="alert">{error}</p>{/if}
-</section>
+</div></section>
