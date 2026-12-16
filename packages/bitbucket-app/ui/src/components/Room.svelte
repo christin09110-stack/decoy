@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import { api } from '../lib/api';
+  import { HEADLINE } from '../../../src/headline';
   import type { reveal_result, room_data } from '../lib/api';
   import Belt from './Belt.svelte';
   import Reveal from './Reveal.svelte';
@@ -77,7 +78,14 @@
 
 <main class="mx-auto max-w-room px-5 pb-16 pt-8 sm:px-8">
   {#if !data && !error}
-    <p class="text-muted" aria-live="polite">Opening the drill room…</p>
+    <header class="max-w-measure">
+      <p class="eyebrow">Review drill</p>
+      <h1 class="mt-2 font-display text-headline font-semibold" style="font-stretch: 94%">
+        Apache Kafka reviewers approved <span class="text-threat [font-variant-numeric:tabular-nums]">{HEADLINE.misses} of {HEADLINE.of}</span>
+        changes that later needed a bug fix without a comment on the lines that broke.
+      </h1>
+      <p class="mt-6 text-small text-muted" aria-live="polite">Opening your drill room…</p>
+    </header>
   {:else if data}
     <header class="max-w-measure">
       <p class="eyebrow">Review drill</p>

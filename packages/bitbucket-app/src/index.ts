@@ -180,6 +180,7 @@ resolver.define('panel', async ({ context }) => {
 
 resolver.define('card', async ({ context }) => {
   const c = context as ctx;
+  console.log(JSON.stringify({ at: 'card', extension: c.extension }));
   const repo_uuid = c.extension?.repository?.uuid ?? '';
   return card_view(store, bb, workspace_of(c), repo_uuid, repo_uuid, pr_id_of(c), caller(c));
 });
