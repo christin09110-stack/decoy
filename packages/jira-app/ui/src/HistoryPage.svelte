@@ -27,7 +27,7 @@
   const jql = $derived(data?.loaded ? `/issues/?jql=${encodeURIComponent(`project = ${data.loaded.project} AND "Slipped past review.Outcome" = missed`)}` : '');
 
   onMount(async () => {
-    await theme();
+    void theme();
     // The last page this person saw paints at once; the live one replaces it.
     if (!fixture) data = recall<page>('jira-page') ?? null;
     try {

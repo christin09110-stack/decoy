@@ -123,18 +123,12 @@
   {#if workspace && data?.team}<TeamTotals team={data.team} />{/if}
 
   {#if !data && !error}
-    {#if !workspace}
-      <div class="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div class="max-w-copy">
-          <h1 class="text-2xl font-semibold">Would your review catch the bug?</h1>
-          <p class="mt-3 text-md text-subtle">Review three short pull requests from Apache Kafka. One of them later needed a bug fix.</p>
-          <div class="mt-5" aria-busy="true" aria-label="Loading"><div class="skeleton h-10 w-60"></div></div>
-        </div>
-        <Tiles />
-      </div>
-    {:else}
-      <div class="mt-8 space-y-3" aria-busy="true" aria-label="Loading"><div class="skeleton h-6 w-1/2"></div><div class="skeleton h-10 w-60"></div></div>
-    {/if}
+    <div class="space-y-3" aria-busy="true" aria-label="Loading">
+      <div class="skeleton h-7 w-1/2"></div>
+      <div class="skeleton h-4 w-2/3"></div>
+      <div class="skeleton h-4 w-1/3"></div>
+      <div class="skeleton mt-4 h-10 w-48"></div>
+    </div>
   {:else if data}
     {#if workspace && (!batch || batch.status === 'failed' || (ready && open))}
       <section class="mt-8" aria-labelledby="drill-h">

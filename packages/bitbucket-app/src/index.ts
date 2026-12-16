@@ -132,41 +132,52 @@ const room = async (c: ctx) => {
 
 const resolver = new Resolver();
 
-resolver.define('room', async ({ context }) => room(context as ctx));
+/** Logs how long each resolver call takes on the server, so slow first paints can be told apart from cold starts. */
+const timed = <a extends unknown[], r>(name: string, fn: (...x: a) => Promise<r>) => async (...x: a): Promise<r> => {
+  const t0 = Date.now();
+  try {
+    return await fn(...x);
+  } finally {
+    console.log(JSON.stringify({ at: 'timing', fn: name, ms: Date.now() - t0, warm: warm_calls++ > 0 }));
+  }
+};
+let warm_calls = 0;
 
-resolver.define('sit', async ({ context }) => {
+resolver.define('room', timed('room', async ({ context }) => room(context as ctx)));
+
+resolver.define('sit', timed('sit', async ({ context }) => {
   const c = context as ctx;
   await start_sitting(deps, workspace_of(c), caller(c));
   return room(c);
-});
+}));
 
-resolver.define('load', async ({ context }) => {
+resolver.define('load', timed('load', async ({ context }) => {
   const c = context as ctx;
   const ws = workspace_of(c);
   const b = await current_batch(store, ws, await hash_id(caller(c)));
   if (b && b.status === 'loading') await load_step(deps, b.batch_id, caller(c));
   return room(c);
-});
+}));
 
-resolver.define('dealing', async ({ payload, context }) => {
+resolver.define('dealing', timed('dealing', async ({ payload, context }) => {
   const c = context as ctx;
   caller(c);
   await set_dealing(deps, workspace_of(c), Boolean((payload as { on?: boolean }).on));
   return room(c);
-});
+}));
 
-resolver.define('volunteer', async ({ context }) => {
+resolver.define('volunteer', timed('volunteer', async ({ context }) => {
   const c = context as ctx;
   await toggle_author(deps, workspace_of(c), caller(c));
   return room(c);
-});
+}));
 
-resolver.define('reveal', async ({ payload, context }) => {
+resolver.define('reveal', timed('reveal', async ({ payload, context }) => {
   const batch_id = String((payload as { batch_id?: string }).batch_id ?? '');
   return reveal(deps, batch_id, caller(context as ctx));
-});
+}));
 
-resolver.define('panel', async ({ context }) => {
+resolver.define('panel', timed('panel', async ({ context }) => {
   const c = context as ctx;
   const ws = workspace_of(c);
   const repo_uuid = c.extension?.repository?.uuid ?? '';
@@ -182,18 +193,18 @@ resolver.define('panel', async ({ context }) => {
     return { kind: 'drill', tray: link.tray, batch_id: link.batch_id, reveal: r, ready: b?.status === 'ready', mode: b?.mode ?? 'practice', batch: mine && b ? view_of(b, repo?.html ?? '') : null };
   }
   return { kind: 'real', card: await card_view(store, bb, ws, repo_uuid, repo_uuid, pr_id, caller(c)) };
-});
+}));
 
-resolver.define('card', async ({ context }) => {
+resolver.define('card', timed('card', async ({ context }) => {
   const c = context as ctx;
   const repo_uuid = c.extension?.repository?.uuid ?? '';
   return card_view(store, bb, workspace_of(c), repo_uuid, repo_uuid, pr_id_of(c), caller(c));
-});
+}));
 
-resolver.define('team', async ({ context }) => {
+resolver.define('team', timed('team', async ({ context }) => {
   const c = context as ctx;
   return team_view(store, workspace_of(c), await hash_id(caller(c)));
-});
+}));
 
 export const handler = resolver.getDefinitions();
 

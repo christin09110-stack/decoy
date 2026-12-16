@@ -8,8 +8,9 @@
 
   let key = $state<string | null>(null);
 
+  // Nothing waits on the theme: the page renders with the light tokens and switches when the host answers.
   onMount(async () => {
-    await enable_theme();
+    void enable_theme();
     key = await module_key();
   });
 </script>

@@ -58,7 +58,13 @@ const page = async () => ({
 });
 
 const resolver = new Resolver();
-resolver.define('page', async () => page());
+let warm_calls = 0;
+resolver.define('page', async () => {
+  const t0 = Date.now();
+  const r = await page();
+  console.log(JSON.stringify({ at: 'timing', fn: 'page', ms: Date.now() - t0, warm: warm_calls++ > 0 }));
+  return r;
+});
 resolver.define('load_history', async ({ context }) => {
   const who = (context as { accountId?: string }).accountId;
   if (!who) throw new Error('Sign in to load the history.');

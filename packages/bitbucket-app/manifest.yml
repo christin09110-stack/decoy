@@ -75,5 +75,5 @@ permissions:
 app:
   runtime:
     name: nodejs22.x
-    memoryMB: 512
+    memoryMB: 1024
   id: ari:cloud:ecosystem::app/99d041c2-0f5b-4c8a-ad7c-3d2bfbfdb01a
