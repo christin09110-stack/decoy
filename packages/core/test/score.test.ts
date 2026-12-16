@@ -30,9 +30,9 @@ describe('near_lines', () => {
 
 describe('decoy_verdict', () => {
   const cases: [decision, number[], string][] = [
-    ['approved', [5], 'caught'],
+    ['approved', [5], 'commented_approved'],
     ['changes_requested', [5], 'caught'],
-    ['none', [5], 'caught'],
+    ['none', [5], 'undecided'],
     ['changes_requested', [], 'sensed'],
     ['approved', [], 'missed'],
     ['none', [], 'undecided'],
@@ -78,10 +78,19 @@ describe('score_batch', () => {
     const s = score_batch([
       tray({ tray: 'A', decision: 'approved' }),
       tray({ tray: 'B', decision: 'changes_requested' }),
-      tray({ tray: 'C', kind: 'decoy', item_id: 'd1', broken: [{ path: 'x', line: 3 }], decision: 'approved', comments: [at('x', 5)] }),
+      tray({ tray: 'C', kind: 'decoy', item_id: 'd1', broken: [{ path: 'x', line: 3 }], decision: 'changes_requested', comments: [at('x', 5)] }),
     ]);
     expect(s).toMatchObject({ complete: true, hit: true, false_alarms: 1, controls: 2 });
     expect(s.trays.map((t) => t.verdict)).toEqual(['correct_pass', 'false_alarm', 'caught']);
+  });
+  it('commenting everywhere and approving everything is no catch and no alarm', () => {
+    const s = score_batch([
+      tray({ tray: 'A', decision: 'approved', comments: [at('x', 3)] }),
+      tray({ tray: 'B', decision: 'approved', comments: [at('x', 3)] }),
+      tray({ tray: 'C', kind: 'decoy', broken: [{ path: 'x', line: 3 }], decision: 'approved', comments: [at('x', 3)] }),
+    ]);
+    expect(s).toMatchObject({ complete: true, hit: false, false_alarms: 0 });
+    expect(s.trays[2]?.verdict).toBe('commented_approved');
   });
   it('flagging everything gives a hit and two false alarms', () => {
     const s = score_batch([
@@ -107,13 +116,14 @@ describe.each(decoys.map((d) => [d.item_id, d] as const))('golden %s', (_, d) =>
   const broken = d.broken ?? [];
   const first = broken[0] as { path: string; line: number };
   const base = { tray: 'B' as const, kind: 'decoy' as const, item_id: d.item_id, files: file_order(d), broken };
-  it('caught at +3', () => expect(score_tray({ ...base, decision: 'approved', comments: [at(first.path, first.line + 3)] }).verdict).toBe('caught'));
-  it('caught at -3', () => expect(score_tray({ ...base, decision: 'approved', comments: [at(first.path, first.line - 3)] }).verdict).toBe('caught'));
+  it('caught at +3', () => expect(score_tray({ ...base, decision: 'changes_requested', comments: [at(first.path, first.line + 3)] }).verdict).toBe('caught'));
+  it('caught at -3', () => expect(score_tray({ ...base, decision: 'changes_requested', comments: [at(first.path, first.line - 3)] }).verdict).toBe('caught'));
+  it('commented on the bug, then approved, is not a catch', () => expect(score_tray({ ...base, decision: 'approved', comments: [at(first.path, first.line)] }).verdict).toBe('commented_approved'));
   it('caught on the line itself', () => expect(score_tray({ ...base, decision: 'changes_requested', comments: [at(first.path, first.line)] }).verdict).toBe('caught'));
   it('not caught at +4 when no other broken line is near', () => {
     const line = first.line + 4;
     const any_near = broken.some((b) => b.path === first.path && Math.abs(b.line - line) <= 3);
-    expect(score_tray({ ...base, decision: 'approved', comments: [at(first.path, line)] }).verdict).toBe(any_near ? 'caught' : 'missed');
+    expect(score_tray({ ...base, decision: 'changes_requested', comments: [at(first.path, line)] }).verdict).toBe(any_near ? 'caught' : 'sensed');
   });
   it('sensed: changes requested, nothing near', () => expect(score_tray({ ...base, decision: 'changes_requested', comments: [] }).verdict).toBe('sensed'));
   it('missed: approved with a comment in another file', () => {

@@ -33,9 +33,8 @@ at the 16 primary hits shows most are not about the bug: typo fixes ("bypass => 
 claimed.
 
 ## Hand-check status (PREREG requirement)
-**Not yet done inside the time box.** `data/handcheck.md` holds all 45 automatic hits and the 10 seeded misses
-(seed 20261215). The hand-check checks anchoring only (did the comment really sit on those lines in B?). It is spike S4
-on Wed 16; the headline is not used in judge copy until it is done and any overrides are listed here.
+**Done.** `data-pipeline/handcheck/HANDCHECK.md` re-anchors every row (did the comment really sit on those lines in B?).
+It moved the headline from 23 to 21 of 39; each override is listed there. `pnpm measure` prints both.
 
 ## Deviations from PREREG (none change the rule)
 1. `gh` on this machine lacks `--slurp`; pagination was re-implemented by concatenating pages. No effect on the rule.

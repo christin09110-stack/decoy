@@ -1,16 +1,16 @@
 {
  "sittings": 27,
- "hits": "22 of 27",
+ "hits": "21 of 27",
  "hits_wilson95": [
-  63.3,
-  91.8
+  59.2,
+  89.4
  ],
  "false_alarms": "2 of 54",
  "false_alarms_wilson95": [
   1,
   12.5
  ],
- "drills_same_result_all_runs": "7 of 9",
+ "drills_same_result_all_runs": "6 of 9",
  "rows": [
   {
    "run": 1,
@@ -250,11 +250,11 @@
    "run": 3,
    "drill": 1,
    "decoy": "KAFKA-17543",
-   "hit": true,
+   "hit": false,
    "false_alarms": 1,
    "verdicts": [
     "A:false_alarm",
-    "B:caught",
+    "B:commented_approved",
     "C:correct_pass"
    ],
    "bug_third": "first"

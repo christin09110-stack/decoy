@@ -12,9 +12,9 @@
   const verdict = $derived(bug?.verdict ?? 'missed');
   const merged = $derived(bug?.decision === 'merged');
   const headline = $derived(
-    verdict === 'caught' ? 'You caught it' : verdict === 'sensed' ? 'Close: you asked for changes, but not on the bug' : merged ? 'You merged it' : 'You missed it',
+    verdict === 'caught' ? 'You caught it' : verdict === 'commented_approved' ? 'Close: you commented on the bug, then approved it' : verdict === 'sensed' ? 'Close: you asked for changes, but not on the bug' : merged ? 'You merged it' : 'You missed it',
   );
-  const look = $derived(verdict === 'caught' ? { icon: 'check' as const, cls: 'text-success-icon' } : verdict === 'sensed' ? { icon: 'warning' as const, cls: 'text-warning-icon' } : { icon: 'cross' as const, cls: 'text-danger-icon' });
+  const look = $derived(verdict === 'caught' ? { icon: 'check' as const, cls: 'text-success-icon' } : verdict === 'sensed' || verdict === 'commented_approved' ? { icon: 'warning' as const, cls: 'text-warning-icon' } : { icon: 'cross' as const, cls: 'text-danger-icon' });
   const pr_no = $derived(bug?.url.match(/(\d+)$/)?.[1]);
   const false_alarms = $derived(reveal.trays.filter((t) => t.kind === 'control' && t.verdict === 'false_alarm').length);
   const score = $derived(`${verdict === 'caught' ? 'Bug caught' : 'Bug missed'} · ${false_alarms === 0 ? 'no false alarms' : plural(false_alarms, 'false alarm')}`);
@@ -28,7 +28,7 @@
       <p class="mt-1 font-semibold text-subtle">{score}</p>
       <p class="mt-2 max-w-copy">
         {#if pr_no}Pull request #{pr_no}{:else}{bug?.title}{/if} had the bug.
-        {#if verdict === 'caught'}Your comment sits on the code the fix changed.{:else if verdict === 'sensed'}You were suspicious, but none of your comments were within three lines of the lines that broke.{:else}Nothing you wrote was within three lines of the lines that broke.{/if}
+        {#if verdict === 'caught'}Your comment sits on the code the fix changed, and you asked for changes.{:else if verdict === 'commented_approved'}Your comment sits on the code the fix changed, but you approved it, so it would have shipped. That's what Kafka's reviewers did too.{:else if verdict === 'sensed'}You were suspicious, but none of your comments were within three lines of the lines that broke.{:else}Nothing you wrote was within three lines of the lines that broke.{/if}
       </p>
     </div>
   </div>

@@ -59,7 +59,7 @@ export type comment_position = {
 
 export type decision = 'approved' | 'changes_requested' | 'merged' | 'none';
 
-export type verdict = 'caught' | 'sensed' | 'missed' | 'correct_pass' | 'false_alarm' | 'undecided';
+export type verdict = 'caught' | 'sensed' | 'commented_approved' | 'missed' | 'correct_pass' | 'false_alarm' | 'undecided';
 
 export type third = 'first' | 'middle' | 'last';
 

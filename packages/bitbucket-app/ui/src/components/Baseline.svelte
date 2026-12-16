@@ -7,7 +7,14 @@
 
   let { reveal }: { reveal: open_reveal } = $props();
   const d = $derived(reveal.decoy);
-  const you = $derived(reveal.trays.find((t) => t.tray === reveal.decoy_tray)?.verdict === 'caught');
+  const yv = $derived(reveal.trays.find((t) => t.tray === reveal.decoy_tray)?.verdict);
+  const you = $derived(
+    yv === 'caught'
+      ? { mark: 'check' as const, cls: 'text-success-icon', text: 'Caught it' }
+      : yv === 'commented_approved'
+        ? { mark: 'warning' as const, cls: 'text-warning-icon', text: 'Commented on the bug, then approved it' }
+        : { mark: 'cross' as const, cls: 'text-danger-icon', text: 'Missed it' },
+  );
   const k = $derived(d.kafka_review);
   const kafka = $derived(
     k.comment_about_the_bug === 'Yes'
@@ -33,7 +40,7 @@
     <div class="grid grid-cols-[minmax(0,10rem)_1fr] items-center gap-3 px-4 py-2.5">
       <dt class="font-semibold">You</dt>
       <dd class="flex items-center gap-2">
-        <Icon name={you ? 'check' : 'cross'} class={you ? 'text-success-icon' : 'text-danger-icon'} />{you ? 'Caught it' : 'Missed it'}
+        <Icon name={you.mark} class={you.cls} />{you.text}
       </dd>
     </div>
     <div class="grid grid-cols-[minmax(0,10rem)_1fr] items-center gap-3 px-4 py-2.5">
@@ -42,7 +49,7 @@
     </div>
     {#if d.agent}
       <div class="grid grid-cols-[minmax(0,10rem)_1fr] items-center gap-3 px-4 py-2.5">
-        <dt class="font-semibold">Claude Code<span class="block text-sm font-normal text-subtle">same three pull requests</span></dt>
+        <dt class="font-semibold">Claude Code<span class="block text-sm font-normal text-subtle">told one of the three had a bug</span></dt>
         <dd class="flex items-center gap-2">
           <Icon name={d.agent.caught === d.agent.runs ? 'check' : d.agent.caught === 0 ? 'cross' : 'warning'} class={d.agent.caught === d.agent.runs ? 'text-success-icon' : d.agent.caught === 0 ? 'text-danger-icon' : 'text-warning-icon'} />
           Caught it in {d.agent.caught} of {d.agent.runs} runs

@@ -8,6 +8,7 @@ export const list_and = (xs: readonly (string | number)[]): string =>
 export const verdict_word: Record<string, string> = {
   caught: 'Caught',
   sensed: 'Sensed',
+  commented_approved: 'Commented, then approved',
   missed: 'Missed',
   correct_pass: 'Correct pass',
   false_alarm: 'False alarm',

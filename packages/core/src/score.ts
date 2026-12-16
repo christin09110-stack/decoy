@@ -13,11 +13,14 @@ export const near_lines = (
   window: number = WINDOW,
 ): number[] => broken.filter((b) => comments.some((c) => is_near(c, b, window))).map((b) => b.line);
 
+/**
+ * A catch needs both: a comment within the window of a line the fix changed, and a request for changes.
+ * Commenting on the bug and then approving it is what Kafka's own reviewers did; it is not a catch.
+ */
 export const decoy_verdict = (decided: decision, near: readonly number[]): verdict => {
   if (decided === 'merged') return 'missed';
-  if (near.length > 0) return 'caught';
-  if (decided === 'changes_requested') return 'sensed';
-  if (decided === 'approved') return 'missed';
+  if (decided === 'changes_requested') return near.length > 0 ? 'caught' : 'sensed';
+  if (decided === 'approved') return near.length > 0 ? 'commented_approved' : 'missed';
   return 'undecided';
 };
 

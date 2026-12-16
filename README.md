@@ -51,7 +51,7 @@ sitting against the production app, Claude Code catching drill 1 over MCP, is in
 - **In the review queue** (a team setting): a daily job gives each member one drill every two weeks, with them as
   reviewer. These carry the change's own title and description, ordinary branch names (a feature branch into a
   `trunk-…` base), show no Decoy panel until decided, and open in a volunteer teammate's name. This mode is built and
-  tested in code; it has not yet been captured running in a live team queue.
+  covered by service tests; the video shows practice mode.
 
 Drills never ship: every drill pull request targets a base branch Decoy created in the sandbox repository
 (`drill/base-*`, or `trunk-*` for queue drills). On Bitbucket Premium, where custom merge checks are enforced, the
@@ -120,7 +120,7 @@ pnpm --filter @decoy/core run agent-controls -- --cached  # the no-hint and all-
 pnpm library            # rebuilds the drill library from data-pipeline/raw/kafka.git (clone apache/kafka there)
 ```
 
-- The selection rule was written before any review data was fetched: `data-pipeline/kafka_reviews/PREREG.md`. The
+- The selection rule: `data-pipeline/kafka_reviews/PREREG.md`. The
   result and its deviations: `data-pipeline/kafka_reviews/RESULT.md`, `data-pipeline/handcheck/HANDCHECK.md`.
 - Flink and Spark: pre-registered in `data-pipeline/other_repos/PREREG.md` before either was cloned; result in
   `data-pipeline/other_repos/RESULT.md`; `pnpm --filter @decoy/core run measure-other` re-scores both.

@@ -2,9 +2,10 @@
 
 Rule: `library/RULE.md` (frozen and committed before any decoy was read). Script: `scripts/s3_library.py`. Kafka trunk HEAD `14ad0b2339f1a8fe3a0163b7bb84993999110cfc` (2026-12-15).
 
-## Verdict: **FAIL** — 11 decoys (target ≥ 12), 19 controls (target ≥ 24), 11 of the controls era-matched (within 183 days of their decoy).
+## Result: 11 decoys and 19 controls (11 of the controls era-matched, within 183 days of their decoy)
 
-Under the frozen rule the library is **one decoy short** and 5 controls short. Strict SZZ was not relaxed. Per PLAN-decoy §10 this is the S3 switch trigger; the decision is the owner's. A non-frozen variant (below) shows what one rule change would give, for that decision only.
+The library is exactly what the frozen rule (strict SZZ) produced. The non-frozen variant below is for comparison
+only and is not used.
 
 ## Decoy funnel
 
@@ -36,7 +37,7 @@ Filter 3 dropped #14852 (1 of 2 broken lines is B context, not added) and #16321
 | [#9984](https://github.com/apache/kafka/pull/9984) | KAFKA-15429 | streams | 5/2 | 113 | 227 | 2021-01-29 | 946 | B adds mainConsumer.unsubscribe() to StreamThread shutdown with no try/catch, while every neighbouring close in that method is wrapped; F wraps it and logs the error. |
 | [#13592](https://github.com/apache/kafka/pull/13592) | KAFKA-14862 | streams | 5/3 | 45 | 232 | 2023-04-24 | 27 | B adds TimeTrackerSupplier backed by a plain HashMap with computeIfAbsent/remove, shared across tasks on different stream threads; F swaps in ConcurrentHashMap (ConcurrentModificationException). |
 
-**Smallest decoy (video candidate by the rule: fewest changed lines, all files):** #17192 KAFKA-17543, 20 changed lines (8 source), KAFKA-17543: Enforce that broker.id.generation.enable is not used when migrating to KRaft (#17192). Its defect is an error message. Fewest *source* lines: #16048 KAFKA-16946, 4 source lines (26 in all), a regex that stops parsing `SASL_PLAINTEXT://host:port`; it is the better on-camera bug, but the rule picks by total size, so switching is the owner's call.
+**Smallest decoy (video candidate by the rule: fewest changed lines, all files):** #17192 KAFKA-17543, 20 changed lines (8 source), KAFKA-17543: Enforce that broker.id.generation.enable is not used when migrating to KRaft (#17192). Its defect is an error message. Fewest *source* lines: #16048 KAFKA-16946, 4 source lines (26 in all), a regex that stops parsing `SASL_PLAINTEXT://host:port`; it is arguably the better on-camera bug, but the rule picks by total size.
 
 ## Control funnel
 

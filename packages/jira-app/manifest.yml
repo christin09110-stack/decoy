@@ -121,7 +121,7 @@ modules:
       name: Reveal
       function: fn-reveal
       actionVerb: GET
-      description: After all three trays have a decision, reveal which tray was the decoy, the lines the real fix changed, the Kafka Jira key, days until it was found, and the verdict for each tray (caught, sensed, missed, correct pass, false alarm).
+      description: After all three trays have a decision, reveal which tray was the decoy, the lines the real fix changed, the Kafka Jira key, days until it was found, and each tray's verdict (caught needs a comment on the fixed lines and a request for changes).
       inputs:
         sitting_id:
           title: Sitting id
