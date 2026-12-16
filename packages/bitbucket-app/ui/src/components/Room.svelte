@@ -80,8 +80,8 @@
   {:else if data}
     <header class="max-w-measure">
       <p class="eyebrow">Review drill</p>
-      <h1 class="mt-2 font-display text-headline font-semibold tracking-tight" style="font-stretch: 92%">
-        Apache Kafka reviewers approved <span class="num text-threat">{data.headline.misses} of {data.headline.of}</span>
+      <h1 class="mt-2 font-display text-headline font-semibold" style="font-stretch: 94%">
+        Apache Kafka reviewers approved <span class="text-threat [font-variant-numeric:tabular-nums]">{data.headline.misses} of {data.headline.of}</span>
         changes that later needed a bug fix without a comment on the lines that broke.
       </h1>
       <p class="mt-4 text-lead text-muted">
@@ -134,7 +134,7 @@
       <p class="mt-6 max-w-measure border-l-2 border-threat pl-3 text-small" role="alert">{error}</p>
     {/if}
 
-    <TeamPanel team={data.team} />
+    <TeamPanel team={data.team} show_you={!open} />
     <Different />
     <Rules />
   {:else}

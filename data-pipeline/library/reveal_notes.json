@@ -1,0 +1,13 @@
+{
+  "9984": "The change added mainConsumer.unsubscribe() to the stream thread's shutdown without a try/catch, although every other close in that method is wrapped. When unsubscribe threw, the error escaped the shutdown. The fix wraps it and logs the error.",
+  "10921": "The change made the map of store providers a plain HashMap, and stream threads added and removed entries while interactive queries were reading it. The fix makes it a ConcurrentHashMap.",
+  "11151": "The change treats a TimeoutException from consumer.position() as impossible and rethrows it as a fatal IllegalStateException; its own comment says the call never blocks. It does time out, and that crashed the thread. The fix logs the timeout instead.",
+  "13592": "The change keeps per-task time trackers in a plain HashMap with computeIfAbsent and remove, shared by tasks on different stream threads. That threw ConcurrentModificationException. The fix uses a ConcurrentHashMap.",
+  "13591": "The change catches errors from beginAbort() inside the shutdown loop that runs while a transaction is open, but never ends the loop. A persistent error made the producer spin forever on close. The fix forces the close in the catch.",
+  "14115": "The new state check logs this.getClass().getSimpleName() as the name of the skipped event, but `this` is the driver, so every log line named KRaftMigrationDriver. The fix passes the event in.",
+  "14149": "The change logs the total capacity as stream().map(...).reduce(Integer::sum), which returns an Optional, so the log printed Optional[n]. The fix adds .orElse(0).",
+  "16048": "The new HOST_PORT_PATTERN only allows letters, digits, '+', '-' and '.' before ://, so listener names with an underscore, like SASL_PLAINTEXT://host:9092, stopped parsing. The fix widens that character class.",
+  "16217": "The change moved from a blocking get(), where getCause() unwrapped an ExecutionException, to whenComplete(), but kept exception.getCause(). That threw away the real error. The fix passes the exception itself.",
+  "17192": "Both new error messages are wrong: they say 'migration to ZK' for a migration away from ZooKeeper, and one says 'broker broker.id'. The fix rewrites both messages and the check.",
+  "17684": "The checker hard-codes refs/heads/trunk and walks up the folders until one is literally named 'kafka', so it failed in pull request builds and in checkouts with any other folder name. The fix looks for .git and takes the ref as an argument."
+}

@@ -40,7 +40,7 @@
 
 <section class="mt-10 {compact ? '' : 'border-t border-rule pt-8'}" aria-labelledby="reveal-h">
   <p class="eyebrow">Reveal</p>
-  <h2 id="reveal-h" class="mt-2 font-display text-headline font-semibold" style="font-stretch: 92%">
+  <h2 id="reveal-h" class="mt-2 font-display text-headline font-semibold" style="font-stretch: 94%">
     Tray {reveal.decoy_tray} was the decoy.
   </h2>
   <p class="mt-3 flex max-w-measure items-start gap-2 text-lead">

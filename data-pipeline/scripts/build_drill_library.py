@@ -131,6 +131,7 @@ def main():
     for ln in open(os.path.join(ROOT, "data-pipeline", "handcheck", "anchors.jsonl")):
         r = json.loads(ln)
         anchors[r["pr"]] = r
+    notes = json.load(open(os.path.join(LIB, "reveal_notes.json")))
     snapshots, items, batches = {}, [], []
     for d in sorted(decoys, key=lambda x: x["B_date"]):
         rec = build_item("decoy", d["B"], d, snapshots)
@@ -149,7 +150,8 @@ def main():
             },
             "days_to_fix": d["days_B_to_F"],
             "broken": [{"path": b["path"], "line": b["line"], "text": b["text"]} for b in d["broken"]],
-            "bug_note": d["hand_check"],
+            "bug_note": notes[str(d["pr"])],
+            "hand_check": d["hand_check"],
             "kafka_review": {
                 "approvers": len(s.get("approvers", [])),
                 "inline_comments": s.get("n_inline_nonauthor", 0),

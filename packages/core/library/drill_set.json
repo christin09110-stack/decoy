@@ -78,7 +78,7 @@
      "text": "mainConsumer.unsubscribe();"
     }
    ],
-   "bug_note": "B adds mainConsumer.unsubscribe() to StreamThread shutdown with no try/catch, while every neighbouring close in that method is wrapped; F wraps it and logs the error.",
+   "bug_note": "The change added mainConsumer.unsubscribe() to the stream thread's shutdown without a try/catch, although every other close in that method is wrapped. When unsubscribe threw, the error escaped the shutdown. The fix wraps it and logs the error.",
    "date": "2021-01-29T12:35:34-08:00",
    "days_to_fix": 946,
    "description": "Add timeout to remove thread, and trigger thread to explicitly leave the group even in case of static membership",
@@ -122,6 +122,7 @@
     "sha": "d293cd0735e050325eb7d2eafec435ec8aec92eb",
     "subject": "KAFKA-15429: catch+log errors from unsubscribe in streamthread shutdown (#14325)"
    },
+   "hand_check": "B adds mainConsumer.unsubscribe() to StreamThread shutdown with no try/catch, while every neighbouring close in that method is wrapped; F wraps it and logs the error.",
    "item_id": "d9984",
    "kafka_review": {
     "approvers": 2,
@@ -243,7 +244,7 @@
      "text": "this.storeProviders = new HashMap<>();"
     }
    ],
-   "bug_note": "B turns QueryableStoreProvider.storeProviders into a HashMap that is now mutated when stream threads are added/removed while interactive queries read it; F makes it a ConcurrentHashMap.",
+   "bug_note": "The change made the map of store providers a plain HashMap, and stream threads added and removed entries while interactive queries were reading it. The fix makes it a ConcurrentHashMap.",
    "date": "2021-07-21T13:23:15-07:00",
    "days_to_fix": 931,
    "description": "When a new thread is added the queryable store providers continues to use the store providers it was given when KafkaStreams was instantiated. This means IQ will start performing lookups against an out-of-date list of threads, and may eventually become completely broken. We must make sure the QueryableStoreProvider is updated when threads are added and removed.",
@@ -287,6 +288,7 @@
     "sha": "87c7fc0cd73be49c7d942ad23caf266d5b71263c",
     "subject": "KAFKA-16055: Thread unsafe use of HashMap stored in QueryableStoreProvider#storeProviders (#15121)"
    },
+   "hand_check": "B turns QueryableStoreProvider.storeProviders into a HashMap that is now mutated when stream threads are added/removed while interactive queries read it; F makes it a ConcurrentHashMap.",
    "item_id": "d10921",
    "kafka_review": {
     "approvers": 1,
@@ -407,7 +409,7 @@
      "text": "throw new IllegalStateException(error);"
     }
    ],
-   "bug_note": "B rethrows a TimeoutException from consumer.position() as a fatal IllegalStateException on the assumption (stated in B's own comment) that it never blocks; F found it does time out and logs it instead.",
+   "bug_note": "The change treats a TimeoutException from consumer.position() as impossible and rethrows it as a fatal IllegalStateException; its own comment says the call never blocks. It does time out, and that crashed the thread. The fix logs the timeout instead.",
    "date": "2021-08-05T13:41:46-07:00",
    "days_to_fix": 616,
    "description": "",
@@ -433,6 +435,7 @@
     "sha": "20028e24cca91422b8f02fdbf45d2cd9ef24c901",
     "subject": "KAFKA-14054: Handle TimeoutException gracefully (#13534)"
    },
+   "hand_check": "B rethrows a TimeoutException from consumer.position() as a fatal IllegalStateException on the assumption (stated in B's own comment) that it never blocks; F found it does time out and logs it instead.",
    "item_id": "d11151",
    "kafka_review": {
     "approvers": 1,
@@ -512,7 +515,7 @@
      "text": "private final Map<TaskId, TimeTracker> tracker = new HashMap<>();"
     }
    ],
-   "bug_note": "B adds TimeTrackerSupplier backed by a plain HashMap with computeIfAbsent/remove, shared across tasks on different stream threads; F swaps in ConcurrentHashMap (ConcurrentModificationException).",
+   "bug_note": "The change keeps per-task time trackers in a plain HashMap with computeIfAbsent and remove, shared by tasks on different stream threads. That threw ConcurrentModificationException. The fix uses a ConcurrentHashMap.",
    "date": "2023-04-24T12:40:25-07:00",
    "days_to_fix": 27,
    "description": "Stream-stream outer join, uses a \"shared time tracker\" to track stream-time progress for left and right input in a single place. This time tracker is incorrectly shared across tasks.\n\nThis PR introduces a supplier to create a \"shared time tracker\" object per task, to be shared between the left and right join processors.",
@@ -556,6 +559,7 @@
     "sha": "e96a463561ca8974fca37562b8675ae8ae4aff29",
     "subject": "KAFKA-14862 (HOTFIX): Fix ConcurrentModificationException (#13734)"
    },
+   "hand_check": "B adds TimeTrackerSupplier backed by a plain HashMap with computeIfAbsent/remove, shared across tasks on different stream threads; F swaps in ConcurrentHashMap (ConcurrentModificationException).",
    "item_id": "d13592",
    "kafka_review": {
     "approvers": 2,
@@ -665,7 +669,7 @@
      "text": "log.error(\"Error in kafka producer I/O thread while aborting transaction: \", e);"
     }
    ],
-   "bug_note": "B wraps beginAbort() in try/catch inside the `while (!forceClose && hasOngoingTransaction())` shutdown loop, so a persistent error makes the loop spin forever; F sets forceClose in the catch.",
+   "bug_note": "The change catches errors from beginAbort() inside the shutdown loop that runs while a transaction is open, but never ends the loop. A persistent error made the producer spin forever on close. The fix forces the close in the catch.",
    "date": "2023-06-29T11:21:15-07:00",
    "days_to_fix": 274,
    "description": "Poison the transaction manager if we detect an illegal transition in the Sender thread. A ThreadLocal in is stored in TransactionManager so that the Sender can inform TransactionManager which thread it's using.",
@@ -703,6 +707,7 @@
     "sha": "6e4a098055d5ef852022a76a6ea48ccb880f6342",
     "subject": "KAFKA-16217: Stop the abort transaction try loop when closing producers (#15541)"
    },
+   "hand_check": "B wraps beginAbort() in try/catch inside the `while (!forceClose && hasOngoingTransaction())` shutdown loop, so a persistent error makes the loop spin forever; F sets forceClose in the catch.",
    "item_id": "d13591",
    "kafka_review": {
     "approvers": 1,
@@ -841,7 +846,7 @@
      "text": "if (checkDriverState(MigrationDriverState.KRAFT_CONTROLLER_TO_BROKER_COMM)) {"
     }
    ],
-   "bug_note": "B's new checkDriverState() logs this.getClass().getSimpleName() as 'the event', but `this` is the driver, so every skipped-event log names KRaftMigrationDriver; F passes the event in.",
+   "bug_note": "The new state check logs this.getClass().getSimpleName() as the name of the skipped event, but `this` is the driver, so every log line named KRaftMigrationDriver. The fix passes the event in.",
    "date": "2023-07-28T13:02:47-04:00",
    "days_to_fix": 93,
    "description": "",
@@ -873,6 +878,7 @@
     "sha": "2736a2e50adb87ef94c977acfeeef1cf5294183f",
     "subject": "KAFKA-15689: Logging skipped event when expected migration state is wrong (#14646)"
    },
+   "hand_check": "B's new checkDriverState() logs this.getClass().getSimpleName() as 'the event', but `this` is the driver, so every skipped-event log names KRaftMigrationDriver; F passes the event in.",
    "item_id": "d14115",
    "kafka_review": {
     "approvers": 1,
@@ -940,7 +946,7 @@
      "text": "clientStates.values().stream().map(ClientState::capacity).reduce(Integer::sum),"
     }
    ],
-   "bug_note": "B logs `stream().map(ClientState::capacity).reduce(Integer::sum)`, which is an Optional, so the log prints Optional[n]; F adds .orElse(0). Minor (log output) but in B's diff.",
+   "bug_note": "The change logs the total capacity as stream().map(...).reduce(Integer::sum), which returns an Optional, so the log printed Optional[n]. The fix adds .orElse(0).",
    "date": "2023-08-30T13:29:38-07:00",
    "days_to_fix": 189,
    "description": "Minor fix to avoid creating unnecessary standby tasks, especially when these may be surprising or unexpected as in the case of an application with num.standby.replicas = 0 and warmup replicas disabled.\n\nThe \"bug\" here was introduced during the fix for an issue with cooperative rebalancing and in-memory stores. The fundamental problem is that in-memory stores cannot be unassigned from a consumer for any period, however temporary, without being closed and losing all the accumulated state. This caused some grief when the new HA task assignor would assign an active task to a node based on the readiness of the standby version of that task, but would have to remove the active task from the initial assignment so it could first be revoked from its previous owner, as per the cooperative rebalancing protocol. This temporary gap in any version of that task among the consumer's assignment for that one intermediate rebalance would end up causing the consumer to lose all state for it, in the case of in-memory stores.\n\nTo fix this, we simply began to place standby tasks on the intended recipient of an active task awaiting revocation by another consumer. However, the fix was a bit of an overreach,",
@@ -972,6 +978,7 @@
     "sha": "d8dd068a626dcab538c2b234ffd8799a94b2f0ed",
     "subject": "KAFKA-15964: fix flaky StreamsAssignmentScaleTest (#15485)"
    },
+   "hand_check": "B logs `stream().map(ClientState::capacity).reduce(Integer::sum)`, which is an Optional, so the log prints Optional[n]; F adds .orElse(0). Minor (log output) but in B's diff.",
    "item_id": "d14149",
    "kafka_review": {
     "approvers": 1,
@@ -1069,7 +1076,7 @@
      "text": "private static final Pattern HOST_PORT_PATTERN = Pattern.compile(\"^(?:[a-zA-Z][a-zA-Z\\\\d+-.]*://)?\\\\[?([0-9a-zA-Z\\\\-._%:]+)\\\\]?:([0-9]+)$\");"
     }
    ],
-   "bug_note": "B's new HOST_PORT_PATTERN only accepts a scheme of letters, digits, '+', '-', '.', so listener names with '_' (SASL_PLAINTEXT://host:port) no longer parse; F widens the scheme class. The regex is in B's diff.",
+   "bug_note": "The new HOST_PORT_PATTERN only allows letters, digits, '+', '-' and '.' before ://, so listener names with an underscore, like SASL_PLAINTEXT://host:9092, stopped parsing. The fix widens that character class.",
    "date": "2024-05-31T16:50:27+08:00",
    "days_to_fix": 14,
    "description": "Modify regex of HOST_PORT_PATTERN to prevent malformed hosts and ports.",
@@ -1095,6 +1102,7 @@
     "sha": "09bc5be63e16aaf19e2325099c9c6b5c07f4606f",
     "subject": "KAFKA-16946: Utils.getHost/getPort cannot parse SASL_PLAINTEXT://host:port (#16319)"
    },
+   "hand_check": "B's new HOST_PORT_PATTERN only accepts a scheme of letters, digits, '+', '-', '.', so listener names with '_' (SASL_PLAINTEXT://host:port) no longer parse; F widens the scheme class. The regex is in B's diff.",
    "item_id": "d16048",
    "kafka_review": {
     "approvers": 1,
@@ -1186,7 +1194,7 @@
      "text": "completeAllExceptionally(topicFutures.values(), exception.getCause());"
     }
    ],
-   "bug_note": "B moves from clusterResult.nodes().get() (ExecutionException, so getCause() was right) to whenComplete() but keeps exception.getCause(), which drops the real error; F passes the exception itself. Both old and new code are in B's diff.",
+   "bug_note": "The change moved from a blocking get(), where getCause() unwrapped an ExecutionException, to whenComplete(), but kept exception.getCause(). That threw away the real error. The fix passes the exception itself.",
    "date": "2024-06-06T18:11:43-04:00",
    "days_to_fix": 1,
    "description": "",
@@ -1212,6 +1220,7 @@
     "sha": "96036aee855ba0ec1d562904636ea0ff433bce7f",
     "subject": "KAFKA-16916: Fixing error in completing future (#16249)"
    },
+   "hand_check": "B moves from clusterResult.nodes().get() (ExecutionException, so getCause() was right) to whenComplete() but keeps exception.getCause(), which drops the real error; F passes the exception itself. Both old and new code are in B's diff.",
    "item_id": "d16217",
    "kafka_review": {
     "approvers": 4,
@@ -1308,7 +1317,7 @@
      "text": "\"broker broker.id.generation.enable is incompatible with migration to ZK. Please disable it before enabling migration\")"
     }
    ],
-   "bug_note": "B's new require() messages are wrong ('migration to ZK' for a migration from ZooKeeper, 'broker broker.id...'); F rewrites both messages and the check. Message defect, visible in B's diff.",
+   "bug_note": "Both new error messages are wrong: they say 'migration to ZK' for a migration away from ZooKeeper, and one says 'broker broker.id'. The fix rewrites both messages and the check.",
    "date": "2024-09-13T17:24:48-07:00",
    "days_to_fix": 4,
    "description": "",
@@ -1346,6 +1355,7 @@
     "sha": "09e3c12057b1e15ad2a9fb85af452fd3c3dc87e1",
     "subject": "KAFKA-17543: Improve and clarify the error message about generated broker IDs in migration (#17210)"
    },
+   "hand_check": "B's new require() messages are wrong ('migration to ZK' for a migration from ZooKeeper, 'broker broker.id...'); F rewrites both messages and the check. Message defect, visible in B's diff.",
    "item_id": "d17192",
    "kafka_review": {
     "approvers": 2,
@@ -1474,7 +1484,7 @@
      "text": "String gitContent = GetDataFromGit(filePath, rootKafkaDirectory);"
     }
    ],
-   "bug_note": "B hard-codes refs/heads/trunk and walks up until the directory is literally named 'kafka', so the checker fails in PR builds/checkouts named otherwise; F looks for .git and takes the ref as an argument.",
+   "bug_note": "The checker hard-codes refs/heads/trunk and walks up the folders until one is literally named 'kafka', so it failed in pull request builds and in checkouts with any other folder name. The fix looks for .git and takes the ref as an argument.",
    "date": "2024-11-22T14:02:31-08:00",
    "days_to_fix": 9,
    "description": "Add git support for schema compatibility checker. Pulls in valid schema from remote git trunk branch to check with edited schema in local branch. Adds new option for command line verify-evolution-git which takes in a required file name.",
@@ -1518,6 +1528,7 @@
     "sha": "c3d22180d45dba3caeb25ffaea36142140662900",
     "subject": "KAFKA-18128 Fix failed test MetadataSchemaCheckerToolTest.testVerifyEvolutionGit in PR (#17996)"
    },
+   "hand_check": "B hard-codes refs/heads/trunk and walks up until the directory is literally named 'kafka', so the checker fails in PR builds/checkouts named otherwise; F looks for .git and takes the ref as an argument.",
    "item_id": "d17684",
    "kafka_review": {
     "approvers": 1,

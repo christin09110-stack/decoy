@@ -3,7 +3,7 @@
   import Gauges from './Gauges.svelte';
   import PositionStrip from './PositionStrip.svelte';
 
-  let { team, standalone = false }: { team: team_view; standalone?: boolean } = $props();
+  let { team, standalone = false, show_you = true }: { team: team_view; standalone?: boolean; show_you?: boolean } = $props();
 </script>
 
 <section class="{standalone ? '' : 'mt-14 border-t border-rule pt-8'}" aria-labelledby="team-h">
@@ -21,6 +21,8 @@
       Team counts appear once {team.min_team} people have sat drills; until then each reviewer sees only their own.
     </p>
   {/if}
-  <Gauges title="You" gauges={team.you} decoys={team.you.decoys} />
+  {#if show_you && team.you.decoys > 0}
+    <Gauges title="You" gauges={team.you} decoys={team.you.decoys} />
+  {/if}
   {#if !team.team}<PositionStrip positions={team.you.positions} />{/if}
 </section>
