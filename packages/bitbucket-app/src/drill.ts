@@ -15,7 +15,7 @@ import {
 import type { library_item, tray_letter } from '@decoy/core';
 import type { bb } from './bb_rest';
 import { keys, LOAD_STEPS, update } from './store';
-import type { batch_record, kv, repo_record } from './store';
+import type { author_record, batch_record, kv, repo_record } from './store';
 
 export const DRILL_REPO = 'decoy-drill-kafka';
 
@@ -25,6 +25,27 @@ export type drill_deps = {
   readonly now: () => string;
   readonly rand: () => number;
   readonly hash_id: (account_id: string) => Promise<string>;
+  /** Bitbucket as a given member (Forge asUser). Present when the app may act for an opted-in drill author. */
+  readonly bb_as?: (account_id: string) => bb;
+};
+
+export const AUTHOR_TERM_MS = 14 * 86_400_000;
+
+export const active_author = async (d: Pick<drill_deps, 'store' | 'now'>, ws: string): Promise<author_record | undefined> => {
+  const a = await d.store.get<author_record>(keys.author(ws));
+  return a && Date.parse(d.now()) - Date.parse(a.since) < AUTHOR_TERM_MS ? a : undefined;
+};
+
+/** Volunteer (or stand down) as drill author for the next fortnight. */
+export const toggle_author = async (d: Pick<drill_deps, 'store' | 'now'>, ws: string, account_id: string): Promise<boolean> => {
+  const a = await active_author(d, ws);
+  if (a?.account_id === account_id) {
+    await d.store.del(keys.author(ws));
+    return false;
+  }
+  if (a) throw new Error('Someone has already volunteered this fortnight.');
+  await d.store.set(keys.author(ws), { account_id, since: d.now() });
+  return true;
 };
 
 const README = `# Decoy drill room
@@ -106,6 +127,10 @@ export const current_batch = async (store: kv, ws: string, reviewer: string): Pr
 /** Start a sitting. If one is already loading, return it rather than dealing a second. */
 export const start_sitting = async (d: drill_deps, ws: string, account_id: string): Promise<batch_record> => {
   const reviewer = await d.hash_id(account_id);
+  const author = await active_author(d, ws);
+  if (author?.account_id === account_id) {
+    throw new Error('You are the drill author this fortnight, so you sit no drills until your turn ends. Stand down to sit one.');
+  }
   const current = await current_batch(d.store, ws, reviewer);
   if (current && current.status === 'loading') return current;
   const pick = next_batch(DRILL_SET.batches, DRILL_SET.items, await sat_decoys(d.store, ws, reviewer));
@@ -149,7 +174,8 @@ const step = (d: Pick<drill_deps, 'store'>, id: string, patch: Partial<batch_rec
   update<batch_record>(d.store, keys.batch(id), (old) => ({ ...(old as batch_record), ...patch }));
 
 /** Put one tray up: base branch with the parent's files, head branch with the change, PR head → base. */
-const load_tray = async (d: drill_deps, repo: repo_record, b: batch_record, tray: tray_letter, main: string, reviewer_uuids: readonly string[]) => {
+const load_tray = async (d0: drill_deps, repo: repo_record, b: batch_record, tray: tray_letter, main: string, reviewer_uuids: readonly string[], as_author?: bb) => {
+  const d = as_author ? { ...d0, bb: as_author } : d0;
   const item = item_by_id(b.tray_map[tray]);
   const snap = snapshot_of(item.item_id);
   const names = branch_names(b.token, tray);
@@ -198,7 +224,9 @@ export const load_step = async (d: drill_deps, batch_id: string, account_id: str
     if (!main) throw new Error('the drill repo has no main branch');
     const tray = TRAY_LETTERS.find((t) => !b.prs[t]);
     if (!tray) return await step(d, batch_id, { status: 'ready', progress: LOAD_STEPS, claimed_at: '' });
-    const pr_id = await load_tray(d, repo, b, tray, main, b.reviewer_uuid ? [b.reviewer_uuid] : []);
+    const author = await active_author(d, b.workspace);
+    const as_author = author && author.account_id !== account_id && d.bb_as ? d.bb_as(author.account_id) : undefined;
+    const pr_id = await load_tray(d, repo, b, tray, main, b.reviewer_uuid ? [b.reviewer_uuid] : [], as_author);
     const prs = { ...b.prs, [tray]: pr_id };
     const done = TRAY_LETTERS.every((t) => prs[t]);
     return await step(d, batch_id, { prs, progress: done ? LOAD_STEPS : b.progress + 3, status: done ? 'ready' : 'loading', claimed_at: '' });

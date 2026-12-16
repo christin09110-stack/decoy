@@ -1,0 +1,8 @@
+{
+ "run": 3,
+ "drill": 1,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 16976,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":898,\"why\":\"This new hard failure applies to controller-only nodes, which never use inter.broker.listener.name. Many deployments share one config file between brokers and controllers, or set inter.broker.listener.name to the controller listener. Those controllers start fine today and would fail at startup after an upgrade. Calling interBrokerListenerName here also brings in the broker-side check of the security.inter.broker.protocol / inter.broker.listener.name combination. That check can throw an unrelated ConfigException on a controller. A warning, or skipping the setting for controllers, would be safer than require().\"},{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":899,\"why\":\"There is a stray single quote at the end of the error message ('...=controller''). The test only passes because it checks with 'contains'.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":970,\"why\":\"The message says 'migration to ZK', but this is migration to KRaft. It also repeats 'broker'. The check is redundant too: line 850 together with the brokerId >= 0 branch already guarantees it.\"}]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T01:06:28.454Z"
+}

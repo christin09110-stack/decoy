@@ -32,6 +32,10 @@ export type batch_record = {
   readonly decisions?: Partial<Record<tray_letter, decision>>;
 };
 
+/** The opted-in drill author: drill PRs are opened in their name for a fortnight. Stored as given (needed to act
+ * as them); shown to nobody. */
+export type author_record = { readonly account_id: string; readonly since: string };
+
 export type repo_record = { readonly workspace: string; readonly slug: string; readonly uuid: string; readonly html: string };
 
 export type team_record = {
@@ -51,6 +55,7 @@ export const keys = {
   team: (ws: string) => `team:${safe(ws)}`,
   sync: () => 'jira-sync',
   last_dealt: (ws: string, reviewer: string) => `dealt:${safe(ws)}:${safe(reviewer)}`,
+  author: (ws: string) => `author:${safe(ws)}`,
 } as const;
 
 export const LOAD_STEPS = 11;

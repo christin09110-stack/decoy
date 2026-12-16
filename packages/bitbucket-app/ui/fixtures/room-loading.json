@@ -1,5 +1,10 @@
 {
  "room": {
+  "author": {
+   "active": false,
+   "is_you": false,
+   "until": null
+  },
   "headline": {
    "misses": 21,
    "of": 39,
@@ -73,6 +78,11 @@
   }
  },
  "load": {
+  "author": {
+   "active": false,
+   "is_you": false,
+   "until": null
+  },
   "headline": {
    "misses": 21,
    "of": 39,

@@ -7,6 +7,7 @@
   import TeamPanel from './TeamPanel.svelte';
   import Rules from './Rules.svelte';
   import Different from './Different.svelte';
+  import AuthorRota from './AuthorRota.svelte';
 
   let data = $state<room_data | null>(null);
   let error = $state<string | null>(null);
@@ -135,6 +136,7 @@
     {/if}
 
     <TeamPanel team={data.team} show_you={!open} />
+    {#if data.author}<AuthorRota author={data.author} onchange={(r) => (data = r)} />{/if}
     <Different />
     <Rules />
   {:else}

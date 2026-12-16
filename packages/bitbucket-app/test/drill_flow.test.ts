@@ -2,7 +2,7 @@ import { createHash } from 'crypto';
 import { DRILL_SET, item_by_id, prng, TRAY_LETTERS } from '@decoy/core';
 import type { tray_letter } from '@decoy/core';
 import { bb_api } from '../src/bb_rest';
-import { DRILL_REPO, load_batch, load_step, start_sitting, tray_description, tray_title, view_of } from '../src/drill';
+import { active_author, DRILL_REPO, load_batch, load_step, start_sitting, toggle_author, tray_description, tray_title, view_of } from '../src/drill';
 import type { drill_deps } from '../src/drill';
 import { merge_verdict, on_fulfilled } from '../src/events';
 import { decision_from_pr, positions_from_comments, reveal, settle_from_event } from '../src/reveal';
@@ -303,5 +303,48 @@ describe('adapters', () => {
   it('tray copy', () => {
     expect(tray_title('B', { title: 'Fix it' })).toBe('Tray B: Fix it');
     expect(tray_description('A', { description: '' })).toContain('(No description.)');
+  });
+});
+
+describe('volunteer drill author', () => {
+  const with_author = () => {
+    const ctx = setup();
+    const used: string[] = [];
+    const d = { ...ctx.d, bb_as: (who: string) => { used.push(who); return bb_api(fake_send(ctx.world)); } };
+    return { ...ctx, d, used };
+  };
+
+  it('opens drill PRs in the volunteer\'s name, not the app\'s', async () => {
+    const { d, used } = with_author();
+    expect(await toggle_author(d, WS, 'acc-volunteer')).toBe(true);
+    await sit(d);
+    expect(used.length).toBe(3);
+    expect(new Set(used)).toEqual(new Set(['acc-volunteer']));
+  });
+
+  it('the volunteer sits no drills during the term', async () => {
+    const { d } = with_author();
+    await toggle_author(d, WS, 'acc-volunteer');
+    await expect(start_sitting(d, WS, 'acc-volunteer')).rejects.toThrow('drill author this fortnight');
+  });
+
+  it('a second volunteer is refused; the first can stand down', async () => {
+    const { d } = with_author();
+    await toggle_author(d, WS, 'acc-volunteer');
+    await expect(toggle_author(d, WS, 'acc-other')).rejects.toThrow('already volunteered');
+    expect(await toggle_author(d, WS, 'acc-volunteer')).toBe(false);
+    expect(await active_author(d, WS)).toBeUndefined();
+  });
+
+  it('the term ends after a fortnight', async () => {
+    const { d, store } = with_author();
+    await store.set(keys.author(WS), { account_id: 'acc-volunteer', since: '2026-11-01T00:00:00Z' });
+    expect(await active_author(d, WS)).toBeUndefined();
+  });
+
+  it('without a volunteer, the app opens them', async () => {
+    const { d, used } = with_author();
+    await sit(d);
+    expect(used).toEqual([]);
   });
 });

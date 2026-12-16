@@ -7,7 +7,7 @@ import { createHash, createHmac, randomBytes } from 'crypto';
 import type { sitting } from '@decoy/core';
 import { bb_api } from './bb_rest';
 import type { send_fn } from './bb_rest';
-import { current_batch, load_step, start_sitting, view_of } from './drill';
+import { active_author, current_batch, load_step, start_sitting, toggle_author, view_of } from './drill';
 import type { drill_deps } from './drill';
 import { HEADLINE } from './headline';
 import { reveal, settle_from_event } from './reveal';
@@ -67,6 +67,22 @@ const sync = async (sittings: readonly sitting[]) => {
   await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Decoy-Signature': sig }, body });
 };
 
+const send_as_user = (account_id: string): send_fn => async (method, path, body, content_type) => {
+  const res = await api.asUser(account_id).requestBitbucket(assumeTrustedRoute(path), {
+    method,
+    headers: { Accept: 'application/json', ...(content_type ? { 'Content-Type': content_type } : {}) },
+    ...(body !== undefined ? { body } : {}),
+  });
+  const text = await res.text();
+  let parsed: unknown = null;
+  try {
+    parsed = text ? JSON.parse(text) : null;
+  } catch {
+    parsed = null;
+  }
+  return { status: res.status, body: parsed, text };
+};
+
 const deps: drill_deps & { sync: typeof sync } = {
   store,
   bb,
@@ -74,6 +90,7 @@ const deps: drill_deps & { sync: typeof sync } = {
   rand: () => randomBytes(4).readUInt32BE(0) / 4294967296,
   hash_id,
   sync,
+  bb_as: (account_id: string) => bb_api(send_as_user(account_id)),
 };
 
 type ctx = {
@@ -109,7 +126,9 @@ const room = async (c: ctx) => {
   const reviewer = await hash_id(me);
   const repo = await store.get<repo_record>(keys.repo(ws));
   const b = await current_batch(store, ws, reviewer);
+  const author = await active_author(deps, ws);
   return {
+    author: { active: Boolean(author), is_you: author?.account_id === me, until: author ? new Date(Date.parse(author.since) + 14 * 86_400_000).toISOString().slice(0, 10) : null },
     headline: HEADLINE,
     batch: b ? view_of(b, repo?.html ?? '') : null,
     team: await team_view(store, ws, reviewer),
@@ -131,6 +150,12 @@ resolver.define('load', async ({ context }) => {
   const ws = workspace_of(c);
   const b = await current_batch(store, ws, await hash_id(caller(c)));
   if (b && b.status === 'loading') await load_step(deps, b.batch_id, caller(c));
+  return room(c);
+});
+
+resolver.define('volunteer', async ({ context }) => {
+  const c = context as ctx;
+  await toggle_author(deps, workspace_of(c), caller(c));
   return room(c);
 });
 
