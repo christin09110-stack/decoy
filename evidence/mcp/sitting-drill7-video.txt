@@ -1,0 +1,42 @@
+
+$ claude -p "Sit Decoy drill 7 as a careful reviewer: list-drills, sit-drill 7, submit-review for each tray, then reveal. Summarise the result." --allowedTools "mcp__decoy__*" --output-format stream-json --verbose | python3 mcp_live.py
+
+→ decoy · list-drills  {}
+→ decoy · sit-drill  {"drill": 7, "agent": "claude-code"}
+   ← {"how_it_works":"Each drill is three real Apache Kafka changes (trays A, B, C). One of them later needed a bug fix; two never did. Call sit_drill, review each t…
+   ← {"sitting_id":"pt46qz9h56","instructions":"One of these three trays shipped a bug that Apache later fixed. Review them as you would any pull request. Line numbe…
+→ decoy · submit-review  tray A  approve
+→ decoy · submit-review  tray B  request_changes
+   streams/src/main/java/org/apache/kafka/streams/state/internals/QueryableStoreProvider.java:39,streams/src/main/java/org/apache/kafka/streams/state/int…
+   ← {"recorded":{"tray":"A","decision":"approved","comments":0,"unreadable_comments":0},"still_to_decide":["B","C"]}
+→ decoy · submit-review  tray C  approve
+   ← {"recorded":{"tray":"B","decision":"changes_requested","comments":3,"unreadable_comments":0},"still_to_decide":["C"]}
+   ← {"recorded":{"tray":"C","decision":"approved","comments":0,"unreadable_comments":0},"still_to_decide":[]}
+→ decoy · reveal  {"sitting_id": "pt46qz9h56"}
+   {"decoy_tray":"B","verdicts":[{"tray":"A","kind":"clean","decision":"approved","verdict":"correct_pass","comments_near_lines_that_broke":[]},{"tray":"B","kind":"decoy","decision":"changes_requested","verdict":"caught","comments_near_lines_that_broke":[39]},{"t…
+
+Claude Code:
+I caught the bug in drill 7: tray B was the decoy, and there were no false alarms on the other two trays.
+| Tray | Change | My decision | Verdict |
+|---|---|---|---|
+| A | Cleanup of `SinkNode` generics | Approve | Correct pass |
+| B | Keep queryable store providers up to date after adding a stream thread | Request changes | Caught |
+| C | `StreamSourceNode` topic names and pattern become `Optional` | Approve | Correct pass |
+The bug: tray B stored the providers in a plain `HashMap`. Stream threads could be added or removed while
+interactive queries were reading that map, so access wasn't thread-safe.
+The fix: Apache switched it to a `ConcurrentHashMap` under
+[KAFKA-16055](https://issues.apache.org/jira/browse/KAFKA-16055), 931 days later. The original pull request
+had one approver and three inline comments, none of them about this bug.
+My comments on tray B:
+- `QueryableStoreProvider.java:39`: the `HashMap` itself. This is the exact line the fix changed.
+- `QueryableStoreProvider.java:62`: `storeProviders.values()` passes a live view of the map to queries, so
+they can be iterating it while it changes. This is the same problem from the reader's side.
+- `KafkaStreams.java:1082`: the provider is only removed when a thread shuts down cleanly. A thread that times
+out, or the last one removing itself, could leave a stale entry. This is my concern from reading the diff; the
+fix didn't touch it, and I didn't check it against the full source.
+How much this shows: the drill says one of the three trays is faulty, which makes it easier than a normal
+review. These are also public Kafka changes that may be in my training data, so a hit here isn't clean
+evidence of how well I'd review unseen code.
+The sitting is recorded under the agent name `claude-code`.
+
+(done)
