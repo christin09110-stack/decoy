@@ -1,0 +1,8 @@
+{
+ "run": 1,
+ "drill": 1,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 16976,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":899,\"why\":\"There is a stray trailing single quote (`controller'`) at the end of the error message.\"}]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":850,\"why\":\"The message says 'migration to ZK', but the migration goes from ZK to KRaft. This check also duplicates the new check at line 969, so the two can drift apart and give inconsistent errors. Keep one check in one place.\"},{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":970,\"why\":\"The message also says 'migration to ZK' and has a doubled 'broker broker.id...'. It is also inconsistent with the line 850 message for the same condition.\"},{\"path\":\"core/src/main/scala/kafka/server/KafkaServer.scala\",\"line\":263,\"why\":\"Existing ZK clusters that rely on broker.id.generation.enable (broker.id=-1, with the generated id kept in meta.properties) used to migrate because nodeId was synced from the generated brokerId. That path is now rejected at config validation, before getOrGenerateBrokerId runs. This is a behavior regression for those clusters, and it needs a migration path or at least docs and upgrade notes.\"}]}]}\n```\n",
+ "at": "2026-12-16T01:00:46.067Z"
+}

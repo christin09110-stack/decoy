@@ -11,3 +11,4 @@ test-results/
 playwright-report/
 build/
 packages/bitbucket-app/e2e/results/
+packages/jira-app/e2e/results/

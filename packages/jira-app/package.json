@@ -6,7 +6,8 @@
   "main": "src/index.ts",
   "scripts": {
     "build": "pnpm --filter @decoy/jira-ui run build",
-    "test": "jest"
+    "test": "jest",
+    "e2e": "playwright test -c e2e/playwright.config.ts"
   },
   "dependencies": {
     "@decoy/core": "workspace:*",
