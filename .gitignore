@@ -5,3 +5,7 @@ node_modules/
 dist/
 data/raw/
 data-pipeline/raw/
+packages/*/ui/dist/
+packages/*/ui/dist-*/
+test-results/
+playwright-report/

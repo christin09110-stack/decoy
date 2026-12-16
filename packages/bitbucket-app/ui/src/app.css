@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Lightbox (light) and console (dark). Contrast of every text pairing is checked in test/contrast.test.ts. */
+:root {
+  --ground: 244 246 249;
+  --panel: 255 255 255;
+  --well: 236 240 246;
+  --ink: 14 21 38;
+  --muted: 74 84 104;
+  --rule: 207 213 224;
+  --cobalt: 37 76 214;
+  --on-cobalt: 255 255 255;
+  --threat: 176 18 92;
+  --threat-wash: 252 228 239;
+  --clear: 22 112 70;
+  --clear-wash: 223 243 232;
+  --mark: 150 80 0;
+  --mark-wash: 253 238 214;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-mode='light']) {
+    --ground: 11 16 32; --panel: 18 26 46; --well: 8 12 24; --ink: 220 230 242; --muted: 154 166 189; --rule: 44 56 86;
+    --cobalt: 110 145 255; --on-cobalt: 8 12 28; --threat: 255 92 160; --threat-wash: 64 18 44;
+    --clear: 80 200 140; --clear-wash: 14 48 34; --mark: 240 165 70; --mark-wash: 60 38 10;
+    color-scheme: dark;
+  }
+}
+[data-color-mode='dark'] {
+  --ground: 11 16 32; --panel: 18 26 46; --well: 8 12 24; --ink: 220 230 242; --muted: 154 166 189; --rule: 44 56 86;
+  --cobalt: 110 145 255; --on-cobalt: 8 12 28; --threat: 255 92 160; --threat-wash: 64 18 44;
+  --clear: 80 200 140; --clear-wash: 14 48 34; --mark: 240 165 70; --mark-wash: 60 38 10;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { @apply bg-ground text-ink font-sans text-body antialiased; }
+  body { margin: 0; }
+  :focus-visible { outline: 2px solid rgb(var(--cobalt)); outline-offset: 2px; }
+  a { @apply text-cobalt underline decoration-1 underline-offset-2; }
+  a:hover { @apply decoration-2; }
+}
+
+@layer components {
+  .eyebrow { @apply font-display text-micro uppercase text-muted; font-stretch: 85%; font-weight: 600; }
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center gap-2 rounded bg-cobalt px-5 font-display text-lead font-semibold text-on-cobalt;
+    @apply disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-quiet {
+    @apply inline-flex min-h-[36px] items-center gap-1.5 rounded border border-rule bg-panel px-3 text-small font-medium text-ink;
+  }
+  .btn-quiet:hover { @apply border-cobalt; }
+  .num { @apply font-mono; font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sweep { animation: none !important; display: none; }
+}

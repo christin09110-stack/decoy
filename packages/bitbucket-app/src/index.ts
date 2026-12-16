@@ -1,0 +1,180 @@
+// Forge entry points for Decoy for Bitbucket. Thin: read the context, build the deps, call the services.
+
+import api, { assumeTrustedRoute } from '@forge/api';
+import { Queue } from '@forge/events';
+import { kvs } from '@forge/kvs';
+import Resolver from '@forge/resolver';
+import { createHash, randomBytes } from 'crypto';
+import { bb_api } from './bb_rest';
+import type { send_fn } from './bb_rest';
+import { current_batch, load_batch, start_sitting, view_of } from './drill';
+import type { drill_deps } from './drill';
+import { HEADLINE } from './headline';
+import { reveal, settle_from_event } from './reveal';
+import { keys } from './store';
+import type { batch_record, kv, repo_record } from './store';
+import { card_view, team_view } from './team';
+import { merge_verdict, on_fulfilled } from './events';
+
+const store: kv = {
+  get: async <t>(k: string) => (await kvs.get(k)) as t | undefined,
+  set: async (k, v) => {
+    await kvs.set(k, v as never);
+  },
+  del: async (k) => {
+    await kvs.delete(k);
+  },
+};
+
+const send_as_app: send_fn = async (method, path, body, content_type) => {
+  const res = await api.asApp().requestBitbucket(assumeTrustedRoute(path), {
+    method,
+    headers: { Accept: 'application/json', ...(content_type ? { 'Content-Type': content_type } : {}) },
+    ...(body !== undefined ? { body } : {}),
+  });
+  const text = await res.text();
+  let parsed: unknown = null;
+  try {
+    parsed = text ? JSON.parse(text) : null;
+  } catch {
+    parsed = null;
+  }
+  return { status: res.status, body: parsed, text };
+};
+
+const bb = bb_api(send_as_app);
+const loader = new Queue({ key: 'drill-loader' });
+
+const salt = async (): Promise<string> => {
+  const known = await store.get<string>(keys.salt());
+  if (known) return known;
+  const fresh = randomBytes(16).toString('hex');
+  await store.set(keys.salt(), fresh);
+  return fresh;
+};
+
+const hash_id = async (account_id: string): Promise<string> =>
+  createHash('sha256').update(`${await salt()}:${account_id}`).digest('hex').slice(0, 24);
+
+const deps: drill_deps = {
+  store,
+  bb,
+  now: () => new Date().toISOString(),
+  rand: () => randomBytes(4).readUInt32BE(0) / 4294967296,
+  hash_id,
+  enqueue: async (job) => {
+    await loader.push({ body: job });
+  },
+};
+
+type ctx = {
+  accountId?: string;
+  workspaceId?: string;
+  extension?: {
+    workspace?: { uuid?: string; slug?: string };
+    repository?: { uuid?: string; slug?: string; full_name?: string };
+    pullRequest?: { id?: number | string };
+    pullrequest?: { id?: number | string };
+  };
+};
+
+const workspace_of = (c: ctx): string => {
+  const e = c.extension ?? {};
+  const from_name = e.repository?.full_name?.split('/')[0];
+  const ws = e.workspace?.uuid ?? e.workspace?.slug ?? c.workspaceId ?? from_name;
+  if (!ws) throw new Error('Decoy could not tell which workspace this is.');
+  return ws.startsWith('{') || !/^[0-9a-f-]{36}$/i.test(ws) ? ws : `{${ws}}`;
+};
+
+const pr_id_of = (c: ctx): number => Number(c.extension?.pullRequest?.id ?? c.extension?.pullrequest?.id ?? 0);
+
+const caller = (c: ctx): string => {
+  if (!c.accountId) throw new Error('Sign in to Bitbucket to sit a drill.');
+  return c.accountId;
+};
+
+const room = async (c: ctx) => {
+  const ws = workspace_of(c);
+  const me = caller(c);
+  const reviewer = await hash_id(me);
+  const repo = await store.get<repo_record>(keys.repo(ws));
+  const b = await current_batch(store, ws, reviewer);
+  return {
+    headline: HEADLINE,
+    batch: b ? view_of(b, repo?.html ?? '') : null,
+    team: await team_view(store, ws, reviewer),
+  };
+};
+
+const resolver = new Resolver();
+
+resolver.define('room', async ({ context }) => room(context as ctx));
+
+resolver.define('sit', async ({ context }) => {
+  const c = context as ctx;
+  await start_sitting(deps, workspace_of(c), caller(c));
+  return room(c);
+});
+
+resolver.define('reveal', async ({ payload, context }) => {
+  const batch_id = String((payload as { batch_id?: string }).batch_id ?? '');
+  return reveal(deps, batch_id, caller(context as ctx));
+});
+
+resolver.define('panel', async ({ context }) => {
+  const c = context as ctx;
+  const ws = workspace_of(c);
+  const repo_uuid = c.extension?.repository?.uuid ?? '';
+  const pr_id = pr_id_of(c);
+  const link = await store.get<{ batch_id: string; tray: string }>(keys.pr(repo_uuid, pr_id));
+  if (link) {
+    const b = await store.get<batch_record>(keys.batch(link.batch_id));
+    const r = await reveal(deps, link.batch_id, caller(c));
+    return { kind: 'drill', tray: link.tray, batch_id: link.batch_id, reveal: r, ready: b?.status === 'ready' };
+  }
+  return { kind: 'real', card: await card_view(store, bb, ws, repo_uuid, repo_uuid, pr_id, caller(c)) };
+});
+
+resolver.define('card', async ({ context }) => {
+  const c = context as ctx;
+  const repo_uuid = c.extension?.repository?.uuid ?? '';
+  return card_view(store, bb, workspace_of(c), repo_uuid, repo_uuid, pr_id_of(c), caller(c));
+});
+
+resolver.define('team', async ({ context }) => {
+  const c = context as ctx;
+  return team_view(store, workspace_of(c), await hash_id(caller(c)));
+});
+
+export const handler = resolver.getDefinitions();
+
+/** Queue consumer: loads one batch into the sandbox repo. */
+const loader_defs = new Resolver();
+loader_defs.define('load', async ({ payload }) => {
+  const body = (payload ?? {}) as { batch_id?: string; account_id?: string };
+  if (body.batch_id && body.account_id) await load_batch(deps, body.batch_id, body.account_id);
+});
+export const loader_resolver = loader_defs.getDefinitions();
+
+type bb_event = {
+  eventType?: string;
+  actor?: { accountId?: string };
+  repository?: { uuid?: string };
+  pullrequest?: { id?: number; state?: string; source?: { branch?: string }; destination?: { branch?: string } };
+};
+
+/** Product events: a reviewer's decision may finish a sitting; a merged drill is a miss and its branches go. */
+export const on_event = async (event: bb_event) => {
+  const repo_uuid = event.repository?.uuid ?? '';
+  const pr_id = event.pullrequest?.id ?? 0;
+  if (event.eventType === 'avi:bitbucket:updated:pullrequest-reviewer-status' && event.actor?.accountId) {
+    await settle_from_event({ store, bb, now: deps.now, hash_id }, repo_uuid, pr_id, event.actor.accountId);
+  }
+  if (event.eventType === 'avi:bitbucket:fulfilled:pullrequest') {
+    await on_fulfilled({ store, bb }, repo_uuid, pr_id);
+  }
+};
+
+/** Merge check (enforced on Premium): a drill pull request never merges. The target-branch rule is the real safety. */
+export const merge_check = async (event: { pullrequest?: { source?: { branch?: { name?: string } }; destination?: { branch?: { name?: string } } } }) =>
+  merge_verdict(event.pullrequest?.source?.branch?.name ?? '', event.pullrequest?.destination?.branch?.name ?? '');

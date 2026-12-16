@@ -1,0 +1,201 @@
+// "Sit a drill": pick the reviewer's next batch, then (in a queue job) put three real Kafka changes into the
+// sandbox repo as three pull requests that each target their own drill/base-* branch.
+
+import {
+  assign_trays,
+  branch_names,
+  DRILL_SET,
+  is_safe_target,
+  item_by_id,
+  make_token,
+  next_batch,
+  snapshot_of,
+  TRAY_LETTERS,
+} from '@decoy/core';
+import type { library_item, tray_letter } from '@decoy/core';
+import type { bb } from './bb_rest';
+import { keys, LOAD_STEPS, update } from './store';
+import type { batch_record, kv, repo_record } from './store';
+
+export const DRILL_REPO = 'decoy-drill-kafka';
+
+export type drill_deps = {
+  readonly store: kv;
+  readonly bb: bb;
+  readonly now: () => string;
+  readonly rand: () => number;
+  readonly hash_id: (account_id: string) => Promise<string>;
+  readonly enqueue: (job: { batch_id: string; account_id: string }) => Promise<void>;
+};
+
+const README = `# Decoy drill room
+
+This repository holds review drills dealt by Decoy. Each drill is three pull requests. All three are real changes
+from the Apache Kafka project, applied to the files they touched. One of them later needed a bug fix; two never did.
+
+Review them the way you review any change: comment on the lines you would question, then Approve or Request changes.
+When all three are decided, open the Decoy panel on any of them to see which one it was.
+
+Every drill pull request targets its own \`drill/base-*\` branch. Nothing here is merged into a branch anyone ships.
+
+Drill content: Apache Kafka (https://github.com/apache/kafka), Apache License 2.0. See NOTICE.
+`;
+
+const NOTICE = `Apache Kafka
+Copyright 2025 The Apache Software Foundation.
+
+This product includes software developed at
+The Apache Software Foundation (https://www.apache.org/).
+
+Files on drill branches are unmodified files from the apache/kafka git history, licensed under the Apache License,
+Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+`;
+
+export const tray_title = (tray: tray_letter, item: Pick<library_item, 'title'>): string => `Tray ${tray}: ${item.title}`;
+
+export const tray_description = (tray: tray_letter, item: Pick<library_item, 'description'>): string =>
+  [
+    item.description || '(No description.)',
+    '',
+    '---',
+    `Decoy drill, tray ${tray} of 3. Review it as you would any change: comment on the lines you would question, then Approve or Request changes.`,
+  ].join('\n');
+
+/** The batch view the drill room may see: no tray map, no item ids. */
+export type batch_view = {
+  readonly batch_id: string;
+  readonly status: batch_record['status'];
+  readonly progress: number;
+  readonly of: number;
+  readonly error?: string;
+  readonly revealed: boolean;
+  readonly trays: readonly { tray: tray_letter; pr_id?: number; url?: string; title: string; files: number; lines: number }[];
+};
+
+export const view_of = (b: batch_record, repo_html: string): batch_view => ({
+  batch_id: b.batch_id,
+  status: b.status,
+  progress: b.progress,
+  of: LOAD_STEPS,
+  ...(b.error ? { error: b.error } : {}),
+  revealed: Boolean(b.revealed_at),
+  trays: TRAY_LETTERS.map((t) => {
+    const item = item_by_id(b.tray_map[t]);
+    const pr_id = b.prs[t];
+    return {
+      tray: t,
+      ...(pr_id ? { pr_id, url: `${repo_html}/pull-requests/${pr_id}` } : {}),
+      title: item.title,
+      files: item.files.length,
+      lines: item.lines_changed,
+    };
+  }),
+});
+
+export const sat_decoys = async (store: kv, ws: string, reviewer: string): Promise<string[]> => {
+  const ids = (await store.get<string[]>(keys.reviewer_batches(ws, reviewer))) ?? [];
+  const batches = await Promise.all(ids.map((id) => store.get<batch_record>(keys.batch(id))));
+  return batches.flatMap((b) => (b && b.status !== 'failed' ? [b.decoy] : []));
+};
+
+export const current_batch = async (store: kv, ws: string, reviewer: string): Promise<batch_record | undefined> => {
+  const ids = (await store.get<string[]>(keys.reviewer_batches(ws, reviewer))) ?? [];
+  const last = ids[ids.length - 1];
+  return last ? store.get<batch_record>(keys.batch(last)) : undefined;
+};
+
+/** Start a sitting. If one is already loading, return it rather than dealing a second. */
+export const start_sitting = async (d: drill_deps, ws: string, account_id: string): Promise<batch_record> => {
+  const reviewer = await d.hash_id(account_id);
+  const current = await current_batch(d.store, ws, reviewer);
+  if (current && current.status === 'loading') return current;
+  const pick = next_batch(DRILL_SET.batches, DRILL_SET.items, await sat_decoys(d.store, ws, reviewer));
+  if (!pick) throw new Error('The drill library is empty.');
+  const token = make_token(d.rand);
+  const record: batch_record = {
+    batch_id: token,
+    token,
+    workspace: ws,
+    repo_slug: DRILL_REPO,
+    repo_uuid: '',
+    decoy: pick.decoy,
+    tray_map: assign_trays(pick, token),
+    reviewer,
+    status: 'loading',
+    progress: 0,
+    prs: {},
+    created_at: d.now(),
+  };
+  await d.store.set(keys.batch(token), record);
+  await update<string[]>(d.store, keys.reviewer_batches(ws, reviewer), (old) => [...(old ?? []), token]);
+  await d.enqueue({ batch_id: token, account_id });
+  return record;
+};
+
+/** Find or create the sandbox repo, with README, NOTICE and LICENSE on main. */
+export const ensure_repo = async (d: Pick<drill_deps, 'bb' | 'store'>, ws: string): Promise<repo_record> => {
+  const known = await d.store.get<repo_record>(keys.repo(ws));
+  const live = await d.bb.get_repo(ws, DRILL_REPO);
+  if (known && live && live.uuid === known.uuid) return known;
+  const repo = live ?? (await d.bb.create_repo(ws, DRILL_REPO, 'Review drills dealt by Decoy. Real Apache Kafka changes; one in three later needed a fix.'));
+  const main = await d.bb.branch_head(ws, DRILL_REPO, 'main');
+  if (!main) {
+    await d.bb.commit(ws, DRILL_REPO, { branch: 'main', message: 'Set up the drill room', files: { 'README.md': README, NOTICE } });
+  }
+  const rec: repo_record = { workspace: ws, slug: repo.slug, uuid: repo.uuid, html: repo.links?.html?.href ?? `https://bitbucket.org/${ws}/${DRILL_REPO}` };
+  await d.store.set(keys.repo(ws), rec);
+  return rec;
+};
+
+const step = (d: Pick<drill_deps, 'store'>, id: string, patch: Partial<batch_record>) =>
+  update<batch_record>(d.store, keys.batch(id), (old) => ({ ...(old as batch_record), ...patch }));
+
+/** Put one tray up: base branch with the parent's files, head branch with the change, PR head → base. */
+const load_tray = async (d: drill_deps, repo: repo_record, b: batch_record, tray: tray_letter, main: string, reviewer_uuids: readonly string[]) => {
+  const item = item_by_id(b.tray_map[tray]);
+  const snap = snapshot_of(item.item_id);
+  const names = branch_names(b.token, tray);
+  const ws = b.workspace;
+  if (!is_safe_target(names.base, 'main')) throw new Error(`refusing unsafe target ${names.base}`);
+  const base_files = Object.fromEntries(Object.entries(snap.base));
+  if (Object.keys(base_files).length > 0) {
+    await d.bb.commit(ws, repo.slug, { branch: names.base, parent: main, message: 'Starting point', files: base_files });
+  } else {
+    await d.bb.create_branch(ws, repo.slug, names.base, main);
+  }
+  const base_head = await d.bb.branch_head(ws, repo.slug, names.base);
+  if (!base_head) throw new Error(`branch ${names.base} did not appear`);
+  const head_files = Object.fromEntries(Object.entries(snap.head).filter((e): e is [string, string] => typeof e[1] === 'string'));
+  const deleted = Object.entries(snap.head).filter(([, v]) => v === null).map(([p]) => p);
+  await d.bb.commit(ws, repo.slug, { branch: names.head, parent: base_head, message: item.title, files: head_files, deleted });
+  const pr = await d.bb.open_pr(ws, repo.slug, {
+    title: tray_title(tray, item),
+    description: tray_description(tray, item),
+    source: names.head,
+    destination: names.base,
+    reviewer_uuids,
+  });
+  await d.store.set(keys.pr(repo.uuid, pr.id), { batch_id: b.batch_id, tray });
+  return pr.id;
+};
+
+/** Queue job. Every step updates progress so the drill room can show it. */
+export const load_batch = async (d: drill_deps, batch_id: string, account_id: string): Promise<void> => {
+  const b0 = await d.store.get<batch_record>(keys.batch(batch_id));
+  if (!b0 || b0.status !== 'loading') return;
+  try {
+    const repo = await ensure_repo(d, b0.workspace);
+    let b = await step(d, batch_id, { repo_uuid: repo.uuid, repo_slug: repo.slug, progress: 1 });
+    const main = await d.bb.branch_head(b.workspace, repo.slug, 'main');
+    if (!main) throw new Error('the drill repo has no main branch');
+    const uuid = await d.bb.user_uuid(account_id);
+    b = await step(d, batch_id, { progress: 2 });
+    for (const [i, tray] of TRAY_LETTERS.entries()) {
+      const pr_id = await load_tray(d, repo, b, tray, main, uuid ? [uuid] : []);
+      b = await step(d, batch_id, { prs: { ...b.prs, [tray]: pr_id }, progress: 2 + 3 * (i + 1) });
+    }
+    await step(d, batch_id, { status: 'ready', progress: LOAD_STEPS });
+  } catch (e) {
+    await step(d, batch_id, { status: 'failed', error: e instanceof Error ? e.message : String(e) });
+  }
+};

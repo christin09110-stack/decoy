@@ -1,0 +1,73 @@
+// The one door to the backend. Inside Bitbucket it is the Forge bridge; on the dev server with ?fixture=<name> it
+// reads a fixture written by scripts/make_fixtures.ts from the real library and the real engine.
+import type { open_reveal, reveal_result, sealed_reveal } from '../../../src/reveal';
+import type { batch_view } from '../../../src/drill';
+import type { card_view, team_view } from '../../../src/team';
+
+export type { open_reveal, reveal_result, sealed_reveal, batch_view, card_view, team_view };
+
+export type headline = { misses: number; of: number; text: string; source_url: string };
+export type room_data = { headline: headline; batch: batch_view | null; team: team_view };
+export type panel_data =
+  | { kind: 'drill'; tray: string; batch_id: string; reveal: reveal_result; ready: boolean }
+  | { kind: 'real'; card: card_view };
+
+const params = new URLSearchParams(location.search);
+export const fixture_name = import.meta.env.DEV ? params.get('fixture') : null;
+
+const fixtures = import.meta.env.DEV ? import.meta.glob('../../fixtures/*.json') : {};
+
+const from_fixture = async <t>(fn: string): Promise<t> => {
+  const load = fixtures[`../../fixtures/${fixture_name}.json`];
+  if (!load) throw new Error(`no fixture ${fixture_name}`);
+  const data = ((await load()) as { default: Record<string, unknown> }).default;
+  return data[fn] as t;
+};
+
+const call = async <t>(fn: string, payload?: Record<string, unknown>): Promise<t> => {
+  if (fixture_name) return from_fixture<t>(fn);
+  const { invoke } = await import('@forge/bridge');
+  return (await invoke(fn, payload)) as t;
+};
+
+export const api = {
+  room: () => call<room_data>('room'),
+  sit: () => call<room_data>('sit'),
+  reveal: (batch_id: string) => call<reveal_result>('reveal', { batch_id }),
+  panel: () => call<panel_data>('panel'),
+  card: () => call<card_view>('card'),
+  team: () => call<team_view>('team'),
+};
+
+export const module_key = async (): Promise<string> => {
+  if (fixture_name) return params.get('module') ?? 'decoy-room';
+  const { view } = await import('@forge/bridge');
+  const ctx = (await view.getContext()) as { moduleKey?: string };
+  return ctx.moduleKey ?? 'decoy-room';
+};
+
+export const enable_theme = async (): Promise<void> => {
+  if (fixture_name) {
+    const mode = params.get('mode');
+    if (mode) document.documentElement.setAttribute('data-color-mode', mode);
+    return;
+  }
+  try {
+    const { view } = await import('@forge/bridge');
+    await view.theme.enable();
+  } catch {
+    // Not every host exposes theming; the CSS falls back to prefers-color-scheme.
+  }
+};
+
+/** Open a Bitbucket page from inside the iframe. */
+export const open_url = async (url: string, e?: MouseEvent): Promise<void> => {
+  if (fixture_name) return;
+  e?.preventDefault();
+  const { router } = await import('@forge/bridge');
+  try {
+    await router.navigate(url);
+  } catch {
+    await router.open(url);
+  }
+};

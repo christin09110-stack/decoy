@@ -1,0 +1,57 @@
+// Everything Decoy keeps, in Forge KVS. A store is a get/set/del record so tests can swap in a Map.
+// Kept: batches (with the sealed tray map), sittings (verdicts and positions only), team counts, the drill repo.
+// Never kept: comment text, names, emails.
+
+import type { decision, sitting, tray_letter, tray_map } from '@decoy/core';
+
+export type kv = {
+  readonly get: <t>(key: string) => Promise<t | undefined>;
+  readonly set: (key: string, value: unknown) => Promise<void>;
+  readonly del: (key: string) => Promise<void>;
+};
+
+export type batch_status = 'loading' | 'ready' | 'failed';
+
+export type batch_record = {
+  readonly batch_id: string;
+  readonly token: string;
+  readonly workspace: string;
+  readonly repo_slug: string;
+  readonly repo_uuid: string;
+  readonly decoy: string;
+  readonly tray_map: tray_map; // sealed: no resolver returns it before the reviewer's three decisions are in
+  readonly reviewer: string; // hashed account id
+  readonly status: batch_status;
+  readonly progress: number; // steps done, of LOAD_STEPS
+  readonly prs: Partial<Record<tray_letter, number>>;
+  readonly error?: string;
+  readonly created_at: string;
+  readonly revealed_at?: string;
+  readonly decisions?: Partial<Record<tray_letter, decision>>;
+};
+
+export type repo_record = { readonly workspace: string; readonly slug: string; readonly uuid: string; readonly html: string };
+
+export type team_record = {
+  readonly reviewers: readonly string[]; // hashed ids, only to count team size
+  readonly sittings: readonly sitting[];
+};
+
+export const keys = {
+  salt: () => 'salt',
+  repo: (ws: string) => `repo:${ws}`,
+  batch: (id: string) => `batch:${id}`,
+  pr: (repo_uuid: string, pr_id: number) => `pr:${repo_uuid}:${pr_id}`,
+  reviewer_batches: (ws: string, reviewer: string) => `reviewer:${ws}:${reviewer}`,
+  team: (ws: string) => `team:${ws}`,
+  sync: () => 'jira-sync',
+  last_dealt: (ws: string, reviewer: string) => `dealt:${ws}:${reviewer}`,
+} as const;
+
+export const LOAD_STEPS = 11;
+
+export const update = async <t>(store: kv, key: string, fn: (old: t | undefined) => t): Promise<t> => {
+  const next = fn(await store.get<t>(key));
+  await store.set(key, next);
+  return next;
+};
