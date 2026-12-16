@@ -90,6 +90,7 @@ const caller = (c: ctx): string => {
 };
 
 const room = async (c: ctx) => {
+  console.log(JSON.stringify({ at: 'room', context_keys: Object.keys(c), extension: c.extension, workspaceId: c.workspaceId }));
   const ws = workspace_of(c);
   const me = caller(c);
   const reviewer = await hash_id(me);

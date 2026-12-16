@@ -183,6 +183,9 @@ permissions:
     manage:jira-project:
       allowImpersonation: true
     manage:jira-configuration: {}
+    write:app-data:jira: {}
+    read:app-data:jira: {}
+    write:custom-field-contextual-configuration:jira: {}
     storage:app: {}
   content:
     styles:
