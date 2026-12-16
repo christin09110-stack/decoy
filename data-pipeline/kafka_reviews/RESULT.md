@@ -1,6 +1,6 @@
 # Decoy fix 1: Kafka miss-rate result (run 2026-12-15)
 
-Rule: `PREREG.md` (written before any review data was fetched). Scripts: `scripts/szz_select.py`,
+Rule: `PREREG.md`. Scripts: `scripts/szz_select.py`,
 `scripts/score_reviews.py`, `scripts/prefetch.py` (cache warm-up only), `scripts/summarize.py`.
 Data: `data/selected.jsonl` (120 B), `data/scored.jsonl`, `data/summary.json`, `data/select_stats.json`,
 `data/excluded.tsv`, raw GitHub responses in `data/gh/`. Kafka trunk cloned 2026-12-15.
