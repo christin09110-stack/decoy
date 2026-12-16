@@ -42,10 +42,24 @@ export type library_item = {
 
 export type library_batch = { readonly decoy: string; readonly controls: readonly [string, string] | readonly string[] };
 
+/**
+ * Where a library's changes come from. Kafka's drill_set.json has no `library` field (it is the default); a library
+ * built by `pnpm decoy-library` names its repository and, optionally, link templates ({key}, {pr}, {sha}).
+ */
+export type library_source = {
+  readonly kind: 'kafka' | 'team';
+  readonly name: string;
+  readonly sandbox_repo: string;
+  readonly issue_url: string | null;
+  readonly pr_url: string | null;
+  readonly commit_url: string | null;
+};
+
 export type drill_set = {
   readonly source: string;
   readonly kafka_head: string;
   readonly rule: string;
+  readonly library?: Partial<library_source> & { readonly kind: 'team'; readonly name: string };
   readonly items: readonly library_item[];
   readonly batches: readonly library_batch[];
 };

@@ -1,4 +1,4 @@
-// "Sit a drill": pick the reviewer's next batch, then (in a queue job) put three real Kafka changes into the
+// "Sit a drill": pick the reviewer's next batch, then (in a queue job) put three real changes into the
 // sandbox repo as three pull requests that each target their own drill/base-* branch.
 
 import {
@@ -8,18 +8,19 @@ import {
   DRILL_SET,
   is_safe_target,
   item_by_id,
+  LIBRARY_SOURCE,
   make_token,
   source_lines,
   next_batch,
   snapshot_of,
   TRAY_LETTERS,
 } from '@decoy/core';
-import type { library_item, tray_letter } from '@decoy/core';
+import type { library_item, library_source, tray_letter } from '@decoy/core';
 import type { bb } from './bb_rest';
 import { keys, LOAD_STEPS, update } from './store';
 import type { author_record, batch_record, kv, repo_record } from './store';
 
-export const DRILL_REPO = 'kafka-sandbox';
+export const DRILL_REPO = LIBRARY_SOURCE.sandbox_repo;
 
 export type drill_deps = {
   readonly store: kv;
@@ -50,7 +51,7 @@ export const toggle_author = async (d: Pick<drill_deps, 'store' | 'now'>, ws: st
   return true;
 };
 
-const README = `# kafka-sandbox
+const KAFKA_README = `# kafka-sandbox
 
 Files from the Apache Kafka project (https://github.com/apache/kafka), used for code review practice. Pull requests
 here target their own base branches and are never merged into anything that ships.
@@ -58,7 +59,7 @@ here target their own base branches and are never merged into anything that ship
 Apache License 2.0. See NOTICE.
 `;
 
-const NOTICE = `Apache Kafka
+const KAFKA_NOTICE = `Apache Kafka
 Copyright 2025 The Apache Software Foundation.
 
 This product includes software developed at
@@ -67,6 +68,17 @@ The Apache Software Foundation (https://www.apache.org/).
 Files on drill branches are unmodified files from the apache/kafka git history, licensed under the Apache License,
 Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
 `;
+
+/** README and NOTICE for the sandbox repository. Kafka's carry the Apache notice; a team library's name its repository. */
+export const sandbox_files = (src: library_source): { 'README.md': string; NOTICE: string } =>
+  src.kind === 'kafka'
+    ? { 'README.md': KAFKA_README, NOTICE: KAFKA_NOTICE }
+    : {
+        'README.md': `# ${src.sandbox_repo}\n\nFiles from the ${src.name} repository, used for code review practice. Pull requests\nhere target their own base branches and are never merged into anything that ships.\n`,
+        NOTICE: `Files on drill branches are unmodified files from the ${src.name} git history, under that repository's own licence.\n`,
+      };
+
+export const sandbox_description = (src: library_source): string => `${src.kind === 'kafka' ? 'Apache Kafka' : src.name} files for review practice.`;
 
 export type drill_mode = 'practice' | 'queue';
 
@@ -168,10 +180,10 @@ export const ensure_repo = async (d: Pick<drill_deps, 'bb' | 'store'>, ws: strin
   const known = await d.store.get<repo_record>(keys.repo(ws));
   const live = await d.bb.get_repo(ws, DRILL_REPO);
   if (known && live && live.uuid === known.uuid) return known;
-  const repo = live ?? (await d.bb.create_repo(ws, DRILL_REPO, 'Apache Kafka files for review practice.'));
+  const repo = live ?? (await d.bb.create_repo(ws, DRILL_REPO, sandbox_description(LIBRARY_SOURCE)));
   const main = await d.bb.branch_head(ws, DRILL_REPO, 'main');
   if (!main) {
-    await d.bb.commit(ws, DRILL_REPO, { branch: 'main', message: 'Add README and NOTICE', files: { 'README.md': README, NOTICE } });
+    await d.bb.commit(ws, DRILL_REPO, { branch: 'main', message: 'Add README and NOTICE', files: sandbox_files(LIBRARY_SOURCE) });
   }
   const rec: repo_record = { workspace: ws, slug: repo.slug, uuid: repo.uuid, html: repo.links?.html?.href ?? `https://bitbucket.org/${ws}/${DRILL_REPO}` };
   await d.store.set(keys.repo(ws), rec);

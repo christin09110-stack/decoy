@@ -1,0 +1,5 @@
+c457ae389d1	head	lib/src/main/java/demo/Alpha.java	015d2bb9fc9ae09913ac983cc8daddfecad20339cef22d8a32fee69ddb29431d
+cec8f9684fb	head	lib/src/main/java/demo/Bravo.java	459226406fcfefbd211c2d094a82d2c2c753b0930bf8d4ac85ef04a4b588c1ba
+d2e99292f35	base	lib/src/main/java/demo/MathUtil.java	d8f139258c1e888fbc4be3162bad1f58e5435faad05d5c0451f5916f8cf05e73
+d2e99292f35	head	lib/src/main/java/demo/MathUtil.java	6a65e5dd368a46fe9b959a0ff7d7fd0cd499255a7623b2906e8255786985a0fd
+d2e99292f35	head	lib/src/test/java/demo/MathUtilTest.java	0398d572cb48389edab88ab9c4ee2778f623daf9487226bde762ef0cc926f34c

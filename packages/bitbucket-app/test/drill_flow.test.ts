@@ -150,14 +150,29 @@ describe('the reveal', () => {
     expect(JSON.stringify(r)).not.toContain(b.decoy);
   });
 
-  it('caught: a comment within three lines of a later-fixed line', async () => {
+  it('commented on the bug, then approved: not a catch', async () => {
     const { world, d } = setup();
     const b = await sit(d);
     const t = decoy_tray(b);
     const broken = item_by_id(b.decoy).broken![0]!;
     const others = TRAY_LETTERS.filter((x) => x !== t);
     decide(world, b, {
-      [t]: { decision: 'approve', comments: [{ path: broken.path, line: broken.line + 2 }] },
+      [t]: { decision: 'approve', comments: [{ path: broken.path, line: broken.line }] },
+      [others[0]!]: { decision: 'approve' },
+      [others[1]!]: { decision: 'approve' },
+    });
+    const r = (await reveal(d, b.batch_id, JUDGE)) as open_reveal;
+    expect(r.trays.find((x) => x.tray === t)?.verdict).toBe('commented_approved');
+  });
+
+  it('caught: a comment within three lines of a later-fixed line, and changes requested', async () => {
+    const { world, d } = setup();
+    const b = await sit(d);
+    const t = decoy_tray(b);
+    const broken = item_by_id(b.decoy).broken![0]!;
+    const others = TRAY_LETTERS.filter((x) => x !== t);
+    decide(world, b, {
+      [t]: { decision: 'request-changes', comments: [{ path: broken.path, line: broken.line + 2 }] },
       [others[0]!]: { decision: 'approve' },
       [others[1]!]: { decision: 'request-changes' },
     });

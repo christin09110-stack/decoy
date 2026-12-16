@@ -10,49 +10,20 @@ Every byte of code in a snapshot is `git show <rev>:<path>`; nothing is edited. 
 KAFKA key, PR number, reviewer lines and dates removed (they would give the answer away); the originals are kept in
 the record and restored at the reveal.
 """
-import base64, gzip, hashlib, json, os, re, subprocess, sys
+import json, os, re
+
+from decoy_rule import KAFKA, Repo
+from drill_writer import Cleaner, build_item as _build_item, write_library
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-KAFKA = os.path.join(ROOT, "data-pipeline", "raw", "kafka.git")
+KAFKA_GIT = os.path.join(ROOT, "data-pipeline", "raw", "kafka.git")
 LIB = os.path.join(ROOT, "data-pipeline", "library")
 RESEARCH = os.path.join(os.path.dirname(ROOT), "research", "decoy", "data")
 OUT = os.path.join(ROOT, "packages", "core", "library")
-
-
-def git(*args, ok_fail=False):
-    r = subprocess.run(["git", "--git-dir", KAFKA, *args], capture_output=True)
-    if r.returncode != 0:
-        if ok_fail:
-            return None
-        sys.exit(f"git {' '.join(args)} failed: {r.stderr.decode()[:400]}")
-    return r.stdout.decode("utf-8", errors="strict")
-
-
-KEY_RE = re.compile(r"\b(?:KAFKA|kafka|Kafka)-\d+\b")
-PR_RE = re.compile(r"\(?#\d{3,6}\)?")
-DROP_LINE = re.compile(r"^\s*(Reviewers?:|Co-authored-by:|Signed-off-by:|Author:|JIRA:|Jira:|https?://\S*(issues\.apache|github\.com/apache))", re.I)
-DATE_RE = re.compile(r"\b(19|20)\d\d-\d\d-\d\d\b")
-
-
-def clean_title(subject):
-    t = KEY_RE.sub("", subject)
-    t = PR_RE.sub("", t)
-    t = re.sub(r"^\s*(MINOR|HOTFIX|TRIVIAL)\s*[:;-]\s*", "", t, flags=re.I)
-    t = re.sub(r"^\s*[:;,-]+\s*", "", t).strip()
-    t = re.sub(r"\s{2,}", " ", t)
-    return (t[:1].upper() + t[1:]) if t else "Change"
-
-
-def clean_body(body):
-    lines = []
-    for ln in body.splitlines():
-        if DROP_LINE.match(ln):
-            continue
-        ln = DATE_RE.sub("", PR_RE.sub("", KEY_RE.sub("", ln))).rstrip()
-        lines.append(ln)
-    text = "\n".join(lines).strip()
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    return text[:1200]
+KREPO = Repo(KAFKA_GIT, KAFKA, strict=True)
+git = KREPO.git_strict
+CLEAN = Cleaner(KAFKA.title_key_re)
+clean_title, clean_body = CLEAN.title, CLEAN.body
 
 
 def clean_pr_body(body):
@@ -66,68 +37,8 @@ def clean_pr_body(body):
     return clean_body(body.replace("\r\n", "\n"))
 
 
-def files_of(sha):
-    out = git("show", "--name-status", "--no-renames", "--format=", sha)
-    files = []
-    for ln in out.splitlines():
-        if not ln.strip():
-            continue
-        status, path = ln.split("\t", 1)
-        files.append({"path": path, "status": status[0]})
-    files.sort(key=lambda f: f["path"])  # Bitbucket lists diff files by path
-    return files
-
-
-def numstat(sha):
-    out = git("show", "--numstat", "--no-renames", "--format=", sha)
-    res = {}
-    for ln in out.splitlines():
-        if not ln.strip():
-            continue
-        a, d, p = ln.split("\t", 2)
-        res[p] = (int(a) if a != "-" else 0, int(d) if d != "-" else 0)
-    return res
-
-
-def blob(rev, path):
-    return git("show", f"{rev}:{path}", ok_fail=True)
-
-
-def unified(parent, sha, paths, ctx=3):
-    return git("diff", f"-U{ctx}", "--no-renames", parent, sha, "--", *paths)
-
-
 def build_item(kind, sha, meta, snapshots):
-    parent = sha + "^"
-    files = files_of(sha)
-    ns = numstat(sha)
-    paths = [f["path"] for f in files]
-    base, head = {}, {}
-    for f in files:
-        p = f["path"]
-        if f["status"] != "A":
-            base[p] = blob(parent, p)
-        head[p] = None if f["status"] == "D" else blob(sha, p)
-    item_id = f"{kind[0]}{meta['pr']}"
-    snapshots[item_id] = {"base": base, "head": head}
-    raw = git("log", "-1", "--format=%s%n%b", sha)
-    subject, _, body = raw.partition("\n")
-    rec = {
-        "item_id": item_id,
-        "kind": kind,
-        "pr": meta["pr"],
-        "sha": sha,
-        "parent_sha": git("rev-parse", parent).strip(),
-        "date": git("log", "-1", "--format=%cI", sha).strip(),
-        "module": meta["module"],
-        "original_subject": subject.strip(),
-        "title": clean_title(subject),
-        "description": clean_body(body),
-        "files": [{**f, "added": ns.get(f["path"], (0, 0))[0], "deleted": ns.get(f["path"], (0, 0))[1]} for f in files],
-        "lines_changed": sum(a + d for a, d in ns.values()),
-        "diff": unified(parent, sha, paths),
-    }
-    return rec
+    return _build_item(KREPO, CLEAN, kind, sha, meta, snapshots, f"{kind[0]}{meta['pr']}")
 
 
 def main():
@@ -183,7 +94,6 @@ def main():
             items.append(crec)
         if len(mine) >= 2:
             batches.append({"decoy": rec["item_id"], "controls": [f"c{c['pr']}" for c in mine[:2]]})
-    os.makedirs(OUT, exist_ok=True)
     head_sha = git("rev-parse", "trunk").strip()
     drill_set = {
         "source": "apache/kafka (Apache-2.0); fixes from Apache Jira KAFKA",
@@ -192,18 +102,8 @@ def main():
         "items": items,
         "batches": batches,
     }
-    json.dump(drill_set, open(os.path.join(OUT, "drill_set.json"), "w"), indent=1, sort_keys=True)
-    raw = json.dumps(snapshots, sort_keys=True).encode()
-    b64 = base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode()
-    with open(os.path.join(OUT, "snapshots.b64.ts"), "w") as fh:
-        fh.write("// Generated by data-pipeline/scripts/build_drill_library.py. Kafka files (Apache-2.0), gzip + base64.\n")
-        fh.write(f"export const snapshots_b64 = '{b64}';\n")
-    with open(os.path.join(OUT, "MANIFEST.txt"), "w") as fh:
-        for iid in sorted(snapshots):
-            for side in ("base", "head"):
-                for p, txt in sorted(snapshots[iid][side].items()):
-                    h = hashlib.sha256(txt.encode()).hexdigest() if txt is not None else "deleted"
-                    fh.write(f"{iid}\t{side}\t{p}\t{h}\n")
+    raw_len, b64_len = write_library(OUT, drill_set, snapshots, "data-pipeline/scripts/build_drill_library.py",
+                                     "Kafka files (Apache-2.0)")
     # The measured history: the 39 approved primary-set changes, for the Jira app's "Slipped past review" field.
     issues = {i["key"]: i["fields"] for i in json.load(open(os.path.join(ROOT, "data-pipeline", "kafka_reviews", "jira", "primary_issues.json")))["issues"]}
     history = []
@@ -228,7 +128,7 @@ def main():
     history.sort(key=lambda h: h["fixed_on"])
     json.dump({"source": "research PREREG + full re-anchor (data-pipeline/handcheck)", "rows": history}, open(os.path.join(OUT, "kafka_history.json"), "w"), indent=1)
     print(f"history={len(history)} missed={sum(not h['comment_near_lines'] for h in history)}")
-    print(f"items={len(items)} batches={len(batches)} raw={len(raw)} b64={len(b64)}")
+    print(f"items={len(items)} batches={len(batches)} raw={raw_len} b64={b64_len}")
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@
       <p class="mt-1 font-semibold text-subtle">{score}</p>
       <p class="mt-2 max-w-copy">
         {#if pr_no}Pull request #{pr_no}{:else}{bug?.title}{/if} had the bug.
-        {#if verdict === 'caught'}Your comment sits on the code the fix changed, and you asked for changes.{:else if verdict === 'commented_approved'}Your comment sits on the code the fix changed, but you approved it, so it would have shipped. That's what Kafka's reviewers did too.{:else if verdict === 'sensed'}You were suspicious, but none of your comments were within three lines of the lines that broke.{:else}Nothing you wrote was within three lines of the lines that broke.{/if}
+        {#if verdict === 'caught'}Your comment sits on the code the fix changed, and you asked for changes.{:else if verdict === 'commented_approved'}Your comment sits on the code the fix changed, but you approved it, so it would have shipped.{#if d.kafka_review} That's what Kafka's reviewers did too.{/if}{:else if verdict === 'sensed'}You were suspicious, but none of your comments were within three lines of the lines that broke.{:else}Nothing you wrote was within three lines of the lines that broke.{/if}
       </p>
     </div>
   </div>
@@ -42,11 +42,11 @@
   <p class="mt-1 max-w-copy">{d.bug_note}</p>
   <div class="mt-4 flex flex-wrap items-center gap-2">
     <button class="btn-default" aria-expanded={show_fix} onclick={() => (show_fix = !show_fix)}>{show_fix ? 'Hide the fix' : 'Show the fix'}</button>
-    <a class="btn-subtle no-underline hover:no-underline" href={d.key_url} target="_blank" rel="noreferrer">{d.key}</a>
-    <a class="btn-subtle no-underline hover:no-underline" href={d.pr_url} target="_blank" rel="noreferrer">Original pull request</a>
+    {#if d.key_url}<a class="btn-subtle no-underline hover:no-underline" href={d.key_url} target="_blank" rel="noreferrer">{d.key}</a>{:else}<span class="px-2 text-subtle">{d.key}</span>{/if}
+    {#if d.pr_url}<a class="btn-subtle no-underline hover:no-underline" href={d.pr_url} target="_blank" rel="noreferrer">{d.kafka_review || d.pr ? 'Original pull request' : 'Original commit'}</a>{/if}
   </div>
   {#if show_fix}
-    <p class="mt-3 text-subtle">{d.fix_subject.replace(/\s*\(#\d+\)\s*$/, '')}, merged {long_date(d.fixed_on)}. <a href={d.fix_url} target="_blank" rel="noreferrer">Open on GitHub</a></p>
+    <p class="mt-3 text-subtle">{d.fix_subject.replace(/\s*\(#\d+\)\s*$/, '')}, merged {long_date(d.fixed_on)}.{#if d.fix_url} <a href={d.fix_url} target="_blank" rel="noreferrer">{d.kafka_review ? 'Open on GitHub' : 'Open the fix'}</a>{/if}</p>
     <LitDiff files={d.fix_diff} broken={[]} marks={[]} scan={false} />
   {/if}
 

@@ -8,3 +8,4 @@ export * from './diff';
 export * from './kafka';
 export * from './library';
 export * from './agent';
+export * from './source';

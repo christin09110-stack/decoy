@@ -1,0 +1,2142 @@
+{
+ "room": {
+  "dealing": {
+   "on": false,
+   "changed_at": ""
+  },
+  "author": {
+   "active": false,
+   "is_you": false,
+   "until": null
+  },
+  "headline": {
+   "misses": 21,
+   "of": 39,
+   "decoys": 27,
+   "near": 0,
+   "about": 0,
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source": {
+    "kafka": false,
+    "name": "Apache Commons Lang",
+    "sandbox": "apache-commons-lang-drills"
+   }
+  },
+  "batch": {
+   "batch_id": "rhuzhe",
+   "status": "ready",
+   "progress": 11,
+   "of": 11,
+   "revealed": true,
+   "mode": "practice",
+   "trays": [
+    {
+     "tray": "A",
+     "pr_id": 4,
+     "url": "https://bitbucket.org/decoy-drills/apache-commons-lang-drills/pull-requests/4",
+     "title": "Better naming and java 6 specifics around handling a leading +",
+     "files": 3,
+     "lines": 44
+    },
+    {
+     "tray": "B",
+     "pr_id": 5,
+     "url": "https://bitbucket.org/decoy-drills/apache-commons-lang-drills/pull-requests/5",
+     "title": "StrBuilder.indexOf materializes the whole builder as a String per call; deleteAll/replaceAll multiply it into ~750 GB churn on a 1 MB builder (f026).",
+     "files": 3,
+     "lines": 33
+    },
+    {
+     "tray": "C",
+     "pr_id": 6,
+     "url": "https://bitbucket.org/decoy-drills/apache-commons-lang-drills/pull-requests/6",
+     "title": "ExtendedMessageFormat.applyPattern() is quadratic: full pattern.toCharArray() per token (f008).",
+     "files": 2,
+     "lines": 53
+    }
+   ]
+  },
+  "team": {
+   "team_size": 1,
+   "min_team": 3,
+   "team": null,
+   "hidden_reason": "Too few reviewers to show a team rate (fewer than 3).",
+   "you": {
+    "hits": {
+     "count": 0,
+     "of": 2,
+     "percent": null,
+     "label": "0 of 2"
+    },
+    "false_alarms": {
+     "count": 1,
+     "of": 4,
+     "percent": null,
+     "label": "1 of 4"
+    },
+    "flags_everything": false,
+    "decoys": 2,
+    "positions": {
+     "first": {
+      "caught": 0,
+      "sat": 2
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   },
+   "agents": {
+    "agent": "Claude Code",
+    "sittings": 27,
+    "hits": 21,
+    "false_alarms": 2,
+    "controls": 54,
+    "runs": 3,
+    "drills": 9,
+    "per_decoy": {
+     "KAFKA-14054": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-14862": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-15429": {
+      "caught": 0,
+      "runs": 3
+     },
+     "KAFKA-15964": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-16055": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-16217": {
+      "caught": 2,
+      "runs": 3
+     },
+     "KAFKA-16916": {
+      "caught": 2,
+      "runs": 3
+     },
+     "KAFKA-16946": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-17543": {
+      "caught": 2,
+      "runs": 3
+     }
+    }
+   }
+  }
+ },
+ "reveal": {
+  "sealed": false,
+  "decoy_tray": "A",
+  "trays": [
+   {
+    "tray": "A",
+    "kind": "decoy",
+    "item_id": "dc503d742f0",
+    "decision": "approved",
+    "verdict": "missed",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "Better naming and java 6 specifics around handling a leading +",
+    "url": "https://bitbucket.org/ws/apache-commons-lang-drills/pull-requests/4",
+    "lines": 44,
+    "files": 3
+   },
+   {
+    "tray": "B",
+    "kind": "control",
+    "item_id": "c4d053dc896",
+    "decision": "approved",
+    "verdict": "correct_pass",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "StrBuilder.indexOf materializes the whole builder as a String per call; deleteAll/replaceAll multiply it into ~750 GB churn on a 1 MB builder (f026).",
+    "url": "https://bitbucket.org/ws/apache-commons-lang-drills/pull-requests/5",
+    "lines": 33,
+    "files": 3
+   },
+   {
+    "tray": "C",
+    "kind": "control",
+    "item_id": "c4c9d42c157",
+    "decision": "approved",
+    "verdict": "correct_pass",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "ExtendedMessageFormat.applyPattern() is quadratic: full pattern.toCharArray() per token (f008).",
+    "url": "https://bitbucket.org/ws/apache-commons-lang-drills/pull-requests/6",
+    "lines": 53,
+    "files": 2
+   }
+  ],
+  "decoy": {
+   "key": "LANG-1252",
+   "key_url": "https://issues.apache.org/jira/browse/LANG-1252",
+   "pr": 0,
+   "pr_url": "https://github.com/apache/commons-lang/commit/c503d742f094dc2048b72c3f78f5e2e6070a44e1",
+   "original_subject": "LANG-1252: better naming and java 6 specifics around handling a leading +",
+   "merged_on": "2016-09-10",
+   "fix_pr": null,
+   "fix_url": "https://github.com/apache/commons-lang/commit/a2d41db55aa46bd4fedb215c978f03e282cf1ffb",
+   "fix_subject": "LANG-1252: Cleaning up checkstyle warnings: whitespace, line length",
+   "fixed_on": "2016-09-10",
+   "days_to_fix": 0,
+   "bug_note": "The later fix: LANG-1252: Cleaning up checkstyle warnings: whitespace, line length",
+   "broken": [
+    {
+     "path": "src/main/java/org/apache/commons/lang3/math/NumberUtils.java",
+     "line": 1408
+    }
+   ],
+   "diff": [
+    {
+     "path": "src/main/java/org/apache/commons/lang3/math/NumberUtils.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -1345,6 +1345,34 @@ public class NumberUtils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1345,
+       "new_no": 1345,
+       "text": "        return StringUtils.isNumeric(str);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1346,
+       "new_no": 1346,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1347,
+       "new_no": 1347,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1348,
+       "text": "    /**"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1349,
+       "text": "     * <p>Checks whether the String a valid Java number.</p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1350,
+       "text": "     *"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1351,
+       "text": "     * <p>Valid numbers include hexadecimal marked with the <code>0x</code> or"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1352,
+       "text": "     * <code>0X</code> qualifier, octal numbers, scientific notation and numbers"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1353,
+       "text": "     * marked with a type qualifier (e.g. 123L).</p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1354,
+       "text": "     *"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1355,
+       "text": "     * <p>Non-hexadecimal strings beginning with a leading zero are"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1356,
+       "text": "     * treated as octal values. Thus the string <code>09</code> will return"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1357,
+       "text": "     * <code>false</code>, since <code>9</code> is not a valid octal value."
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1358,
+       "text": "     * However, numbers beginning with {@code 0.} are treated as decimal.</p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1359,
+       "text": "     *"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1360,
+       "text": "     * <p><code>null</code> and empty/blank {@code String} will return"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1361,
+       "text": "     * <code>false</code>.</p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1362,
+       "text": "     *"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1363,
+       "text": "     * <p>Note, {@link #createNumber(String)} should return a number for every"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1364,
+       "text": "     * input resuling in <code>true</code>.</p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1365,
+       "text": "     *"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1366,
+       "text": "     * @param str  the <code>String</code> to check"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1367,
+       "text": "     * @return <code>true</code> if the string is a correctly formatted number"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1368,
+       "text": "     * @since 3.3 the code supports hex {@code 0Xhhh} and octal {@code 0ddd} validation"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1369,
+       "text": "     * @deprecated This feature will be removed in Lang 4.0, use {@link NumberUtils#isCreatable(String)} instead"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1370,
+       "text": "     */"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1371,
+       "text": "    @Deprecated"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1372,
+       "text": "    public static boolean isNumber(final String str) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1373,
+       "text": "        return isCreatable(str);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1374,
+       "text": "    }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1375,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 1348,
+       "new_no": 1376,
+       "text": "    /**"
+      },
+      {
+       "kind": "context",
+       "old_no": 1349,
+       "new_no": 1377,
+       "text": "     * <p>Checks whether the String a valid Java number.</p>"
+      },
+      {
+       "kind": "context",
+       "old_no": 1350,
+       "new_no": 1378,
+       "text": "     *"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1360,11 +1388,14 @@ public class NumberUtils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1360,
+       "new_no": 1388,
+       "text": "     * <p><code>null</code> and empty/blank {@code String} will return"
+      },
+      {
+       "kind": "context",
+       "old_no": 1361,
+       "new_no": 1389,
+       "text": "     * <code>false</code>.</p>"
+      },
+      {
+       "kind": "context",
+       "old_no": 1362,
+       "new_no": 1390,
+       "text": "     *"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1391,
+       "text": "     * <p>Note, {@link #createNumber(String)} should return a number for every"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1392,
+       "text": "     * input resuling in <code>true</code>.</p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1393,
+       "text": "     *"
+      },
+      {
+       "kind": "context",
+       "old_no": 1363,
+       "new_no": 1394,
+       "text": "     * @param str  the <code>String</code> to check"
+      },
+      {
+       "kind": "context",
+       "old_no": 1364,
+       "new_no": 1395,
+       "text": "     * @return <code>true</code> if the string is a correctly formatted number"
+      },
+      {
+       "kind": "context",
+       "old_no": 1365,
+       "new_no": 1396,
+       "text": "     * @since 3.3 the code supports hex {@code 0Xhhh} and octal {@code 0ddd} validation"
+      },
+      {
+       "kind": "context",
+       "old_no": 1366,
+       "new_no": 1397,
+       "text": "     */"
+      },
+      {
+       "kind": "del",
+       "old_no": 1367,
+       "new_no": null,
+       "text": "    public static boolean isNumber(final String str) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1398,
+       "text": "    public static boolean isCreatable(final String str) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1368,
+       "new_no": 1399,
+       "text": "        if (StringUtils.isEmpty(str)) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1369,
+       "new_no": 1400,
+       "text": "            return false;"
+      },
+      {
+       "kind": "context",
+       "old_no": 1370,
+       "new_no": 1401,
+       "text": "        }"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1374,8 +1405,10 @@ public class NumberUtils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1374,
+       "new_no": 1405,
+       "text": "        boolean hasDecPoint = false;"
+      },
+      {
+       "kind": "context",
+       "old_no": 1375,
+       "new_no": 1406,
+       "text": "        boolean allowSigns = false;"
+      },
+      {
+       "kind": "context",
+       "old_no": 1376,
+       "new_no": 1407,
+       "text": "        boolean foundDigit = false;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1408,
+       "text": "        boolean isJava6 = StringUtils.startsWith(System.getProperty(\"java.version\"), \"1.6\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 1377,
+       "new_no": 1409,
+       "text": "        // deal with any possible sign up front"
+      },
+      {
+       "kind": "del",
+       "old_no": 1378,
+       "new_no": null,
+       "text": "        final int start = (chars[0] == '-') ? 1 : 0;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1410,
+       "text": "        final int start = (chars[0] == '-' || chars[0] == '+') ? 1 : 0;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1411,
+       "text": "        final boolean hasLeadingPlusSign = (start == 1 && chars[0] == '+');"
+      },
+      {
+       "kind": "context",
+       "old_no": 1379,
+       "new_no": 1412,
+       "text": "        if (sz > start + 1 && chars[start] == '0') { // leading 0"
+      },
+      {
+       "kind": "context",
+       "old_no": 1380,
+       "new_no": 1413,
+       "text": "            if ("
+      },
+      {
+       "kind": "context",
+       "old_no": 1381,
+       "new_no": 1414,
+       "text": "                 (chars[start + 1] == 'x') || "
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1445,6 +1478,9 @@ public class NumberUtils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1445,
+       "new_no": 1478,
+       "text": "        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1446,
+       "new_no": 1479,
+       "text": "        if (i < chars.length) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1447,
+       "new_no": 1480,
+       "text": "            if (chars[i] >= '0' && chars[i] <= '9') {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1481,
+       "text": "                if (isJava6 && hasLeadingPlusSign && !hasDecPoint) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1482,
+       "text": "                    return false;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1483,
+       "text": "                }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1448,
+       "new_no": 1484,
+       "text": "                // no type qualifier, OK"
+      },
+      {
+       "kind": "context",
+       "old_no": 1449,
+       "new_no": 1485,
+       "text": "                return true;"
+      },
+      {
+       "kind": "context",
+       "old_no": 1450,
+       "new_no": 1486,
+       "text": "            }"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1489,7 +1525,7 @@ public class NumberUtils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1489,
+       "new_no": 1525,
+       "text": "     * when calling one of those methods.</p>"
+      },
+      {
+       "kind": "context",
+       "old_no": 1490,
+       "new_no": 1526,
+       "text": "     *"
+      },
+      {
+       "kind": "context",
+       "old_no": 1491,
+       "new_no": 1527,
+       "text": "     * <p>Hexadecimal and scientific notations are <strong>not</strong> considered parsable."
+      },
+      {
+       "kind": "del",
+       "old_no": 1492,
+       "new_no": null,
+       "text": "     * See {@link #isNumber(String)} on those cases.</p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1528,
+       "text": "     * See {@link #isCreatable(String)} on those cases.</p>"
+      },
+      {
+       "kind": "context",
+       "old_no": 1493,
+       "new_no": 1529,
+       "text": "     *"
+      },
+      {
+       "kind": "context",
+       "old_no": 1494,
+       "new_no": 1530,
+       "text": "     * <p>{@code Null} and empty String will return <code>false</code>.</p>"
+      },
+      {
+       "kind": "context",
+       "old_no": 1495,
+       "new_no": 1531,
+       "text": "     *"
+      }
+     ]
+    },
+    {
+     "path": "src/main/java/org/apache/commons/lang3/math/package-info.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -26,7 +26,7 @@"
+      },
+      {
+       "kind": "context",
+       "old_no": 26,
+       "new_no": 26,
+       "text": " * <p>There are two aspects of this package that should be highlighted."
+      },
+      {
+       "kind": "context",
+       "old_no": 27,
+       "new_no": 27,
+       "text": " * The first is {@link org.apache.commons.lang3.math.NumberUtils#createNumber(String)}, a method which does its best to convert a String into a {@link java.lang.Number} object."
+      },
+      {
+       "kind": "context",
+       "old_no": 28,
+       "new_no": 28,
+       "text": " * You have no idea what type of Number it will return, so you should call the relevant <code>xxxValue</code> method when you reach the point of needing a number."
+      },
+      {
+       "kind": "del",
+       "old_no": 29,
+       "new_no": null,
+       "text": " * NumberUtils also has a related {@link org.apache.commons.lang3.math.NumberUtils#isNumber(String) isNumber(String)} method.</p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 29,
+       "text": " * NumberUtils also has a related {@link org.apache.commons.lang3.math.NumberUtils#isCreatable(String) isCreatable(String)} method.</p>"
+      },
+      {
+       "kind": "context",
+       "old_no": 30,
+       "new_no": 30,
+       "text": " *"
+      },
+      {
+       "kind": "context",
+       "old_no": 31,
+       "new_no": 31,
+       "text": " * @since 2.0"
+      },
+      {
+       "kind": "context",
+       "old_no": 32,
+       "new_no": 32,
+       "text": " */"
+      }
+     ]
+    },
+    {
+     "path": "src/test/java/org/apache/commons/lang3/math/NumberUtilsTest.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -27,6 +27,7 @@ import java.lang.reflect.Modifier;"
+      },
+      {
+       "kind": "context",
+       "old_no": 27,
+       "new_no": 27,
+       "text": "import java.math.BigDecimal;"
+      },
+      {
+       "kind": "context",
+       "old_no": 28,
+       "new_no": 28,
+       "text": "import java.math.BigInteger;"
+      },
+      {
+       "kind": "context",
+       "old_no": 29,
+       "new_no": 29,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 30,
+       "text": "import org.apache.commons.lang3.StringUtils;"
+      },
+      {
+       "kind": "context",
+       "old_no": 30,
+       "new_no": 31,
+       "text": "import org.junit.Test;"
+      },
+      {
+       "kind": "context",
+       "old_no": 31,
+       "new_no": 32,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 32,
+       "new_no": 33,
+       "text": "/**"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1216,91 +1217,104 @@ public class NumberUtilsTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1216,
+       "new_no": 1217,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1217,
+       "new_no": 1218,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 1218,
+       "new_no": 1219,
+       "text": "    /**"
+      },
+      {
+       "kind": "del",
+       "old_no": 1219,
+       "new_no": null,
+       "text": "     * Tests isNumber(String) and tests that createNumber(String) returns"
+      },
+      {
+       "kind": "del",
+       "old_no": 1220,
+       "new_no": null,
+       "text": "     * a valid number iff isNumber(String) returns false."
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1220,
+       "text": "     * Tests isCreatable(String) and tests that createNumber(String) returns"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1221,
+       "text": "     * a valid number iff isCreatable(String) returns false."
+      },
+      {
+       "kind": "context",
+       "old_no": 1221,
+       "new_no": 1222,
+       "text": "     */"
+      },
+      {
+       "kind": "context",
+       "old_no": 1222,
+       "new_no": 1223,
+       "text": "    @Test"
+      },
+      {
+       "kind": "del",
+       "old_no": 1223,
+       "new_no": null,
+       "text": "    public void testIsNumber() {"
+      },
+      {
+       "kind": "del",
+       "old_no": 1224,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"12345\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1225,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"1234.5\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1226,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\".12345\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1227,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"1234E5\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1228,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"1234E+5\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1229,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"1234E-5\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1230,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"123.4E5\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1231,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-1234\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1232,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-1234.5\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1233,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-.12345\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1234,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-1234E5\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1235,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"0\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1236,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-0\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1237,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"01234\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1238,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-01234\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1239,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-0xABC123\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1240,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-0x0\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1241,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"123.4E21D\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1242,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-221.23F\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1243,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"22338L\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1244,
+       "new_no": null,
+       "text": ""
+      },
+      {
+       "kind": "del",
+       "old_no": 1245,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(null, false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1246,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1247,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\" \", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1248,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"\\r\\n\\t\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1249,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"--2.3\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1250,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\".12.3\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1251,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-123E\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1252,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-123E+-212\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1253,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-123E2.12\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1254,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"0xGF\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1255,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"0xFAE-1\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1256,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\".\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1257,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"-0ABC123\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1258,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"123.4E-D\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1259,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"123.4ED\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1260,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"1234E5l\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1261,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"11a\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1262,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"1a\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1263,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"a\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1264,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"11g\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1265,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"11z\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1266,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"11def\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1267,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"11d11\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1268,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"11 11\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1269,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\" 1111\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1270,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"1111 \", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1271,
+       "new_no": null,
+       "text": ""
+      },
+      {
+       "kind": "del",
+       "old_no": 1272,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"2.\", true); // LANG-521"
+      },
+      {
+       "kind": "del",
+       "old_no": 1273,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"1.1L\", false); // LANG-664"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1224,
+       "text": "    public void testIsCreatable() {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1225,
+       "text": "        compareIsCreatableWithCreateNumber(\"12345\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1226,
+       "text": "        compareIsCreatableWithCreateNumber(\"1234.5\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1227,
+       "text": "        compareIsCreatableWithCreateNumber(\".12345\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1228,
+       "text": "        compareIsCreatableWithCreateNumber(\"1234E5\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1229,
+       "text": "        compareIsCreatableWithCreateNumber(\"1234E+5\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1230,
+       "text": "        compareIsCreatableWithCreateNumber(\"1234E-5\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1231,
+       "text": "        compareIsCreatableWithCreateNumber(\"123.4E5\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1232,
+       "text": "        compareIsCreatableWithCreateNumber(\"-1234\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1233,
+       "text": "        compareIsCreatableWithCreateNumber(\"-1234.5\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1234,
+       "text": "        compareIsCreatableWithCreateNumber(\"-.12345\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1235,
+       "text": "        compareIsCreatableWithCreateNumber(\"-1234E5\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1236,
+       "text": "        compareIsCreatableWithCreateNumber(\"0\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1237,
+       "text": "        compareIsCreatableWithCreateNumber(\"-0\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1238,
+       "text": "        compareIsCreatableWithCreateNumber(\"01234\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1239,
+       "text": "        compareIsCreatableWithCreateNumber(\"-01234\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1240,
+       "text": "        compareIsCreatableWithCreateNumber(\"-0xABC123\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1241,
+       "text": "        compareIsCreatableWithCreateNumber(\"-0x0\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1242,
+       "text": "        compareIsCreatableWithCreateNumber(\"123.4E21D\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1243,
+       "text": "        compareIsCreatableWithCreateNumber(\"-221.23F\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1244,
+       "text": "        compareIsCreatableWithCreateNumber(\"22338L\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1245,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1246,
+       "text": "        compareIsCreatableWithCreateNumber(null, false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1247,
+       "text": "        compareIsCreatableWithCreateNumber(\"\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1248,
+       "text": "        compareIsCreatableWithCreateNumber(\" \", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1249,
+       "text": "        compareIsCreatableWithCreateNumber(\"\\r\\n\\t\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1250,
+       "text": "        compareIsCreatableWithCreateNumber(\"--2.3\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1251,
+       "text": "        compareIsCreatableWithCreateNumber(\".12.3\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1252,
+       "text": "        compareIsCreatableWithCreateNumber(\"-123E\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1253,
+       "text": "        compareIsCreatableWithCreateNumber(\"-123E+-212\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1254,
+       "text": "        compareIsCreatableWithCreateNumber(\"-123E2.12\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1255,
+       "text": "        compareIsCreatableWithCreateNumber(\"0xGF\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1256,
+       "text": "        compareIsCreatableWithCreateNumber(\"0xFAE-1\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1257,
+       "text": "        compareIsCreatableWithCreateNumber(\".\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1258,
+       "text": "        compareIsCreatableWithCreateNumber(\"-0ABC123\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1259,
+       "text": "        compareIsCreatableWithCreateNumber(\"123.4E-D\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1260,
+       "text": "        compareIsCreatableWithCreateNumber(\"123.4ED\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1261,
+       "text": "        compareIsCreatableWithCreateNumber(\"1234E5l\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1262,
+       "text": "        compareIsCreatableWithCreateNumber(\"11a\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1263,
+       "text": "        compareIsCreatableWithCreateNumber(\"1a\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1264,
+       "text": "        compareIsCreatableWithCreateNumber(\"a\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1265,
+       "text": "        compareIsCreatableWithCreateNumber(\"11g\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1266,
+       "text": "        compareIsCreatableWithCreateNumber(\"11z\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1267,
+       "text": "        compareIsCreatableWithCreateNumber(\"11def\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1268,
+       "text": "        compareIsCreatableWithCreateNumber(\"11d11\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1269,
+       "text": "        compareIsCreatableWithCreateNumber(\"11 11\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1270,
+       "text": "        compareIsCreatableWithCreateNumber(\" 1111\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1271,
+       "text": "        compareIsCreatableWithCreateNumber(\"1111 \", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1272,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1273,
+       "text": "        compareIsCreatableWithCreateNumber(\"2.\", true); // LANG-521"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1274,
+       "text": "        compareIsCreatableWithCreateNumber(\"1.1L\", false); // LANG-664"
+      },
+      {
+       "kind": "context",
+       "old_no": 1274,
+       "new_no": 1275,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1275,
+       "new_no": 1276,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 1276,
+       "new_no": 1277,
+       "text": "    @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 1277,
+       "new_no": 1278,
+       "text": "    public void testLANG971() {"
+      },
+      {
+       "kind": "del",
+       "old_no": 1278,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"0085\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1279,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"085\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1280,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"08\", false);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1281,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"07\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1282,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"00\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1279,
+       "text": "        compareIsCreatableWithCreateNumber(\"0085\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1280,
+       "text": "        compareIsCreatableWithCreateNumber(\"085\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1281,
+       "text": "        compareIsCreatableWithCreateNumber(\"08\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1282,
+       "text": "        compareIsCreatableWithCreateNumber(\"07\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1283,
+       "text": "        compareIsCreatableWithCreateNumber(\"00\", true);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1283,
+       "new_no": 1284,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1284,
+       "new_no": 1285,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 1285,
+       "new_no": 1286,
+       "text": "    @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 1286,
+       "new_no": 1287,
+       "text": "    public void testLANG992() {"
+      },
+      {
+       "kind": "del",
+       "old_no": 1287,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"0.0\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1288,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"0.4790\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1288,
+       "text": "        compareIsCreatableWithCreateNumber(\"0.0\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1289,
+       "text": "        compareIsCreatableWithCreateNumber(\"0.4790\", true);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1289,
+       "new_no": 1290,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1290,
+       "new_no": 1291,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 1291,
+       "new_no": 1292,
+       "text": "    @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 1292,
+       "new_no": 1293,
+       "text": "    public void testLANG972() {"
+      },
+      {
+       "kind": "del",
+       "old_no": 1293,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"0xABCD\", true);"
+      },
+      {
+       "kind": "del",
+       "old_no": 1294,
+       "new_no": null,
+       "text": "        compareIsNumberWithCreateNumber(\"0XABCD\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1294,
+       "text": "        compareIsCreatableWithCreateNumber(\"0xABCD\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1295,
+       "text": "        compareIsCreatableWithCreateNumber(\"0XABCD\", true);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1295,
+       "new_no": 1296,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1296,
+       "new_no": 1297,
+       "text": ""
+      },
+      {
+       "kind": "del",
+       "old_no": 1297,
+       "new_no": null,
+       "text": "    private void compareIsNumberWithCreateNumber(final String val, final boolean expected) {"
+      },
+      {
+       "kind": "del",
+       "old_no": 1298,
+       "new_no": null,
+       "text": "        final boolean isValid = NumberUtils.isNumber(val);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1298,
+       "text": "    @Test"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1299,
+       "text": "    public void testLANG1252() {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1300,
+       "text": "        //Check idiosyncries between java 1.6 and 1.7,1.8 redarding leading + signs"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1301,
+       "text": "        if (StringUtils.startsWith(System.getProperty(\"java.version\"), \"1.6\")) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1302,
+       "text": "            compareIsCreatableWithCreateNumber(\"+2\", false);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1303,
+       "text": "        } else {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1304,
+       "text": "            compareIsCreatableWithCreateNumber(\"+2\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1305,
+       "text": "        }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1306,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1307,
+       "text": "        //The Following should work regardless of 1.6, 1.7, or 1.8"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1308,
+       "text": "        compareIsCreatableWithCreateNumber(\"+2.0\", true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1309,
+       "text": "    }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1310,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1311,
+       "text": "    private void compareIsCreatableWithCreateNumber(final String val, final boolean expected) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1312,
+       "text": "        final boolean isValid = NumberUtils.isCreatable(val);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1299,
+       "new_no": 1313,
+       "text": "        final boolean canCreate = checkCreateNumber(val);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1300,
+       "new_no": 1314,
+       "text": "        if (isValid == expected && canCreate == expected) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1301,
+       "new_no": 1315,
+       "text": "            return;"
+      },
+      {
+       "kind": "context",
+       "old_no": 1302,
+       "new_no": 1316,
+       "text": "        }"
+      },
+      {
+       "kind": "del",
+       "old_no": 1303,
+       "new_no": null,
+       "text": "        fail(\"Expecting \"+ expected + \" for isNumber/createNumber using \\\"\" + val + \"\\\" but got \" + isValid + \" and \" + canCreate);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1317,
+       "text": "        fail(\"Expecting \"+ expected + \" for isCreatable/createNumber using \\\"\" + val + \"\\\" but got \" + isValid + \" and \" + canCreate);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1304,
+       "new_no": 1318,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1305,
+       "new_no": 1319,
+       "text": "    "
+      },
+      {
+       "kind": "context",
+       "old_no": 1306,
+       "new_no": 1320,
+       "text": "    @Test"
+      }
+     ]
+    }
+   ],
+   "lit": [
+    {
+     "path": "src/main/java/org/apache/commons/lang3/math/NumberUtils.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -1374,8 +1405,10 @@ public class NumberUtils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1374,
+       "new_no": 1405,
+       "text": "        boolean hasDecPoint = false;"
+      },
+      {
+       "kind": "context",
+       "old_no": 1375,
+       "new_no": 1406,
+       "text": "        boolean allowSigns = false;"
+      },
+      {
+       "kind": "context",
+       "old_no": 1376,
+       "new_no": 1407,
+       "text": "        boolean foundDigit = false;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1408,
+       "text": "        boolean isJava6 = StringUtils.startsWith(System.getProperty(\"java.version\"), \"1.6\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 1377,
+       "new_no": 1409,
+       "text": "        // deal with any possible sign up front"
+      },
+      {
+       "kind": "del",
+       "old_no": 1378,
+       "new_no": null,
+       "text": "        final int start = (chars[0] == '-') ? 1 : 0;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1410,
+       "text": "        final int start = (chars[0] == '-' || chars[0] == '+') ? 1 : 0;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1411,
+       "text": "        final boolean hasLeadingPlusSign = (start == 1 && chars[0] == '+');"
+      },
+      {
+       "kind": "context",
+       "old_no": 1379,
+       "new_no": 1412,
+       "text": "        if (sz > start + 1 && chars[start] == '0') { // leading 0"
+      },
+      {
+       "kind": "context",
+       "old_no": 1380,
+       "new_no": 1413,
+       "text": "            if ("
+      },
+      {
+       "kind": "context",
+       "old_no": 1381,
+       "new_no": 1414,
+       "text": "                 (chars[start + 1] == 'x') || "
+      }
+     ]
+    }
+   ],
+   "fix_diff": [
+    {
+     "path": "src/main/java/org/apache/commons/lang3/math/NumberUtils.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -1365,8 +1365,10 @@ public class NumberUtils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1365,
+       "new_no": 1365,
+       "text": "     *"
+      },
+      {
+       "kind": "context",
+       "old_no": 1366,
+       "new_no": 1366,
+       "text": "     * @param str  the <code>String</code> to check"
+      },
+      {
+       "kind": "context",
+       "old_no": 1367,
+       "new_no": 1367,
+       "text": "     * @return <code>true</code> if the string is a correctly formatted number"
+      },
+      {
+       "kind": "del",
+       "old_no": 1368,
+       "new_no": null,
+       "text": "     * @since 3.3 the code supports hex {@code 0Xhhh} and octal {@code 0ddd} validation"
+      },
+      {
+       "kind": "del",
+       "old_no": 1369,
+       "new_no": null,
+       "text": "     * @deprecated This feature will be removed in Lang 4.0, use {@link NumberUtils#isCreatable(String)} instead"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1368,
+       "text": "     * @since 3.3 the code supports hex {@code 0Xhhh} an"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1369,
+       "text": "     *        octal {@code 0ddd} validation"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1370,
+       "text": "     * @deprecated This feature will be removed in Lang 4.0,"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1371,
+       "text": "     *             use {@link NumberUtils#isCreatable(String)} instead"
+      },
+      {
+       "kind": "context",
+       "old_no": 1370,
+       "new_no": 1372,
+       "text": "     */"
+      },
+      {
+       "kind": "context",
+       "old_no": 1371,
+       "new_no": 1373,
+       "text": "    @Deprecated"
+      },
+      {
+       "kind": "context",
+       "old_no": 1372,
+       "new_no": 1374,
+       "text": "    public static boolean isNumber(final String str) {"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1377,9 +1379,9 @@ public class NumberUtils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1377,
+       "new_no": 1379,
+       "text": "     * <p>Checks whether the String a valid Java number.</p>"
+      },
+      {
+       "kind": "context",
+       "old_no": 1378,
+       "new_no": 1380,
+       "text": "     *"
+      },
+      {
+       "kind": "context",
+       "old_no": 1379,
+       "new_no": 1381,
+       "text": "     * <p>Valid numbers include hexadecimal marked with the <code>0x</code> or"
+      },
+      {
+       "kind": "del",
+       "old_no": 1380,
+       "new_no": null,
+       "text": "     * <code>0X</code> qualifier, octal numbers, scientific notation and numbers "
+      },
+      {
+       "kind": "del",
+       "old_no": 1381,
+       "new_no": null,
+       "text": "     * marked with a type qualifier (e.g. 123L).</p>"
+      },
+      {
+       "kind": "del",
+       "old_no": 1382,
+       "new_no": null,
+       "text": "     * "
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1382,
+       "text": "     * <code>0X</code> qualifier, octal numbers, scientific notation and"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1383,
+       "text": "     * numbers marked with a type qualifier (e.g. 123L).</p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1384,
+       "text": "     *"
+      },
+      {
+       "kind": "context",
+       "old_no": 1383,
+       "new_no": 1385,
+       "text": "     * <p>Non-hexadecimal strings beginning with a leading zero are"
+      },
+      {
+       "kind": "context",
+       "old_no": 1384,
+       "new_no": 1386,
+       "text": "     * treated as octal values. Thus the string <code>09</code> will return"
+      },
+      {
+       "kind": "context",
+       "old_no": 1385,
+       "new_no": 1387,
+       "text": "     * <code>false</code>, since <code>9</code> is not a valid octal value."
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1405,7 +1407,8 @@ public class NumberUtils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1405,
+       "new_no": 1407,
+       "text": "        boolean hasDecPoint = false;"
+      },
+      {
+       "kind": "context",
+       "old_no": 1406,
+       "new_no": 1408,
+       "text": "        boolean allowSigns = false;"
+      },
+      {
+       "kind": "context",
+       "old_no": 1407,
+       "new_no": 1409,
+       "text": "        boolean foundDigit = false;"
+      },
+      {
+       "kind": "del",
+       "old_no": 1408,
+       "new_no": null,
+       "text": "        boolean isJava6 = StringUtils.startsWith(System.getProperty(\"java.version\"), \"1.6\");"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1410,
+       "text": "        boolean isJava6 = StringUtils.startsWith("
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1411,
+       "text": "                System.getProperty(\"java.version\"), \"1.6\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 1409,
+       "new_no": 1412,
+       "text": "        // deal with any possible sign up front"
+      },
+      {
+       "kind": "context",
+       "old_no": 1410,
+       "new_no": 1413,
+       "text": "        final int start = (chars[0] == '-' || chars[0] == '+') ? 1 : 0;"
+      },
+      {
+       "kind": "context",
+       "old_no": 1411,
+       "new_no": 1414,
+       "text": "        final boolean hasLeadingPlusSign = (start == 1 && chars[0] == '+');"
+      }
+     ]
+    }
+   ],
+   "your_lines": [],
+   "kafka_review": null,
+   "agent": null
+  },
+  "position": {
+   "index": 1,
+   "of": 3,
+   "third": "first",
+   "your_files": []
+  },
+  "you": {
+   "hits": {
+    "count": 0,
+    "of": 2,
+    "percent": null,
+    "label": "0 of 2"
+   },
+   "false_alarms": {
+    "count": 1,
+    "of": 4,
+    "percent": null,
+    "label": "1 of 4"
+   },
+   "flags_everything": false,
+   "sittings": 2
+  }
+ }
+}

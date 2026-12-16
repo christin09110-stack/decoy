@@ -107,6 +107,31 @@ egress), and both are eligible for Runs on Atlassian.
 
 See PRIVACY.md and TERMS.md.
 
+## Drills from your own repository
+
+`pnpm decoy-library` builds a drill library from any git repository with the rule that built Kafka's, so a team can
+sit drills made from its own past bugs. It finds fix commits (an issue key with fix or bug wording, or `fix #123`;
+`--fix-pattern` sets your own), blames every line each fix deleted or changed back to the one commit that wrote them
+all (strict SZZ), keeps the small ones whose broken lines are that commit's own additions, and draws two clean
+controls per bug: same module, similar size, every line still in place today, never named by a later commit. It
+writes the same three files the apps load, plus `LIBRARY-REPORT.md`.
+
+```bash
+pnpm decoy-library --repo ../your-service --since 2022-01-01 --src-ext .ts,.tsx --out libraries/your-service
+DECOY_LIBRARY=libraries/your-service pnpm build     # both apps now deal your team's drills; plain pnpm build is Kafka
+```
+
+The report gives the funnel at every step (fix commits found, why each was excluded, how many survived each filter,
+how many controls were tried and drawn, how many are era-matched) and lists every drill with its bug key and how long
+the bug lived. `--github owner/repo` reads pull request approvals with `gh` and requires one from someone other than
+the author, as Kafka's rule does; `--bug-keys` takes a Jira export so only Bug issues count; `--issue-url`,
+`--commit-url` and `--pr-url` give the reveal its links. In a team build the apps name your repository and leave out
+the row comparing you with Kafka's reviewers.
+
+`examples/commons-lang/` is a run on Apache Commons Lang: 284 fix commits since 2013, 45 bug-introducing changes found
+by strict SZZ, 27 drills. Run with `--profile kafka` on the Kafka clone, the command reproduces Kafka's decoys and
+controls byte for byte (`python3 data-pipeline/scripts/kafka_parity.py <out>`).
+
 ## Reproducing the results
 
 ```bash
@@ -118,6 +143,7 @@ pnpm test               # engine, library integrity, Kafka parity, services on a
 pnpm --filter @decoy/core run agent-bench -- --cached     # re-scores the stored Claude Code sittings
 pnpm --filter @decoy/core run agent-controls -- --cached  # the no-hint and all-clean control runs
 pnpm library            # rebuilds the drill library from data-pipeline/raw/kafka.git (clone apache/kafka there)
+python3 data-pipeline/scripts/test_repo_library.py         # the library rule and pnpm decoy-library on a known history
 ```
 
 - The selection rule: `data-pipeline/kafka_reviews/PREREG.md`. The

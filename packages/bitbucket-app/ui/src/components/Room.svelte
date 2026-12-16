@@ -3,6 +3,7 @@
   import { api, fixture_name } from '../lib/api';
   import { recall, remember } from '../lib/cache';
   import type { reveal_result, room_data } from '../lib/api';
+  import { copy, source_or_kafka } from '../lib/source';
   import HowItWorks from './HowItWorks.svelte';
   import PrList from './PrList.svelte';
   import Result from './Result.svelte';
@@ -26,7 +27,9 @@
   const open = $derived(result && 'sealed' in result && !result.sealed ? result : null);
   const sealed = $derived(result && 'sealed' in result && result.sealed ? result : null);
   const decided = $derived(sealed ? Object.values(sealed.decided).filter(Boolean).length : 0);
-  const step_text = $derived(!batch ? '' : batch.progress < 2 ? 'Creating the kafka-sandbox repository…' : `Opening pull request ${Math.min(3, Math.floor((batch.progress - 2) / 3) + 1)} of 3…`);
+  const source = $derived(source_or_kafka(data?.headline.source));
+  const text = $derived(copy(source));
+  const step_text = $derived(!batch ? '' : batch.progress < 2 ? text.creating : `Opening pull request ${Math.min(3, Math.floor((batch.progress - 2) / 3) + 1)} of 3…`);
   const decided_now = $derived(sealed ? decided : 0);
 
   // While a drill is loading, each `load` call sets up one more pull request; keep calling until it is ready.
@@ -49,6 +52,9 @@
       void check();
       watch_until = Date.now() + 90_000;
       watch();
+    } else if (data?.batch && !fixture_name) {
+      // A finished drill: the cached result paints first, then the server's copy replaces it.
+      void check();
     }
   };
 
@@ -138,7 +144,7 @@
           {@const fa = open.trays.filter((t) => t.verdict === 'false_alarm').length}
           <p class="mt-1">{caught ? 'You caught the bug' : 'You missed the bug'} ({open.decoy.key}, found {open.decoy.days_to_fix} days later){fa ? `, with ${fa} false alarm${fa === 1 ? '' : 's'}` : ''}.</p>
         {:else}
-          <p class="mt-1 max-w-copy text-subtle">Review three short pull requests from Apache Kafka, one of which later needed a bug fix. Decoy creates a private kafka-sandbox repository for them.</p>
+          <p class="mt-1 max-w-copy text-subtle">{text.try_it}</p>
         {/if}
         <button class="btn-primary mt-3 h-10 px-4 text-md" onclick={() => sit()} disabled={busy}>{busy ? 'Setting up…' : open ? 'Sit another drill' : 'Sit a review drill'}</button>
         {#if batch?.status === 'failed'}<p class="mt-2 text-danger-text" role="alert">The last drill didn't finish setting up: {batch.error}</p>{/if}
@@ -147,12 +153,16 @@
       <div class="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div class="max-w-copy">
           <h1 class="text-2xl font-semibold">Would your review catch the bug?</h1>
-          <p class="mt-3 text-md text-subtle">Review three short pull requests from Apache Kafka. One of them later needed a bug fix.</p>
-          <p class="mt-3 text-md">Kafka's own reviewers approved all <strong>{data.headline.decoys}</strong> of these bugs; only <strong>{data.headline.about}</strong> got a comment on the bug.</p>
+          <p class="mt-3 text-md text-subtle">{text.lead}</p>
+          {#if source.kafka}
+            <p class="mt-3 text-md">Kafka's own reviewers approved all <strong>{data.headline.decoys}</strong> of these bugs; only <strong>{data.headline.about}</strong> got a comment on the bug.</p>
+          {:else}
+            <p class="mt-3 text-md">All <strong>{data.headline.decoys}</strong> of these bugs were reviewed, merged into {source.name} and fixed later.</p>
+          {/if}
           <div class="mt-5">
             <button class="btn-primary h-10 px-4 text-md" onclick={() => sit()} disabled={busy}>{busy ? 'Setting up…' : 'Sit a review drill'}</button>
           </div>
-          <p class="mt-3 text-subtle">Decoy creates a private <span class="font-mono text-sm">kafka-sandbox</span> repository with the three pull requests. Setting up takes about a minute.</p>
+          <p class="mt-3 text-subtle">Decoy creates a private <span class="font-mono text-sm">{source.sandbox}</span> repository with the three pull requests. Setting up takes about a minute.</p>
         </div>
         <Tiles />
       </div>
@@ -163,7 +173,7 @@
           </SectionMessage>
         </div>
       {/if}
-      <HowItWorks onpick={(n) => sit(n)} />
+      <HowItWorks onpick={(n) => sit(n)} {source} />
     {:else if loading}
       <h1 class="{workspace ? 'mt-10 text-xl' : 'text-2xl'} font-semibold">Setting up your drill</h1>
       <p class="mt-2 text-subtle">{step_text} This takes about a minute. If it stops moving for two minutes, reload the page and it picks up where it left off.</p>
@@ -176,7 +186,7 @@
       <h3 class="mt-8 font-semibold">The three pull requests</h3>
       <div class="mt-2"><PrList {batch} opened={open} /></div>
       <div class="mt-6"><button class="btn-primary" onclick={() => sit()} disabled={busy}>{busy ? 'Setting up…' : 'Sit another drill'}</button></div>
-      {#if !workspace}<HowItWorks onpick={(n) => sit(n)} />{/if}
+      {#if !workspace}<HowItWorks onpick={(n) => sit(n)} {source} />{/if}
     {:else if !result}
       <div class="{workspace ? 'mt-10' : ''} space-y-3" aria-busy="true" aria-label="Loading your drill">
         <div class="skeleton h-7 w-2/3"></div>

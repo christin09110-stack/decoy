@@ -4,10 +4,14 @@
 import {
   AGENT_BENCH,
   bug_position,
+  change_link,
   decision_of,
   file_order,
+  fix_link,
   gauges,
+  issue_link,
   item_by_id,
+  LIBRARY_SOURCE,
   lit_hunks,
   may_read_results,
   may_unseal,
@@ -76,13 +80,13 @@ export type open_reveal = {
   readonly trays: readonly (tray_result & { title: string; url: string; lines: number; files: number })[];
   readonly decoy: {
     readonly key: string;
-    readonly key_url: string;
+    readonly key_url: string | null;
     readonly pr: number;
-    readonly pr_url: string;
+    readonly pr_url: string | null;
     readonly original_subject: string;
     readonly merged_on: string;
     readonly fix_pr: number | null;
-    readonly fix_url: string;
+    readonly fix_url: string | null;
     readonly fix_subject: string;
     readonly fixed_on: string;
     readonly days_to_fix: number;
@@ -92,7 +96,8 @@ export type open_reveal = {
     readonly lit: readonly parsed_file[];
     readonly fix_diff: readonly parsed_file[];
     readonly your_lines: readonly comment_position[];
-    readonly kafka_review: { approvers: number; inline_comments: number; comment_near_broken_lines: boolean; comment_about_the_bug?: string | null };
+    /** How the change's own reviewers treated it (Kafka's library); null for a team library. */
+    readonly kafka_review: { approvers: number; inline_comments: number; comment_near_broken_lines: boolean; comment_about_the_bug?: string | null } | null;
     readonly agent: { caught: number; runs: number } | null;
   };
   readonly position: { index: number; of: number; third: string; your_files: readonly number[] };
@@ -163,13 +168,13 @@ export const reveal = async (d: reveal_deps, batch_id: string, account_id: strin
     }),
     decoy: {
       key: decoy.key ?? '',
-      key_url: `https://issues.apache.org/jira/browse/${decoy.key}`,
+      key_url: issue_link(LIBRARY_SOURCE, decoy.key),
       pr: decoy.pr,
-      pr_url: `https://github.com/apache/kafka/pull/${decoy.pr}`,
+      pr_url: change_link(LIBRARY_SOURCE, decoy),
       original_subject: decoy.original_subject,
       merged_on: decoy.date.slice(0, 10),
       fix_pr: fix.pr,
-      fix_url: fix.pr ? `https://github.com/apache/kafka/pull/${fix.pr}` : `https://github.com/apache/kafka/commit/${fix.sha}`,
+      fix_url: fix_link(LIBRARY_SOURCE, fix),
       fix_subject: fix.subject,
       fixed_on: fix.date.slice(0, 10),
       days_to_fix: decoy.days_to_fix ?? 0,
@@ -179,8 +184,8 @@ export const reveal = async (d: reveal_deps, batch_id: string, account_id: strin
       lit: lit_hunks(parse_diff(decoy.diff), broken),
       fix_diff: parse_diff(fix.diff),
       your_lines: decoy_reading.comments.filter((c) => broken_paths.has(c.path)),
-      kafka_review: decoy.kafka_review ?? { approvers: 0, inline_comments: 0, comment_near_broken_lines: false },
-      agent: AGENT_BENCH.per_decoy[decoy.key ?? ''] ?? null,
+      kafka_review: LIBRARY_SOURCE.kind === 'kafka' ? (decoy.kafka_review ?? { approvers: 0, inline_comments: 0, comment_near_broken_lines: false }) : null,
+      agent: LIBRARY_SOURCE.kind === 'kafka' ? (AGENT_BENCH.per_decoy[decoy.key ?? ''] ?? null) : null,
     },
     position: { ...pos, your_files: score.trays.find((t) => t.tray === decoy_tray)?.commented_files ?? [] },
     you: { ...gauges(tally(mine)), sittings: mine.length },

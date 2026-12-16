@@ -1,0 +1,156 @@
+{
+ "room": {
+  "dealing": {
+   "on": false,
+   "changed_at": ""
+  },
+  "author": {
+   "active": false,
+   "is_you": false,
+   "until": null
+  },
+  "headline": {
+   "misses": 21,
+   "of": 39,
+   "decoys": 27,
+   "near": 0,
+   "about": 0,
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source": {
+    "kafka": false,
+    "name": "Apache Commons Lang",
+    "sandbox": "apache-commons-lang-drills"
+   }
+  },
+  "batch": {
+   "batch_id": "ab9ytp",
+   "status": "ready",
+   "progress": 11,
+   "of": 11,
+   "revealed": false,
+   "mode": "practice",
+   "trays": [
+    {
+     "tray": "A",
+     "pr_id": 1,
+     "url": "https://bitbucket.org/decoy-drills/apache-commons-lang-drills/pull-requests/1",
+     "title": "Docs",
+     "files": 1,
+     "lines": 4
+    },
+    {
+     "tray": "B",
+     "pr_id": 2,
+     "url": "https://bitbucket.org/decoy-drills/apache-commons-lang-drills/pull-requests/2",
+     "title": "Better internal name.",
+     "files": 1,
+     "lines": 4
+    },
+    {
+     "tray": "C",
+     "pr_id": 3,
+     "url": "https://bitbucket.org/decoy-drills/apache-commons-lang-drills/pull-requests/3",
+     "title": "Fail fast in ArrayCollector constructor.",
+     "files": 1,
+     "lines": 3
+    }
+   ]
+  },
+  "team": {
+   "team_size": 0,
+   "min_team": 3,
+   "team": null,
+   "hidden_reason": "Too few reviewers to show a team rate (fewer than 3).",
+   "you": {
+    "hits": {
+     "count": 0,
+     "of": 0,
+     "percent": null,
+     "label": "0 of 0"
+    },
+    "false_alarms": {
+     "count": 0,
+     "of": 0,
+     "percent": null,
+     "label": "0 of 0"
+    },
+    "flags_everything": false,
+    "decoys": 0,
+    "positions": {
+     "first": {
+      "caught": 0,
+      "sat": 0
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   },
+   "agents": {
+    "agent": "Claude Code",
+    "sittings": 27,
+    "hits": 21,
+    "false_alarms": 2,
+    "controls": 54,
+    "runs": 3,
+    "drills": 9,
+    "per_decoy": {
+     "KAFKA-14054": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-14862": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-15429": {
+      "caught": 0,
+      "runs": 3
+     },
+     "KAFKA-15964": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-16055": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-16217": {
+      "caught": 2,
+      "runs": 3
+     },
+     "KAFKA-16916": {
+      "caught": 2,
+      "runs": 3
+     },
+     "KAFKA-16946": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-17543": {
+      "caught": 2,
+      "runs": 3
+     }
+    }
+   }
+  }
+ },
+ "reveal": {
+  "sealed": true,
+  "decided": {
+   "A": true,
+   "B": false,
+   "C": false
+  },
+  "decisions": {
+   "A": "approved",
+   "B": "none",
+   "C": "none"
+  }
+ }
+}

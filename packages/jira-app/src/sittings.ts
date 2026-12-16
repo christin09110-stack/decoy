@@ -6,8 +6,12 @@ import {
   assign_trays,
   batch_order,
   bug_position,
+  change_link,
   DRILL_SET,
   file_order,
+  fix_link,
+  issue_link,
+  LIBRARY_SOURCE,
   gauges,
   item_by_id,
   make_token,
@@ -19,7 +23,7 @@ import {
   tally,
   TRAY_LETTERS,
 } from '@decoy/core';
-import type { comment_position, decision, sitting, tray_letter, tray_map } from '@decoy/core';
+import type { comment_position, decision, library_source, sitting, tray_letter, tray_map } from '@decoy/core';
 
 export type kv = {
   readonly get: <t>(key: string) => Promise<t | undefined>;
@@ -45,9 +49,15 @@ const TALLY = 'agent-tally';
 
 export const drills = () => batch_order(DRILL_SET.batches, DRILL_SET.items);
 
+const HOW_IT_WORKS =
+  'Each drill is three real Apache Kafka changes (trays A, B, C). One of them later needed a bug fix; two never did. Call sit_drill, review each tray, call submit_review once per tray with your decision and the lines you would comment on, then call reveal.';
+
+/** The agent instructions, worded for the library the app was built with (Kafka's unless DECOY_LIBRARY was set). */
+export const how_it_works = (src: library_source = LIBRARY_SOURCE): string =>
+  src.kind === 'kafka' ? HOW_IT_WORKS : HOW_IT_WORKS.replace('real Apache Kafka changes', `real changes from the ${src.name} history`);
+
 export const list_drills = () => ({
-  how_it_works:
-    'Each drill is three real Apache Kafka changes (trays A, B, C). One of them later needed a bug fix; two never did. Call sit_drill, review each tray, call submit_review once per tray with your decision and the lines you would comment on, then call reveal.',
+  how_it_works: how_it_works(),
   drills: drills().map((b, i) => {
     const sizes = [b.decoy, ...b.controls].map((id) => source_lines(item_by_id(id)));
     return { drill: i + 1, trays: 3, lines_of_source: sizes.reduce((a, n) => a + n, 0) };
@@ -122,17 +132,17 @@ export const reveal = async (d: deps, sitting_id: string) => {
     false_alarms: score.false_alarms,
     decoy: {
       jira_key: decoy.key,
-      jira_url: `https://issues.apache.org/jira/browse/${decoy.key}`,
-      kafka_pr: `https://github.com/apache/kafka/pull/${decoy.pr}`,
+      jira_url: issue_link(LIBRARY_SOURCE, decoy.key),
+      ...(LIBRARY_SOURCE.kind === 'kafka' ? { kafka_pr: change_link(LIBRARY_SOURCE, decoy) } : { original_change: change_link(LIBRARY_SOURCE, decoy) }),
       original_title: decoy.original_subject,
       fix: decoy.fix?.subject,
-      fix_pr: decoy.fix?.pr ? `https://github.com/apache/kafka/pull/${decoy.fix.pr}` : null,
+      fix_pr: decoy.fix?.pr ? fix_link(LIBRARY_SOURCE, decoy.fix) : null,
       days_until_fixed: decoy.days_to_fix,
       what_broke: decoy.bug_note,
       lines_that_broke: (decoy.broken ?? []).map((b) => ({ path: b.path, line: b.line, code: b.text })),
       fix_diff: decoy.fix?.diff ?? '',
       bug_position: `file ${pos.index} of ${pos.of}`,
-      apache_review: decoy.kafka_review,
+      ...(LIBRARY_SOURCE.kind === 'kafka' ? { apache_review: decoy.kafka_review } : {}),
     },
   };
 };

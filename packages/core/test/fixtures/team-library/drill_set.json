@@ -1,0 +1,118 @@
+{
+ "batches": [
+  {
+   "controls": [
+    "cec8f9684fb",
+    "c457ae389d1"
+   ],
+   "decoy": "d2e99292f35"
+  }
+ ],
+ "items": [
+  {
+   "broken": [
+    {
+     "line": 21,
+     "path": "lib/src/main/java/demo/MathUtil.java",
+     "text": "return min;"
+    }
+   ],
+   "bug_note": "The later fix: DEMO-7: fix clamp returning min for values above max",
+   "date": "2024-01-06T12:00:00Z",
+   "days_to_fix": 5,
+   "description": "",
+   "diff": "diff --git a/lib/src/main/java/demo/MathUtil.java b/lib/src/main/java/demo/MathUtil.java\nindex 84882a1..ddcf3c3 100644\n--- a/lib/src/main/java/demo/MathUtil.java\n+++ b/lib/src/main/java/demo/MathUtil.java\n@@ -13,4 +13,13 @@ public class MathUtil {\n     public static int times5(int x) {\n         return x * 5;\n     }\n+    public static int clamp(int x, int min, int max) {\n+        if (x < min) {\n+            return min;\n+        }\n+        if (x > max) {\n+            return min;\n+        }\n+        return x;\n+    }\n }\ndiff --git a/lib/src/test/java/demo/MathUtilTest.java b/lib/src/test/java/demo/MathUtilTest.java\nnew file mode 100644\nindex 0000000..fd45308\n--- /dev/null\n+++ b/lib/src/test/java/demo/MathUtilTest.java\n@@ -0,0 +1,5 @@\n+package demo;\n+\n+public class MathUtilTest {\n+    void clampLow() { assert MathUtil.clamp(-1, 0, 5) == 0; }\n+}\n",
+   "files": [
+    {
+     "added": 9,
+     "deleted": 0,
+     "path": "lib/src/main/java/demo/MathUtil.java",
+     "status": "M"
+    },
+    {
+     "added": 5,
+     "deleted": 0,
+     "path": "lib/src/test/java/demo/MathUtilTest.java",
+     "status": "A"
+    }
+   ],
+   "fix": {
+    "date": "2024-01-11T12:00:00Z",
+    "diff": "diff --git a/lib/src/main/java/demo/MathUtil.java b/lib/src/main/java/demo/MathUtil.java\nindex 44ddacd..cedc002 100644\n--- a/lib/src/main/java/demo/MathUtil.java\n+++ b/lib/src/main/java/demo/MathUtil.java\n@@ -19,7 +19,7 @@ public class MathUtil {\n             return min;\n         }\n         if (x > max) {\n-            return min;\n+            return max;\n         }\n         return x;\n     }\n",
+    "pr": null,
+    "sha": "950a6dd4fda7ccb3eb77adb9b9f893ea7cb12b42",
+    "subject": "DEMO-7: fix clamp returning min for values above max"
+   },
+   "hand_check": "",
+   "item_id": "d2e99292f35",
+   "key": "DEMO-7",
+   "kind": "decoy",
+   "lines_changed": 14,
+   "module": "lib",
+   "original_subject": "Add clamp to MathUtil",
+   "parent_sha": "cf2fdb19a2a829ab6cfc08d9e6e6dc332d4fc6c4",
+   "pr": 0,
+   "sha": "2e99292f351f16b9da47ab079c3a7bb48dc67b96",
+   "title": "Add clamp to MathUtil"
+  },
+  {
+   "date": "2024-01-03T12:00:00Z",
+   "description": "",
+   "diff": "diff --git a/lib/src/main/java/demo/Bravo.java b/lib/src/main/java/demo/Bravo.java\nnew file mode 100644\nindex 0000000..1dad013\n--- /dev/null\n+++ b/lib/src/main/java/demo/Bravo.java\n@@ -0,0 +1,9 @@\n+package demo;\n+public class Bravo {\n+    public static int bravo(int seed) {\n+        int total = seed;\n+        total += seed * 3;\n+        total -= seed / 2;\n+        return total;\n+    }\n+}\n",
+   "era_matched": true,
+   "files": [
+    {
+     "added": 9,
+     "deleted": 0,
+     "path": "lib/src/main/java/demo/Bravo.java",
+     "status": "A"
+    }
+   ],
+   "item_id": "cec8f9684fb",
+   "kind": "control",
+   "lines_changed": 9,
+   "module": "lib",
+   "original_subject": "Add Bravo weighting",
+   "pairs_with": "d2e99292f35",
+   "parent_sha": "457ae389d1835851bf41ff01eac04ffdfd9898b3",
+   "pr": 0,
+   "sha": "ec8f9684fb5433bef91ea522ff2c44afc92add3f",
+   "title": "Add Bravo weighting"
+  },
+  {
+   "date": "2024-01-02T12:00:00Z",
+   "description": "",
+   "diff": "diff --git a/lib/src/main/java/demo/Alpha.java b/lib/src/main/java/demo/Alpha.java\nnew file mode 100644\nindex 0000000..5256d2d\n--- /dev/null\n+++ b/lib/src/main/java/demo/Alpha.java\n@@ -0,0 +1,9 @@\n+package demo;\n+public class Alpha {\n+    public static int alpha(int seed) {\n+        int total = seed;\n+        total += seed * 3;\n+        total -= seed / 2;\n+        return total;\n+    }\n+}\n",
+   "era_matched": true,
+   "files": [
+    {
+     "added": 9,
+     "deleted": 0,
+     "path": "lib/src/main/java/demo/Alpha.java",
+     "status": "A"
+    }
+   ],
+   "item_id": "c457ae389d1",
+   "kind": "control",
+   "lines_changed": 9,
+   "module": "lib",
+   "original_subject": "Add Alpha weighting",
+   "pairs_with": "d2e99292f35",
+   "parent_sha": "11ddf1d6e872db3ab911d5830840d8d96555f1b1",
+   "pr": 0,
+   "sha": "457ae389d1835851bf41ff01eac04ffdfd9898b3",
+   "title": "Add Alpha weighting"
+  }
+ ],
+ "kafka_head": "950a6dd4fda7ccb3eb77adb9b9f893ea7cb12b42",
+ "library": {
+  "commit_url": null,
+  "issue_url": "https://jira.example.com/browse/{key}",
+  "kind": "team",
+  "name": "demo-service",
+  "pr_url": null,
+  "sandbox_repo": "demo-service-drills"
+ },
+ "rule": "data-pipeline/library/RULE.md, applied by data-pipeline/scripts/repo_library.py",
+ "source": "demo-service; fixes matched by commit subject"
+}

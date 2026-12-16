@@ -18,7 +18,9 @@ import { act, fake_send, memory_store, new_world } from './fake_bitbucket';
 const OUT = join(__dirname, '..', 'ui', 'fixtures');
 const WS = '{ws-uuid}';
 const ME = 'acc-judge';
-const HTML = 'https://bitbucket.org/decoy-drills/decoy-drill-kafka';
+// FIXTURE_PREFIX=team- (with core built from DECOY_LIBRARY) writes the room and reveal screens for a team library.
+const PREFIX = process.env.FIXTURE_PREFIX ?? '';
+const HTML = PREFIX ? `https://bitbucket.org/decoy-drills/${DRILL_REPO}` : 'https://bitbucket.org/decoy-drills/decoy-drill-kafka';
 
 const world = new_world();
 const store = memory_store();
@@ -31,7 +33,7 @@ const d: drill_deps = {
   hash_id: async (a) => createHash('sha256').update(`s:${a}`).digest('hex').slice(0, 24),
 };
 
-const write = (name: string, data: Record<string, unknown>) => writeFileSync(join(OUT, `${name}.json`), JSON.stringify(data, null, 1));
+const write = (name: string, data: Record<string, unknown>) => writeFileSync(join(OUT, `${PREFIX}${name}.json`), JSON.stringify(data, null, 1));
 const me = () => d.hash_id(ME);
 const room = async (b: batch_record | null) => ({ dealing: { on: false, changed_at: '' }, author: { active: false, is_you: false, until: null }, headline: HEADLINE, batch: b ? view_of(b, HTML) : null, team: await team_view(store, WS, await me()) });
 
@@ -68,6 +70,10 @@ const main = async () => {
   for (const x of TRAY_LETTERS) act(world, DRILL_REPO, b2.prs[x] as number, ME, { decision: 'approve' });
   const missed = await reveal(d, b2.batch_id, ME);
   write('room-missed', { room: await room((await store.get<batch_record>(keys.batch(b2.batch_id))) as batch_record), reveal: missed });
+  if (PREFIX) {
+    console.log(`${PREFIX}fixtures written to`, OUT);
+    return;
+  }
 
   // Dealer on a real pull request: apache/kafka #21992's five files, three reviewers.
   const real = item_by_id('c21992');

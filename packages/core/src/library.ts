@@ -1,8 +1,13 @@
 import { gunzipSync } from 'zlib';
 import drill_set_json from '../library/drill_set.json';
+import { source_of, view_of_source } from './source';
 import type { drill_set, library_item } from './types';
 
 export const DRILL_SET = drill_set_json as unknown as drill_set;
+
+/** Kafka by default; the team repository when the build bundled a `pnpm decoy-library` output (DECOY_LIBRARY). */
+export const LIBRARY_SOURCE = source_of(DRILL_SET);
+export const SOURCE_VIEW = view_of_source(LIBRARY_SOURCE);
 
 export const item_by_id = (id: string): library_item => {
   const item = DRILL_SET.items.find((i) => i.item_id === id);

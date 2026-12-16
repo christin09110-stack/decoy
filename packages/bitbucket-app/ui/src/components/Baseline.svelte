@@ -1,5 +1,6 @@
 <script lang="ts">
   // The result's signature: the same change through three reviews. You; Kafka's own reviewers, who saw it for real
+  // (Kafka's library only: a team library has no review record, so that row is left out)
   // with no hint; and Claude Code over the same pull request text. Then how long the bug lived.
   import type { open_reveal } from '../lib/api';
   import { long_date, plural } from '../lib/format';
@@ -17,7 +18,9 @@
   );
   const k = $derived(d.kafka_review);
   const kafka = $derived(
-    k.comment_about_the_bug === 'Yes'
+    !k
+      ? null
+      : k.comment_about_the_bug === 'Yes'
       ? { mark: 'warning' as const, cls: 'text-warning-icon', text: 'Commented on the bug, then approved it' }
       : k.comment_near_broken_lines
         ? { mark: 'warning' as const, cls: 'text-warning-icon', text: 'Commented near it, not about it, and approved' }
@@ -43,10 +46,12 @@
         <Icon name={you.mark} class={you.cls} />{you.text}
       </dd>
     </div>
-    <div class="grid grid-cols-[minmax(0,10rem)_1fr] items-center gap-3 px-4 py-2.5">
-      <dt class="font-semibold">Kafka's reviewers<span class="block text-sm font-normal text-subtle">{plural(k.approvers, 'approval')}, {plural(k.inline_comments, 'comment')}</span></dt>
-      <dd class="flex items-center gap-2"><Icon name={kafka.mark} class={kafka.cls} />{kafka.text}</dd>
-    </div>
+    {#if k && kafka}
+      <div class="grid grid-cols-[minmax(0,10rem)_1fr] items-center gap-3 px-4 py-2.5">
+        <dt class="font-semibold">Kafka's reviewers<span class="block text-sm font-normal text-subtle">{plural(k.approvers, 'approval')}, {plural(k.inline_comments, 'comment')}</span></dt>
+        <dd class="flex items-center gap-2"><Icon name={kafka.mark} class={kafka.cls} />{kafka.text}</dd>
+      </div>
+    {/if}
     {#if d.agent}
       <div class="grid grid-cols-[minmax(0,10rem)_1fr] items-center gap-3 px-4 py-2.5">
         <dt class="font-semibold">Claude Code<span class="block text-sm font-normal text-subtle">told one of the three had a bug</span></dt>
