@@ -10,3 +10,4 @@ packages/*/ui/dist-*/
 test-results/
 playwright-report/
 build/
+packages/bitbucket-app/e2e/results/

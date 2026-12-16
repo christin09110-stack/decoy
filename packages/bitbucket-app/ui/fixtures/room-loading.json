@@ -1,0 +1,148 @@
+{
+ "room": {
+  "headline": {
+   "misses": 21,
+   "of": 39,
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source_url": "https://github.com/decoy-drills/decoy/blob/main/data-pipeline/handcheck/HANDCHECK.md"
+  },
+  "batch": {
+   "batch_id": "ab9ytp",
+   "status": "loading",
+   "progress": 5,
+   "of": 11,
+   "revealed": false,
+   "trays": [
+    {
+     "tray": "A",
+     "pr_id": 1,
+     "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/1",
+     "title": "Validate controller.listener.names is not in inter.broker.listener.name for kcontrollers",
+     "files": 4,
+     "lines": 32
+    },
+    {
+     "tray": "B",
+     "title": "Enforce that broker.id.generation.enable is not used when migrating to KRaft",
+     "files": 4,
+     "lines": 20
+    },
+    {
+     "tray": "C",
+     "title": "Update request metrics after callback",
+     "files": 3,
+     "lines": 42
+    }
+   ]
+  },
+  "team": {
+   "team_size": 0,
+   "min_team": 3,
+   "team": null,
+   "hidden_reason": "Too few reviewers to show a team rate (fewer than 3).",
+   "you": {
+    "hits": {
+     "count": 0,
+     "of": 0,
+     "percent": null,
+     "label": "0 of 0"
+    },
+    "false_alarms": {
+     "count": 0,
+     "of": 0,
+     "percent": null,
+     "label": "0 of 0"
+    },
+    "flags_everything": false,
+    "decoys": 0,
+    "positions": {
+     "first": {
+      "caught": 0,
+      "sat": 0
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   }
+  }
+ },
+ "load": {
+  "headline": {
+   "misses": 21,
+   "of": 39,
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source_url": "https://github.com/decoy-drills/decoy/blob/main/data-pipeline/handcheck/HANDCHECK.md"
+  },
+  "batch": {
+   "batch_id": "ab9ytp",
+   "status": "loading",
+   "progress": 5,
+   "of": 11,
+   "revealed": false,
+   "trays": [
+    {
+     "tray": "A",
+     "pr_id": 1,
+     "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/1",
+     "title": "Validate controller.listener.names is not in inter.broker.listener.name for kcontrollers",
+     "files": 4,
+     "lines": 32
+    },
+    {
+     "tray": "B",
+     "title": "Enforce that broker.id.generation.enable is not used when migrating to KRaft",
+     "files": 4,
+     "lines": 20
+    },
+    {
+     "tray": "C",
+     "title": "Update request metrics after callback",
+     "files": 3,
+     "lines": 42
+    }
+   ]
+  },
+  "team": {
+   "team_size": 0,
+   "min_team": 3,
+   "team": null,
+   "hidden_reason": "Too few reviewers to show a team rate (fewer than 3).",
+   "you": {
+    "hits": {
+     "count": 0,
+     "of": 0,
+     "percent": null,
+     "label": "0 of 0"
+    },
+    "false_alarms": {
+     "count": 0,
+     "of": 0,
+     "percent": null,
+     "label": "0 of 0"
+    },
+    "flags_everything": false,
+    "decoys": 0,
+    "positions": {
+     "first": {
+      "caught": 0,
+      "sat": 0
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   }
+  }
+ }
+}

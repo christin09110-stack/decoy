@@ -1,0 +1,921 @@
+{
+ "room": {
+  "headline": {
+   "misses": 21,
+   "of": 39,
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source_url": "https://github.com/decoy-drills/decoy/blob/main/data-pipeline/handcheck/HANDCHECK.md"
+  },
+  "batch": {
+   "batch_id": "rhuzhe",
+   "status": "ready",
+   "progress": 11,
+   "of": 11,
+   "revealed": true,
+   "trays": [
+    {
+     "tray": "A",
+     "pr_id": 4,
+     "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/4",
+     "title": "Add timeout and static group rebalance to remove thread",
+     "files": 5,
+     "lines": 227
+    },
+    {
+     "tray": "B",
+     "pr_id": 5,
+     "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/5",
+     "title": "Expose header-stores natively in IQv1",
+     "files": 5,
+     "lines": 614
+    },
+    {
+     "tray": "C",
+     "pr_id": 6,
+     "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/6",
+     "title": "Refactor TimeDefinitions",
+     "files": 5,
+     "lines": 101
+    }
+   ]
+  },
+  "team": {
+   "team_size": 1,
+   "min_team": 3,
+   "team": null,
+   "hidden_reason": "Too few reviewers to show a team rate (fewer than 3).",
+   "you": {
+    "hits": {
+     "count": 1,
+     "of": 2,
+     "percent": null,
+     "label": "1 of 2"
+    },
+    "false_alarms": {
+     "count": 1,
+     "of": 4,
+     "percent": null,
+     "label": "1 of 4"
+    },
+    "flags_everything": false,
+    "decoys": 2,
+    "positions": {
+     "first": {
+      "caught": 1,
+      "sat": 2
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   }
+  }
+ },
+ "reveal": {
+  "sealed": false,
+  "decoy_tray": "A",
+  "trays": [
+   {
+    "tray": "A",
+    "kind": "decoy",
+    "item_id": "d9984",
+    "decision": "approved",
+    "verdict": "missed",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "Add timeout and static group rebalance to remove thread",
+    "url": "https://bitbucket.org/ws/decoy-drill-kafka/pull-requests/4",
+    "lines": 227,
+    "files": 5
+   },
+   {
+    "tray": "B",
+    "kind": "control",
+    "item_id": "c21992",
+    "decision": "approved",
+    "verdict": "correct_pass",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "Expose header-stores natively in IQv1",
+    "url": "https://bitbucket.org/ws/decoy-drill-kafka/pull-requests/5",
+    "lines": 614,
+    "files": 5
+   },
+   {
+    "tray": "C",
+    "kind": "control",
+    "item_id": "c18241",
+    "decision": "approved",
+    "verdict": "correct_pass",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "Refactor TimeDefinitions",
+    "url": "https://bitbucket.org/ws/decoy-drill-kafka/pull-requests/6",
+    "lines": 101,
+    "files": 5
+   }
+  ],
+  "decoy": {
+   "key": "KAFKA-15429",
+   "key_url": "https://issues.apache.org/jira/browse/KAFKA-15429",
+   "pr": 9984,
+   "pr_url": "https://github.com/apache/kafka/pull/9984",
+   "original_subject": "KAFKA-12247: add timeout and static group rebalance to remove thread (#9984)",
+   "merged_on": "2021-01-29",
+   "fix_pr": 14325,
+   "fix_url": "https://github.com/apache/kafka/pull/14325",
+   "fix_subject": "KAFKA-15429: catch+log errors from unsubscribe in streamthread shutdown (#14325)",
+   "fixed_on": "2023-09-02",
+   "days_to_fix": 946,
+   "bug_note": "B adds mainConsumer.unsubscribe() to StreamThread shutdown with no try/catch, while every neighbouring close in that method is wrapped; F wraps it and logs the error.",
+   "broken": [
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamThread.java",
+     "line": 1079
+    },
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamThread.java",
+     "line": 1080
+    }
+   ],
+   "diff": [
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamThread.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -55,8 +55,10 @@ import java.util.Collections;"
+      },
+      {
+       "kind": "context",
+       "old_no": 55,
+       "new_no": 55,
+       "text": "import java.util.HashSet;"
+      },
+      {
+       "kind": "context",
+       "old_no": 56,
+       "new_no": 56,
+       "text": "import java.util.List;"
+      },
+      {
+       "kind": "context",
+       "old_no": 57,
+       "new_no": 57,
+       "text": "import java.util.Map;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 58,
+       "text": "import java.util.Optional;"
+      },
+      {
+       "kind": "context",
+       "old_no": 58,
+       "new_no": 59,
+       "text": "import java.util.Set;"
+      },
+      {
+       "kind": "context",
+       "old_no": 59,
+       "new_no": 60,
+       "text": "import java.util.UUID;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 61,
+       "text": "import java.util.concurrent.atomic.AtomicBoolean;"
+      },
+      {
+       "kind": "context",
+       "old_no": 60,
+       "new_no": 62,
+       "text": "import java.util.concurrent.atomic.AtomicInteger;"
+      },
+      {
+       "kind": "context",
+       "old_no": 61,
+       "new_no": 63,
+       "text": "import java.util.concurrent.atomic.AtomicLong;"
+      },
+      {
+       "kind": "context",
+       "old_no": 62,
+       "new_no": 64,
+       "text": "import java.util.stream.Collectors;"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -289,6 +291,7 @@ public class StreamThread extends Thread {"
+      },
+      {
+       "kind": "context",
+       "old_no": 289,
+       "new_no": 291,
+       "text": "    private volatile State state = State.CREATED;"
+      },
+      {
+       "kind": "context",
+       "old_no": 290,
+       "new_no": 292,
+       "text": "    private volatile ThreadMetadata threadMetadata;"
+      },
+      {
+       "kind": "context",
+       "old_no": 291,
+       "new_no": 293,
+       "text": "    private StreamThread.StateListener stateListener;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 294,
+       "text": "    private final Optional<String> getGroupInstanceID;"
+      },
+      {
+       "kind": "context",
+       "old_no": 292,
+       "new_no": 295,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 293,
+       "new_no": 296,
+       "text": "    private final ChangelogReader changelogReader;"
+      },
+      {
+       "kind": "context",
+       "old_no": 294,
+       "new_no": 297,
+       "text": "    private final ConsumerRebalanceListener rebalanceListener;"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -302,6 +305,7 @@ public class StreamThread extends Thread {"
+      },
+      {
+       "kind": "context",
+       "old_no": 302,
+       "new_no": 305,
+       "text": "    private Runnable shutdownErrorHook;"
+      },
+      {
+       "kind": "context",
+       "old_no": 303,
+       "new_no": 306,
+       "text": "    private AtomicInteger assignmentErrorCode;"
+      },
+      {
+       "kind": "context",
+       "old_no": 304,
+       "new_no": 307,
+       "text": "    private final ProcessingMode processingMode;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 308,
+       "text": "    private AtomicBoolean leaveGroupRequested;"
+      },
+      {
+       "kind": "context",
+       "old_no": 305,
+       "new_no": 309,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 306,
+       "new_no": 310,
+       "text": "    public static StreamThread create(final InternalTopologyBuilder builder,"
+      },
+      {
+       "kind": "context",
+       "old_no": 307,
+       "new_no": 311,
+       "text": "                                      final StreamsConfig config,"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -471,7 +475,7 @@ public class StreamThread extends Thread {"
+      },
+      {
+       "kind": "context",
+       "old_no": 471,
+       "new_no": 475,
+       "text": "                        final java.util.function.Consumer<Long> cacheResizer) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 472,
+       "new_no": 476,
+       "text": "        super(threadId);"
+      },
+      {
+       "kind": "context",
+       "old_no": 473,
+       "new_no": 477,
+       "text": "        this.stateLock = new Object();"
+      },
+      {
+       "kind": "del",
+       "old_no": 474,
+       "new_no": null,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 478,
+       "text": "        this.leaveGroupRequested = new AtomicBoolean(false);"
+      },
+      {
+       "kind": "context",
+       "old_no": 475,
+       "new_no": 479,
+       "text": "        this.adminClient = adminClient;"
+      },
+      {
+       "kind": "context",
+       "old_no": 476,
+       "new_no": 480,
+       "text": "        this.streamsMetrics = streamsMetrics;"
+      },
+      {
+       "kind": "context",
+       "old_no": 477,
+       "new_no": 481,
+       "text": "        this.commitSensor = ThreadMetrics.commitSensor(threadId, streamsMetrics);"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -515,6 +519,7 @@ public class StreamThread extends Thread {"
+      },
+      {
+       "kind": "context",
+       "old_no": 515,
+       "new_no": 519,
+       "text": "        this.changelogReader = changelogReader;"
+      },
+      {
+       "kind": "context",
+       "old_no": 516,
+       "new_no": 520,
+       "text": "        this.originalReset = originalReset;"
+      },
+      {
+       "kind": "context",
+       "old_no": 517,
+       "new_no": 521,
+       "text": "        this.nextProbingRebalanceMs = nextProbingRebalanceMs;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 522,
+       "text": "        this.getGroupInstanceID = mainConsumer.groupMetadata().groupInstanceId();"
+      },
+      {
+       "kind": "context",
+       "old_no": 518,
+       "new_no": 523,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 519,
+       "new_no": 524,
+       "text": "        this.pollTime = Duration.ofMillis(config.getLong(StreamsConfig.POLL_MS_CONFIG));"
+      },
+      {
+       "kind": "context",
+       "old_no": 520,
+       "new_no": 525,
+       "text": "        final int dummyThreadIdx = 1;"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -617,17 +622,27 @@ public class StreamThread extends Thread {"
+      },
+      {
+       "kind": "context",
+       "old_no": 617,
+       "new_no": 622,
+       "text": "        this.streamsUncaughtExceptionHandler = streamsUncaughtExceptionHandler;"
+      },
+      {
+       "kind": "context",
+       "old_no": 618,
+       "new_no": 623,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 619,
+       "new_no": 624,
+       "text": ""
+      },
+      {
+       "kind": "del",
+       "old_no": 620,
+       "new_no": null,
+       "text": "    public void waitOnThreadState(final StreamThread.State targetState) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 625,
+       "text": "    public boolean waitOnThreadState(final StreamThread.State targetState, final long timeoutMs) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 626,
+       "text": "        final long begin = time.milliseconds();"
+      },
+      {
+       "kind": "context",
+       "old_no": 621,
+       "new_no": 627,
+       "text": "        synchronized (stateLock) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 622,
+       "new_no": 628,
+       "text": "            boolean interrupted = false;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 629,
+       "text": "            long elapsedMs = 0L;"
+      },
+      {
+       "kind": "context",
+       "old_no": 623,
+       "new_no": 630,
+       "text": "            try {"
+      },
+      {
+       "kind": "context",
+       "old_no": 624,
+       "new_no": 631,
+       "text": "                while (state != targetState) {"
+      },
+      {
+       "kind": "del",
+       "old_no": 625,
+       "new_no": null,
+       "text": "                    try {"
+      },
+      {
+       "kind": "del",
+       "old_no": 626,
+       "new_no": null,
+       "text": "                        stateLock.wait();"
+      },
+      {
+       "kind": "del",
+       "old_no": 627,
+       "new_no": null,
+       "text": "                    } catch (final InterruptedException e) {"
+      },
+      {
+       "kind": "del",
+       "old_no": 628,
+       "new_no": null,
+       "text": "                        interrupted = true;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 632,
+       "text": "                    if (timeoutMs >= elapsedMs) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 633,
+       "text": "                        final long remainingMs = timeoutMs - elapsedMs;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 634,
+       "text": "                        try {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 635,
+       "text": "                            stateLock.wait(remainingMs);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 636,
+       "text": "                        } catch (final InterruptedException e) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 637,
+       "text": "                            interrupted = true;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 638,
+       "text": "                        }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 639,
+       "text": "                    } else {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 640,
+       "text": "                        log.debug(\"Cannot transit to {} within {}ms\", targetState, timeoutMs);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 641,
+       "text": "                        return false;"
+      },
+      {
+       "kind": "context",
+       "old_no": 629,
+       "new_no": 642,
+       "text": "                    }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 643,
+       "text": "                    elapsedMs = time.milliseconds() - begin;"
+      },
+      {
+       "kind": "context",
+       "old_no": 630,
+       "new_no": 644,
+       "text": "                }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 645,
+       "text": "                return true;"
+      },
+      {
+       "kind": "context",
+       "old_no": 631,
+       "new_no": 646,
+       "text": "            } finally {"
+      },
+      {
+       "kind": "context",
+       "old_no": 632,
+       "new_no": 647,
+       "text": "                // Make sure to restore the interruption status before returning."
+      },
+      {
+       "kind": "context",
+       "old_no": 633,
+       "new_no": 648,
+       "text": "                // We do not always own the current thread that executes this method, i.e., we do not know the"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1061,6 +1076,9 @@ public class StreamThread extends Thread {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1061,
+       "new_no": 1076,
+       "text": "        } catch (final Throwable e) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1062,
+       "new_no": 1077,
+       "text": "            log.error(\"Failed to close changelog reader due to the following error:\", e);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1063,
+       "new_no": 1078,
+       "text": "        }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1079,
+       "text": "        if (leaveGroupRequested.get()) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1080,
+       "text": "            mainConsumer.unsubscribe();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1081,
+       "text": "        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1064,
+       "new_no": 1082,
+       "text": "        try {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1065,
+       "new_no": 1083,
+       "text": "            mainConsumer.close();"
+      },
+      {
+       "kind": "context",
+       "old_no": 1066,
+       "new_no": 1084,
+       "text": "        } catch (final Throwable e) {"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1074,6 +1092,7 @@ public class StreamThread extends Thread {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1074,
+       "new_no": 1092,
+       "text": "        streamsMetrics.removeAllThreadLevelSensors(getName());"
+      },
+      {
+       "kind": "context",
+       "old_no": 1075,
+       "new_no": 1093,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 1076,
+       "new_no": 1094,
+       "text": "        setState(State.DEAD);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1095,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 1077,
+       "new_no": 1096,
+       "text": "        log.info(\"Shutdown complete\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 1078,
+       "new_no": 1097,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1079,
+       "new_no": 1098,
+       "text": ""
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1158,6 +1177,14 @@ public class StreamThread extends Thread {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1158,
+       "new_no": 1177,
+       "text": "        return indent + \"\\tStreamsThread threadId: \" + getName() + \"\\n\" + taskManager.toString(indent);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1159,
+       "new_no": 1178,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1160,
+       "new_no": 1179,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1180,
+       "text": "    public Optional<String> getGroupInstanceID() {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1181,
+       "text": "        return getGroupInstanceID;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1182,
+       "text": "    }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1183,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1184,
+       "text": "    public void requestLeaveGroupDuringShutdown() {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1185,
+       "text": "        this.leaveGroupRequested.set(true);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1186,
+       "text": "    }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1187,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 1161,
+       "new_no": 1188,
+       "text": "    public Map<MetricName, Metric> producerMetrics() {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1162,
+       "new_no": 1189,
+       "text": "        return taskManager.producerMetrics();"
+      },
+      {
+       "kind": "context",
+       "old_no": 1163,
+       "new_no": 1190,
+       "text": "    }"
+      }
+     ]
+    }
+   ],
+   "fix_diff": [
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamThread.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -1196,8 +1196,12 @@ public class StreamThread extends Thread {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1196,
+       "new_no": 1196,
+       "text": "        } catch (final Throwable e) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1197,
+       "new_no": 1197,
+       "text": "            log.error(\"Failed to close changelog reader due to the following error:\", e);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1198,
+       "new_no": 1198,
+       "text": "        }"
+      },
+      {
+       "kind": "del",
+       "old_no": 1199,
+       "new_no": null,
+       "text": "        if (leaveGroupRequested.get()) {"
+      },
+      {
+       "kind": "del",
+       "old_no": 1200,
+       "new_no": null,
+       "text": "            mainConsumer.unsubscribe();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1199,
+       "text": "        try {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1200,
+       "text": "            if (leaveGroupRequested.get()) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1201,
+       "text": "                mainConsumer.unsubscribe();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1202,
+       "text": "            }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1203,
+       "text": "        } catch (final Throwable e) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1204,
+       "text": "            log.error(\"Failed to unsubscribe due to the following error: \", e);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1201,
+       "new_no": 1205,
+       "text": "        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1202,
+       "new_no": 1206,
+       "text": "        try {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1203,
+       "new_no": 1207,
+       "text": "            mainConsumer.close();"
+      }
+     ]
+    }
+   ],
+   "your_lines": [],
+   "kafka_review": {
+    "approvers": 2,
+    "comment_about_the_bug": "Yes",
+    "comment_near_broken_lines": true,
+    "inline_comments": 37
+   }
+  },
+  "position": {
+   "index": 2,
+   "of": 5,
+   "third": "first",
+   "your_files": []
+  },
+  "you": {
+   "hits": {
+    "count": 1,
+    "of": 2,
+    "percent": null,
+    "label": "1 of 2"
+   },
+   "false_alarms": {
+    "count": 1,
+    "of": 4,
+    "percent": null,
+    "label": "1 of 4"
+   },
+   "flags_everything": false,
+   "sittings": 2
+  }
+ }
+}

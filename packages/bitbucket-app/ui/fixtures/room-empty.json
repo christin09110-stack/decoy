@@ -1,0 +1,48 @@
+{
+ "room": {
+  "headline": {
+   "misses": 21,
+   "of": 39,
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source_url": "https://github.com/decoy-drills/decoy/blob/main/data-pipeline/handcheck/HANDCHECK.md"
+  },
+  "batch": null,
+  "team": {
+   "team_size": 0,
+   "min_team": 3,
+   "team": null,
+   "hidden_reason": "Too few reviewers to show a team rate (fewer than 3).",
+   "you": {
+    "hits": {
+     "count": 0,
+     "of": 0,
+     "percent": null,
+     "label": "0 of 0"
+    },
+    "false_alarms": {
+     "count": 0,
+     "of": 0,
+     "percent": null,
+     "label": "0 of 0"
+    },
+    "flags_everything": false,
+    "decoys": 0,
+    "positions": {
+     "first": {
+      "caught": 0,
+      "sat": 0
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   }
+  }
+ },
+ "sit": null
+}

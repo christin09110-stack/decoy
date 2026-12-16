@@ -8,5 +8,9 @@
     "test": "pnpm -r run test",
     "library": "python3 data-pipeline/scripts/build_drill_library.py",
     "measure": "pnpm --filter @decoy/core run measure"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0"
   }
 }

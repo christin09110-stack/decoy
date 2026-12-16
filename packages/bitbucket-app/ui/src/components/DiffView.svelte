@@ -12,7 +12,7 @@
   <figure class="relative mt-3 overflow-hidden border border-rule bg-well" bind:clientHeight={height} style="--sweep-to: {height}px">
     <figcaption class="border-b border-rule bg-panel px-3 py-2 font-mono text-small">{f.path}</figcaption>
     {#if scan}<div class="animate-sweep pointer-events-none absolute inset-x-0 top-0 z-10 h-0.5 bg-cobalt shadow-[0_0_12px_2px_rgb(var(--cobalt)/0.6)]" aria-hidden="true"></div>{/if}
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Diff of {f.path}">
       <table class="w-full border-collapse font-mono text-[0.8125rem] leading-6">
         <tbody>
           {#each f.rows as r, i (i)}

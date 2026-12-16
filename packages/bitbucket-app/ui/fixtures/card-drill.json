@@ -1,0 +1,14 @@
+{
+ "card": {
+  "kind": "drill",
+  "tray": "B",
+  "files": [
+   "core/src/main/scala/kafka/server/KafkaConfig.scala",
+   "core/src/main/scala/kafka/server/KafkaServer.scala",
+   "core/src/test/scala/unit/kafka/server/KafkaConfigTest.scala",
+   "core/src/test/scala/unit/kafka/server/KafkaServerTest.scala"
+  ],
+  "batch_id": "ab9ytp",
+  "revealed": false
+ }
+}

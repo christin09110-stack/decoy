@@ -1,0 +1,67 @@
+{
+ "team": {
+  "team_size": 3,
+  "min_team": 3,
+  "team": {
+   "hits": {
+    "count": 1,
+    "of": 4,
+    "percent": null,
+    "label": "1 of 4"
+   },
+   "false_alarms": {
+    "count": 1,
+    "of": 8,
+    "percent": null,
+    "label": "1 of 8"
+   },
+   "flags_everything": false,
+   "decoys": 4,
+   "positions": {
+    "first": {
+     "caught": 1,
+     "sat": 4
+    },
+    "middle": {
+     "caught": 0,
+     "sat": 0
+    },
+    "last": {
+     "caught": 0,
+     "sat": 0
+    }
+   }
+  },
+  "hidden_reason": null,
+  "you": {
+   "hits": {
+    "count": 1,
+    "of": 2,
+    "percent": null,
+    "label": "1 of 2"
+   },
+   "false_alarms": {
+    "count": 1,
+    "of": 4,
+    "percent": null,
+    "label": "1 of 4"
+   },
+   "flags_everything": false,
+   "decoys": 2,
+   "positions": {
+    "first": {
+     "caught": 1,
+     "sat": 2
+    },
+    "middle": {
+     "caught": 0,
+     "sat": 0
+    },
+    "last": {
+     "caught": 0,
+     "sat": 0
+    }
+   }
+  }
+ }
+}

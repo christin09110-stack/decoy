@@ -1,0 +1,16 @@
+{
+ "panel": {
+  "kind": "drill",
+  "tray": "B",
+  "batch_id": "ab9ytp",
+  "reveal": {
+   "sealed": true,
+   "decided": {
+    "A": true,
+    "B": false,
+    "C": false
+   }
+  },
+  "ready": true
+ }
+}
