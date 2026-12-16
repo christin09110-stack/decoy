@@ -7,6 +7,8 @@ Every figure used in the drill room, the Jira page, the README, the write-up and
 | Kafka reviewers approved N of M changes that later needed a bug fix without a comment on the lines that broke (headline, every row re-anchored by hand) | 21 of 39 (53.8%, Wilson 95% 38.6–68.4) | `data-pipeline/handcheck/HANDCHECK.md`; reproduced by `pnpm measure` |
 | Same, pre-registered rule and pre-registered hand-check | 23 of 39 (59.0%, 43.4–72.9) | `data-pipeline/kafka_reviews/RESULT.md`, `HANDCHECK.md`; `pnpm measure` |
 | All sizes, pre-registered | 67 of 109 | `data-pipeline/kafka_reviews/RESULT.md` |
+| Apache Flink, same pre-registered rule, automatic | 14 of 20 approved without a comment near the lines that broke (70.0%, Wilson 95% 48.1–85.5); all sizes 57 of 78 | `data-pipeline/other_repos/PREREG.md`, `RESULT.md`, `RESULT.json`; `pnpm --filter @decoy/core run measure-other` |
+| Apache Spark, same pre-registered rule, automatic | 83 of 130 (63.8%, 55.3–71.6); all sizes 172 of 252 | same |
 | Bug-introducing Kafka PRs found by strict SZZ (2023–2024 fixes) | 120; 41 at ≤ 150 source lines | `data-pipeline/kafka_reviews/RESULT.md`, `selected.jsonl` |
 | Of the 18 approved changes where a reviewer did comment near the lines that broke, comments that were about the defect | 4 of 18 (one reader's post-hoc call, not pre-registered) | `data-pipeline/handcheck/HANDCHECK.md` ("Were the hits about the bug?" plus the two extra-check hits #12828, #9984) |
 | Engine parity with the measurement | 120 of 120 rows | `pnpm measure`; `packages/core/test/kafka_parity.test.ts` |

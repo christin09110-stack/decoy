@@ -7,7 +7,8 @@ never needed one. When you have decided all three, it shows which one it was, th
 the Kafka Jira key, and how many days the bug went unnoticed, next to what Kafka's own reviewers did on that same change
 and what Claude Code did. Kafka's reviewers approved all 11 bugs in the library and commented on the bug in only 3.
 Across 39 small Kafka changes that later needed a fix, **21 were approved without a review comment within three lines
-of the code that broke** (measured here; `pnpm measure` re-scores it).
+of the code that broke** (measured here; `pnpm measure` re-scores it). The same pre-registered measurement on Apache
+Flink gives 14 of 20, and on Apache Spark 83 of 130 (automatic rule; `data-pipeline/other_repos/RESULT.md`).
 
 ## Judge path (about three minutes)
 
@@ -114,6 +115,8 @@ pnpm library            # rebuilds the drill library from data-pipeline/raw/kafk
 
 - The selection rule was written before any review data was fetched: `data-pipeline/kafka_reviews/PREREG.md`. The
   result and its deviations: `data-pipeline/kafka_reviews/RESULT.md`, `data-pipeline/handcheck/HANDCHECK.md`.
+- Flink and Spark: pre-registered in `data-pipeline/other_repos/PREREG.md` before either was cloned; result in
+  `data-pipeline/other_repos/RESULT.md`; `pnpm --filter @decoy/core run measure-other` re-scores both.
 - The library rule was frozen before any decoy was read: `data-pipeline/library/RULE.md`; what it produced and what it
   rejected: `LIBRARY.md`, `REJECTED.md`.
 - Every snapshot is `git show <sha>:<path>`; `packages/core/library/MANIFEST.txt` holds their hashes and a test

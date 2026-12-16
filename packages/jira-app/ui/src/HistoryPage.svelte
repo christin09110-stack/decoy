@@ -140,6 +140,7 @@
       <ul class="mt-3 max-w-copy list-disc space-y-2 pl-5 text-subtle">
         <li>Each bug was traced back to the reviewed pull request that introduced it, using a rule fixed before any review was read. A review comment within three lines of the code that later broke counts, typo notes included.</li>
         <li>Of the 18 changes that did get a comment there, only 4 comments were about the defect (one reader's judgement, made after the count).</li>
+        <li>It isn't only Kafka: the same pre-registered check finds 14 of 20 on Apache Flink and 83 of 130 on Apache Spark.</li>
         <li>To search the field yourself: <code class="font-mono text-sm">"Slipped past review.Outcome" = missed</code> (or <code class="font-mono text-sm">= commented</code>).</li>
         <li>Coding agents can sit Decoy's review drills through this app's MCP server once an org admin turns on tools under Connected apps → Decoy for Jira. Ask Rovo's Drill coach about any bug on this page.</li>
       </ul>
