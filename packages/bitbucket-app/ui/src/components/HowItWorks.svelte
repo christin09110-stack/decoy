@@ -1,3 +1,7 @@
+<script lang="ts">
+  let { onpick = null }: { onpick?: ((drill: number) => void) | null } = $props();
+</script>
+
 <details class="mt-10 border-t border-border pt-4">
   <summary class="cursor-pointer font-medium">How it works</summary>
   <ul class="mt-3 max-w-copy list-disc space-y-2 pl-5 text-subtle">
@@ -7,4 +11,10 @@
     <li>Only you see your results. Your team sees totals, and only once three people have finished a drill. Comment text is never stored.</li>
     <li>Drill pull requests live in a separate <code class="font-mono text-sm">kafka-sandbox</code> repository and never merge into anything that ships.</li>
   </ul>
+  {#if onpick}
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <span class="text-subtle">Sit a particular drill:</span>
+      {#each [1, 2, 3, 4, 5, 6, 7, 8, 9] as n (n)}<button class="btn-subtle h-7 px-2" aria-label="Sit drill {n}" onclick={() => onpick?.(n)}>{n}</button>{/each}
+    </div>
+  {/if}
 </details>

@@ -3,6 +3,7 @@
 
 import {
   assign_trays,
+  batch_order,
   branch_names,
   DRILL_SET,
   is_safe_target,
@@ -125,7 +126,11 @@ export const current_batch = async (store: kv, ws: string, reviewer: string): Pr
 };
 
 /** Start a sitting. If one is already loading, return it rather than dealing a second. */
-export const start_sitting = async (d: drill_deps, ws: string, account_id: string, mode: drill_mode = 'practice'): Promise<batch_record> => {
+/**
+ * Start a sitting. `drill` (1-9, the library order) lets a person choose which drill to sit; without it they get the
+ * next one they haven't sat.
+ */
+export const start_sitting = async (d: drill_deps, ws: string, account_id: string, mode: drill_mode = 'practice', drill?: number): Promise<batch_record> => {
   const reviewer = await d.hash_id(account_id);
   const author = await active_author(d, ws);
   if (author?.account_id === account_id) {
@@ -133,7 +138,9 @@ export const start_sitting = async (d: drill_deps, ws: string, account_id: strin
   }
   const current = await current_batch(d.store, ws, reviewer);
   if (current && current.status === 'loading') return current;
-  const pick = next_batch(DRILL_SET.batches, DRILL_SET.items, await sat_decoys(d.store, ws, reviewer));
+  const order = batch_order(DRILL_SET.batches, DRILL_SET.items);
+  const chosen = drill && Number.isInteger(drill) && drill >= 1 && drill <= order.length ? order[drill - 1] : undefined;
+  const pick = chosen ?? next_batch(DRILL_SET.batches, DRILL_SET.items, await sat_decoys(d.store, ws, reviewer));
   if (!pick) throw new Error('The drill library is empty.');
   const token = make_token(d.rand);
   const record: batch_record = {

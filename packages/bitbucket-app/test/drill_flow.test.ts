@@ -392,3 +392,15 @@ describe('queue drills stay unmarked until decided', () => {
     expect(c.kind).toBe('deal');
   });
 });
+
+describe('choosing a drill', () => {
+  it('sits the chosen drill from the library order', async () => {
+    const { d } = setup();
+    const b = await start_sitting(d, WS, JUDGE, 'practice', 7);
+    expect(b.decoy).toBe('d10921');
+  });
+  it('ignores an out-of-range choice', async () => {
+    const { d } = setup();
+    expect((await start_sitting(d, WS, JUDGE, 'practice', 42)).decoy).toBe('d17192');
+  });
+});

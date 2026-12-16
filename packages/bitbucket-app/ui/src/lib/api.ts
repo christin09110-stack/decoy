@@ -33,7 +33,7 @@ const call = async <t>(fn: string, payload?: Record<string, unknown>): Promise<t
 
 export const api = {
   room: () => call<room_data>('room'),
-  sit: () => call<room_data>('sit'),
+  sit: (drill?: number) => call<room_data>('sit', drill ? { drill } : {}),
   load: () => call<room_data>('load'),
   volunteer: () => call<room_data>('volunteer'),
   dealing: (on: boolean) => call<room_data>('dealing', { on }),

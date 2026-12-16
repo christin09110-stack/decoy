@@ -52,11 +52,11 @@
     }
   };
 
-  const sit = async () => {
+  const sit = async (drill?: number) => {
     busy = true;
     result = null;
     try {
-      data = await api.sit();
+      data = await api.sit(drill);
       error = null;
       if (data.batch?.status === 'loading') timer = setTimeout(() => poll(true), 0);
     } catch (e) {
@@ -140,7 +140,7 @@
         {:else}
           <p class="mt-1 max-w-copy text-subtle">Review three short pull requests from Apache Kafka, one of which later needed a bug fix. Decoy creates a private kafka-sandbox repository for them.</p>
         {/if}
-        <button class="btn-primary mt-3 h-10 px-4 text-md" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : open ? 'Sit another drill' : 'Sit a review drill'}</button>
+        <button class="btn-primary mt-3 h-10 px-4 text-md" onclick={() => sit()} disabled={busy}>{busy ? 'Setting up…' : open ? 'Sit another drill' : 'Sit a review drill'}</button>
         {#if batch?.status === 'failed'}<p class="mt-2 text-danger-text" role="alert">The last drill didn't finish setting up: {batch.error}</p>{/if}
       </section>
     {:else if !batch || batch.status === 'failed'}
@@ -150,7 +150,7 @@
           <p class="mt-3 text-md text-subtle">Review three short pull requests from Apache Kafka. One of them later needed a bug fix.</p>
           <p class="mt-3 text-md">Kafka's own reviewers approved all <strong>{data.headline.decoys}</strong> of these bugs; only <strong>{data.headline.about}</strong> got a comment on the bug.</p>
           <div class="mt-5">
-            <button class="btn-primary h-10 px-4 text-md" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : 'Sit a review drill'}</button>
+            <button class="btn-primary h-10 px-4 text-md" onclick={() => sit()} disabled={busy}>{busy ? 'Setting up…' : 'Sit a review drill'}</button>
           </div>
           <p class="mt-3 text-subtle">Decoy creates a private <span class="font-mono text-sm">kafka-sandbox</span> repository with the three pull requests. Setting up takes about a minute.</p>
         </div>
@@ -163,7 +163,7 @@
           </SectionMessage>
         </div>
       {/if}
-      <HowItWorks />
+      <HowItWorks onpick={(n) => sit(n)} />
     {:else if loading}
       <h1 class="{workspace ? 'mt-10 text-xl' : 'text-2xl'} font-semibold">Setting up your drill</h1>
       <p class="mt-2 text-subtle">{step_text} This takes about a minute. If it stops moving for two minutes, reload the page and it picks up where it left off.</p>
@@ -175,8 +175,8 @@
       <div class={workspace ? 'mt-10' : ''}><Result reveal={open} /></div>
       <h3 class="mt-8 font-semibold">The three pull requests</h3>
       <div class="mt-2"><PrList {batch} opened={open} /></div>
-      <div class="mt-6"><button class="btn-primary" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : 'Sit another drill'}</button></div>
-      {#if !workspace}<HowItWorks />{/if}
+      <div class="mt-6"><button class="btn-primary" onclick={() => sit()} disabled={busy}>{busy ? 'Setting up…' : 'Sit another drill'}</button></div>
+      {#if !workspace}<HowItWorks onpick={(n) => sit(n)} />{/if}
     {:else if !result}
       <div class="{workspace ? 'mt-10' : ''} space-y-3" aria-busy="true" aria-label="Loading your drill">
         <div class="skeleton h-7 w-2/3"></div>

@@ -145,9 +145,10 @@ let warm_calls = 0;
 
 resolver.define('room', timed('room', async ({ context }) => room(context as ctx)));
 
-resolver.define('sit', timed('sit', async ({ context }) => {
+resolver.define('sit', timed('sit', async ({ payload, context }) => {
   const c = context as ctx;
-  await start_sitting(deps, workspace_of(c), caller(c));
+  const drill = Number((payload as { drill?: number } | undefined)?.drill) || undefined;
+  await start_sitting(deps, workspace_of(c), caller(c), 'practice', drill);
   return room(c);
 }));
 

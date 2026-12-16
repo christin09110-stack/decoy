@@ -10,7 +10,7 @@ Across 39 small Kafka changes that later needed a fix, **21 were approved withou
 of the code that broke** (measured here; `pnpm measure` re-scores it). The same pre-registered measurement on Apache
 Flink gives 14 of 20, and on Apache Spark 83 of 130 (automatic rule; `data-pipeline/other_repos/RESULT.md`).
 
-## Judge path (about three minutes)
+## Judge path (about five minutes)
 
 You need a Bitbucket Cloud workspace on any plan. No workspace? Create a free one at bitbucket.org first (about a
 minute).
