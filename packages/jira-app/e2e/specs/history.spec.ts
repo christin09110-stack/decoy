@@ -30,3 +30,13 @@ test('after loading, the page says where the bugs went', async ({ page }) => {
   await expect(page.getByText(/bugs are in project KRH, 21 with no comment/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open the 21 in Jira' })).toBeVisible();
 });
+
+test('the summary gets the wide column at desktop widths', async ({ page }) => {
+  const h = new HistoryPage(page);
+  await h.open('history-fresh', 'light', 1280);
+  const row = h.rows().first();
+  const key = await row.getByRole('link').boundingBox();
+  const summary = await row.locator('span').first().boundingBox();
+  expect(summary!.x).toBeGreaterThan(key!.x + key!.width);
+  expect(summary!.width).toBeGreaterThan(400);
+});

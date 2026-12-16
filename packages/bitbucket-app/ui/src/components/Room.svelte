@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import { api } from '../lib/api';
+  import { api, fixture_name } from '../lib/api';
+  import { recall, remember } from '../lib/cache';
   import type { reveal_result, room_data } from '../lib/api';
   import HowItWorks from './HowItWorks.svelte';
   import PrList from './PrList.svelte';
@@ -29,10 +30,16 @@
   const decided_now = $derived(sealed ? decided : 0);
 
   // While a drill is loading, each `load` call sets up one more pull request; keep calling until it is ready.
+  const cache_key = workspace ? 'room:workspace' : 'room';
   const poll = async (step = false) => {
     try {
       data = step ? await api.load() : await api.room();
       error = null;
+      if (!fixture_name && data) remember(cache_key, data);
+      if (data?.batch && !result && !fixture_name) {
+        const known = recall<reveal_result>(`result:${data.batch.batch_id}`);
+        if (known) result = known;
+      }
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
     }
@@ -64,6 +71,7 @@
     checking = true;
     try {
       result = await api.reveal(batch.batch_id);
+      if (!fixture_name && result && 'sealed' in result && !result.sealed) remember(`result:${batch.batch_id}`, result);
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
     } finally {
@@ -92,6 +100,15 @@
   };
 
   onMount(() => {
+    // Paint the last known state at once; the live answer replaces it when it arrives.
+    if (!fixture_name) {
+      const cached = recall<room_data>(cache_key);
+      if (cached) {
+        data = cached;
+        const known = cached.batch ? recall<reveal_result>(`result:${cached.batch.batch_id}`) : null;
+        if (known) result = known;
+      }
+    }
     void poll(false);
     window.addEventListener('focus', on_focus);
   });
@@ -160,6 +177,14 @@
       <div class="mt-2"><PrList {batch} opened={open} /></div>
       <div class="mt-6"><button class="btn-primary" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : 'Sit another drill'}</button></div>
       {#if !workspace}<HowItWorks />{/if}
+    {:else if !result}
+      <div class="{workspace ? 'mt-10' : ''} space-y-3" aria-busy="true" aria-label="Loading your drill">
+        <div class="skeleton h-7 w-2/3"></div>
+        <div class="skeleton h-4 w-1/2"></div>
+        <div class="card divide-y divide-[color:var(--ds-border)]">
+          {#each [0, 1, 2] as i (i)}<div class="flex items-center gap-3 px-4 py-3"><div class="skeleton h-4 w-4"></div><div class="skeleton h-4 flex-1"></div><div class="skeleton h-4 w-16"></div></div>{/each}
+        </div>
+      </div>
     {:else}
       <h1 class="{workspace ? 'mt-10 text-xl' : 'text-2xl'} font-semibold">Review the three pull requests</h1>
       <p class="mt-2 text-md text-subtle">

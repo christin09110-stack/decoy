@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { call, open_in_jira, theme } from './api';
+  import { call, fixture, open_in_jira, theme } from './api';
+  import { recall, remember } from '../../../bitbucket-app/ui/src/lib/cache';
 
   type row = { key: string; summary: string; introduced_by_pr: number; fixed_by_pr: number | null; fixed_on: string; approvals: number; lines_that_broke: number; comment_near_lines: boolean; field: string };
   type page = {
@@ -27,8 +28,11 @@
 
   onMount(async () => {
     await theme();
+    // The last page this person saw paints at once; the live one replaces it.
+    if (!fixture) data = recall<page>('jira-page') ?? null;
     try {
       data = await call<page>('page');
+      if (!fixture) remember('jira-page', data);
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
     }
@@ -42,6 +46,7 @@
       const r = await call<loaded>('load_history');
       data = r.page;
       done = r;
+      if (!fixture) remember('jira-page', data);
       error = null;
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
@@ -101,9 +106,9 @@
       <ul class="card mt-3 divide-y divide-[color:var(--ds-border)]">
         {#each rows as r (r.key)}
           <li class="grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1 px-4 py-2.5 sm:grid-cols-[7rem_1fr_auto]">
-            <a href="https://issues.apache.org/jira/browse/{r.key}" target="_blank" rel="noreferrer">{r.key}</a>
-            <span class="col-span-2 row-start-2 min-w-0 break-words sm:col-span-1 sm:row-start-1">{r.summary}</span>
-            <span class="justify-self-end">{#if r.comment_near_lines}<span class="lozenge bg-neutral text-subtle">Commented</span>{:else}<span class="lozenge bg-lit-bg text-lit-text">No comment</span>{/if}</span>
+            <a class="col-start-1 row-start-1" href="https://issues.apache.org/jira/browse/{r.key}" target="_blank" rel="noreferrer">{r.key}</a>
+            <span class="col-span-2 col-start-1 row-start-2 min-w-0 break-words sm:col-span-1 sm:col-start-2 sm:row-start-1">{r.summary}</span>
+            <span class="col-start-2 row-start-1 justify-self-end sm:col-start-3">{#if r.comment_near_lines}<span class="lozenge bg-neutral text-subtle">Commented</span>{:else}<span class="lozenge bg-lit-bg text-lit-text">No comment</span>{/if}</span>
           </li>
         {/each}
       </ul>
