@@ -89,6 +89,21 @@ for (const m of MODES) {
     await panel.shoot(`panel-sealed-760-${m}`);
   });
 
+  test(`PR panel, idle on a one-file pull request, ${m}`, async ({ page }) => {
+    const panel = new PanelPage(page);
+    await panel.open('panel-idle', m, 760);
+    await expect(page.locator('#app')).not.toContainText(/split|nothing|Decoy/i);
+    expect((await page.locator('#app').innerText()).trim()).toBe('');
+    await panel.shoot(`panel-idle-760-${m}`);
+  });
+
+  test(`PR panel, starting file on a multi-file pull request, ${m}`, async ({ page }) => {
+    const panel = new PanelPage(page);
+    await panel.open('panel-hand', m, 760);
+    await expect(page.getByText('Start with this file')).toBeVisible();
+    await panel.shoot(`panel-hand-760-${m}`);
+  });
+
   test(`PR card, ${m}`, async ({ page }) => {
     const card = new HandCardPage(page);
     await card.open('card-deal', m, 320);

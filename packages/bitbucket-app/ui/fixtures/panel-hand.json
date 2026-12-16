@@ -1,0 +1,42 @@
+{
+ "panel": {
+  "kind": "real",
+  "card": {
+   "kind": "deal",
+   "files": [
+    "streams/integration-tests/src/test/java/org/apache/kafka/streams/integration/HeadersStoreUpgradeIntegrationTest.java",
+    "streams/src/main/java/org/apache/kafka/streams/state/QueryableStoreTypes.java",
+    "streams/src/main/java/org/apache/kafka/streams/state/internals/StreamThreadStateStoreProvider.java",
+    "streams/src/test/java/org/apache/kafka/streams/state/internals/GlobalStateStoreProviderTest.java",
+    "streams/src/test/java/org/apache/kafka/streams/state/internals/StreamThreadStateStoreProviderTest.java"
+   ],
+   "reviewers": 3,
+   "mine": {
+    "reviewer": "acc-judge",
+    "order": [
+     "streams/src/test/java/org/apache/kafka/streams/state/internals/GlobalStateStoreProviderTest.java",
+     "streams/src/test/java/org/apache/kafka/streams/state/internals/StreamThreadStateStoreProviderTest.java",
+     "streams/integration-tests/src/test/java/org/apache/kafka/streams/integration/HeadersStoreUpgradeIntegrationTest.java",
+     "streams/src/main/java/org/apache/kafka/streams/state/QueryableStoreTypes.java",
+     "streams/src/main/java/org/apache/kafka/streams/state/internals/StreamThreadStateStoreProvider.java"
+    ],
+    "start": "streams/src/test/java/org/apache/kafka/streams/state/internals/GlobalStateStoreProviderTest.java",
+    "start_index": 4,
+    "weighted": false
+   },
+   "unplayed": [
+    "streams/src/main/java/org/apache/kafka/streams/state/QueryableStoreTypes.java",
+    "streams/src/main/java/org/apache/kafka/streams/state/internals/StreamThreadStateStoreProvider.java",
+    "streams/src/test/java/org/apache/kafka/streams/state/internals/GlobalStateStoreProviderTest.java",
+    "streams/src/test/java/org/apache/kafka/streams/state/internals/StreamThreadStateStoreProviderTest.java"
+   ],
+   "weighted": false,
+   "starts": [
+    1,
+    3,
+    4
+   ],
+   "pr_url": "https://bitbucket.org/decoy-drills/kafka-sandbox/pull-requests/12"
+  }
+ }
+}

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { call, fixture, open_in_jira, theme } from './api';
+  import history_json from '../../../core/library/kafka_history.json';
   import { recall, remember } from '../../../bitbucket-app/ui/src/lib/cache';
 
   type row = { key: string; summary: string; introduced_by_pr: number; fixed_by_pr: number | null; fixed_on: string; approvals: number; lines_that_broke: number; comment_near_lines: boolean; field: string };
@@ -14,7 +15,20 @@
   };
   type loaded = { page: page; created?: number; already?: number; project?: string };
 
-  let data = $state<page | null>(null);
+  type history_row = Omit<row, 'field'>;
+  const field_of = (r: history_row) =>
+    `${r.comment_near_lines ? 'Commented, shipped anyway' : 'Missed'}: PR #${r.introduced_by_pr}, ${r.approvals} approval${r.approvals === 1 ? '' : 's'}`;
+  // Everything but the project status ships with the page, so it paints before the backend answers.
+  const bundled: page = {
+    history: (history_json as { rows: history_row[] }).rows.map((r) => ({ ...r, field: field_of(r) })),
+    agents: { agents: [] },
+    loaded: null,
+    mcp_url: '',
+    drills: 9,
+    bench: { agent: 'Claude Code', sittings: 0, hits: 0, false_alarms: 0, controls: 0, runs: 0 },
+  };
+  let data = $state<page | null>(bundled);
+  let live = $state(false);
   let error = $state<string | null>(null);
   let busy = $state(false);
   let done = $state<loaded | null>(null);
@@ -29,9 +43,11 @@
   onMount(async () => {
     void theme();
     // The last page this person saw paints at once; the live one replaces it.
-    if (!fixture) data = recall<page>('jira-page') ?? null;
+    if (!fixture) data = recall<page>('jira-page') ?? bundled;
+    live = data !== bundled;
     try {
       data = await call<page>('page');
+      live = true;
       if (!fixture) remember('jira-page', data);
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
@@ -88,6 +104,8 @@
           <button class="btn-subtle" onclick={() => (confirming = false)}>Cancel</button>
         </div>
       </div>
+    {:else if !live}
+      <div class="mt-4" aria-busy="true" aria-label="Checking whether the bugs are already in Jira"><div class="skeleton h-10 w-56"></div></div>
     {:else}
       <div class="mt-4">
         <button class="btn-primary h-10 px-4 text-md" onclick={() => (confirming = true)} disabled={busy}>{busy ? 'Adding the bugs…' : `Add the ${data.history.length} bugs to Jira`}</button>

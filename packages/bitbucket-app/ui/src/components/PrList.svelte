@@ -54,7 +54,7 @@
         {#if current === t.tray}<span class="ml-2 text-sm text-subtle">(this one)</span>{/if}
         {#if !compact}<p class="text-sm text-subtle">{t.pr_id ? `#${t.pr_id} · ` : ''}{plural(t.files, 'file')} · {plural(t.lines, 'line')} of source</p>{/if}
       </div>
-      {#if next === t.tray && t.url}
+      {#if next === t.tray && t.url && current !== t.tray}
         <a href={t.url} target="_top" class="btn-primary no-underline hover:no-underline" onclick={(e) => open_url(t.url as string, e)}>Review next</a>
       {:else if !pending}
         <span class="lozenge {cls[s.look]}">{s.label}</span>

@@ -17,11 +17,12 @@
     <p class="font-semibold">Start with this file</p>
     <a class="mt-1 block break-all font-mono text-sm font-medium" href={diff_link(card.mine.start)} target="_top" onclick={(e) => open_url(diff_link(card.mine?.start ?? ''), e)}>{basename(card.mine.start)}</a>
     <p class="mt-1 text-sm text-subtle">File {card.mine.start_index} of {card.files.length}. Each reviewer starts at a different file, so every file gets an early reader.</p>
-    {#if card.unplayed.length > 0}
-      <p class="mt-3 font-semibold">Not commented on yet</p>
+    {@const others = card.unplayed.filter((f) => f !== card.mine?.start)}
+    {#if others.length > 0}
+      <p class="mt-3 font-semibold">Also not commented on yet</p>
       <ul class="mt-1 list-disc space-y-1.5 pl-5 text-sm">
-        {#each card.unplayed.slice(0, 6) as f (f)}<li><a class="block truncate font-mono" title={f} href={diff_link(f)} target="_top" onclick={(e) => open_url(diff_link(f), e)}>{basename(f)}</a></li>{/each}
-        {#if card.unplayed.length > 6}<li class="text-subtle">and {card.unplayed.length - 6} more</li>{/if}
+        {#each others.slice(0, 6) as f (f)}<li><a class="block truncate font-mono" title={f} href={diff_link(f)} target="_top" onclick={(e) => open_url(diff_link(f), e)}>{basename(f)}</a></li>{/each}
+        {#if others.length > 6}<li class="text-subtle">and {others.length - 6} more</li>{/if}
       </ul>
     {/if}
   {:else}

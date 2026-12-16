@@ -136,7 +136,7 @@
         {#if open}
           {@const caught = open.trays.find((t) => t.tray === open.decoy_tray)?.verdict === 'caught'}
           {@const fa = open.trays.filter((t) => t.verdict === 'false_alarm').length}
-          <p class="mt-1">{caught ? 'You caught the bug' : 'You missed the bug'} ({open.decoy.key}, found {open.decoy.days_to_fix} days later){fa ? `, with ${fa} false alarm${fa === 1 ? '' : 's'}` : ''}. The full result is in each repository's Decoy page.</p>
+          <p class="mt-1">{caught ? 'You caught the bug' : 'You missed the bug'} ({open.decoy.key}, found {open.decoy.days_to_fix} days later){fa ? `, with ${fa} false alarm${fa === 1 ? '' : 's'}` : ''}.</p>
         {:else}
           <p class="mt-1 max-w-copy text-subtle">Review three short pull requests from Apache Kafka, one of which later needed a bug fix. Decoy creates a private kafka-sandbox repository for them.</p>
         {/if}

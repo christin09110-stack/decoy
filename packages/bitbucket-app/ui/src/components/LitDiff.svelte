@@ -26,7 +26,7 @@
               <td class="select-none text-center align-top text-subtle">
                 {#if mine(f.path, r.new_no)}<span class="inline-block h-2 w-2 rounded-full bg-link" title="Your comment"></span><span class="sr-only">Your comment.</span>{:else}{r.kind === 'add' ? '+' : r.kind === 'del' ? '−' : ''}{/if}
               </td>
-              <td class="whitespace-pre-wrap break-words pr-3 align-top {is_lit ? 'font-semibold' : ''}">{#if is_lit}<span class="sr-only">Changed by the later fix: </span>{/if}{r.text}{#if is_lit}<span class="ml-2 whitespace-nowrap rounded-sm bg-lit-bg px-1 font-sans text-xs font-bold uppercase text-lit-text">fixed later</span>{/if}</td>
+              <td class="whitespace-pre-wrap break-words pr-3 align-top {is_lit ? 'font-semibold' : ''}">{#if is_lit}<span class="sr-only">Changed by the later fix: </span>{/if}{r.text}{#if is_lit}<span class="mt-0.5 block w-fit whitespace-nowrap rounded-sm bg-lit-bg px-1 font-sans text-xs font-bold uppercase text-lit-text sm:ml-2 sm:mt-0 sm:inline">fixed later</span>{/if}</td>
             </tr>
           {/if}
         {/each}

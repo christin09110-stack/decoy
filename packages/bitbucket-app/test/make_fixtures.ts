@@ -85,6 +85,8 @@ const main = async () => {
     pr_url: 'https://bitbucket.org/decoy-drills/kafka-sandbox/pull-requests/12',
   };
   write('card-deal', { card, panel: { kind: 'real', card } });
+  write('panel-idle', { panel: { kind: 'real', card: { kind: 'deal', files: ['clients/src/main/java/org/apache/kafka/common/utils/Utils.java'], reviewers: 1, mine: null, unplayed: [], weighted: false, starts: [1], pr_url: '' } } });
+  write('panel-hand', { panel: { kind: 'real', card } });
   write('card-drill', { card: { kind: 'drill', tray: 'B', files: file_order(item_by_id(b.decoy)), batch_id: b.batch_id, revealed: false } });
 
   // Team of three for the workspace page.

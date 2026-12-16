@@ -1,0 +1,19 @@
+{
+ "panel": {
+  "kind": "real",
+  "card": {
+   "kind": "deal",
+   "files": [
+    "clients/src/main/java/org/apache/kafka/common/utils/Utils.java"
+   ],
+   "reviewers": 1,
+   "mine": null,
+   "unplayed": [],
+   "weighted": false,
+   "starts": [
+    1
+   ],
+   "pr_url": ""
+  }
+ }
+}
