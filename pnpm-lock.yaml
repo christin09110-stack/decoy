@@ -41,7 +41,7 @@ importers:
         version: 29.7.0(@types/node@22.20.8)(ts-node@10.9.2(@types/node@22.20.8)(typescript@5.9.3))
       ts-jest:
         specifier: ^29.2.5
-        version: 29.4.15(@babel/core@7.29.20)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.20))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.8)(ts-node@10.9.2(@types/node@22.20.8)(typescript@5.9.3)))(typescript@5.9.3)
+        version: 29.4.15(@babel/core@7.29.20)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.20))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.8))(typescript@5.9.3)
       ts-node:
         specifier: ^10.9.2
         version: 10.9.2(@types/node@22.20.8)(typescript@5.9.3)
@@ -102,13 +102,81 @@ importers:
         version: 29.7.0(@types/node@22.20.8)(ts-node@10.9.2(@types/node@22.20.8)(typescript@5.9.3))
       ts-jest:
         specifier: ^29.2.5
-        version: 29.4.15(@babel/core@7.29.20)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.20))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.8)(ts-node@10.9.2(@types/node@22.20.8)(typescript@5.9.3)))(typescript@5.9.3)
+        version: 29.4.15(@babel/core@7.29.20)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.20))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.8))(typescript@5.9.3)
       ts-node:
         specifier: ^10.9.2
         version: 10.9.2(@types/node@22.20.8)(typescript@5.9.3)
       typescript:
         specifier: ^5.7.2
         version: 5.9.3
+
+  packages/jira-app:
+    dependencies:
+      '@decoy/core':
+        specifier: workspace:*
+        version: link:../core
+      '@forge/api':
+        specifier: ^6.1.0
+        version: 6.4.3
+      '@forge/kvs':
+        specifier: ^1.0.0
+        version: 1.6.5
+      '@forge/resolver':
+        specifier: ^1.6.0
+        version: 1.8.0
+    devDependencies:
+      '@types/jest':
+        specifier: ^29.5.12
+        version: 29.5.14
+      '@types/node':
+        specifier: ^22.10.0
+        version: 22.20.8
+      jest:
+        specifier: ^29.7.0
+        version: 29.7.0(@types/node@22.20.8)(ts-node@10.9.2(@types/node@22.20.8)(typescript@5.9.3))
+      ts-jest:
+        specifier: ^29.2.5
+        version: 29.4.15(@babel/core@7.29.20)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.20))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.8))(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
+  packages/jira-app/ui:
+    dependencies:
+      '@fontsource-variable/archivo':
+        specifier: ^5.1.0
+        version: 5.3.1
+      '@fontsource/ibm-plex-mono':
+        specifier: ^5.1.0
+        version: 5.3.2
+      '@fontsource/ibm-plex-sans':
+        specifier: ^5.1.0
+        version: 5.3.1
+      '@forge/bridge':
+        specifier: ^5.6.0
+        version: 5.17.0(react@18.3.1)
+    devDependencies:
+      '@sveltejs/vite-plugin-svelte':
+        specifier: ^5.0.0
+        version: 5.1.1(svelte@5.61.1)(vite@6.4.6(@types/node@22.20.8)(jiti@1.21.7)(yaml@2.9.1))
+      autoprefixer:
+        specifier: ^10.4.20
+        version: 10.7.1(postcss@8.5.35)
+      postcss:
+        specifier: ^8.4.49
+        version: 8.5.35
+      svelte:
+        specifier: ^5.15.0
+        version: 5.61.1
+      tailwindcss:
+        specifier: ^3.4.17
+        version: 3.4.19(yaml@2.9.1)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.0
+        version: 6.4.6(@types/node@22.20.8)(jiti@1.21.7)(yaml@2.9.1)
 
 packages:
 
@@ -4732,7 +4800,7 @@ snapshots:
 
   ts-interface-checker@0.1.13: {}
 
-  ts-jest@29.4.15(@babel/core@7.29.20)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.20))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.8)(ts-node@10.9.2(@types/node@22.20.8)(typescript@5.9.3)))(typescript@5.9.3):
+  ts-jest@29.4.15(@babel/core@7.29.20)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.20))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.8))(typescript@5.9.3):
     dependencies:
       bs-logger: 0.2.6
       fast-json-stable-stringify: 2.1.0

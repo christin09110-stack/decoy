@@ -1,0 +1,194 @@
+modules:
+  jira:globalPage:
+    - key: decoy-history
+      title: Decoy
+      resource: console
+      resolver:
+        function: resolver
+  jira:customField:
+    - key: slipped-past-review
+      name: Slipped past review
+      description: What code review did on the lines a later bug fix changed, from Decoy's measurement.
+      type: string
+      readOnly: true
+  rovo:agent:
+    - key: drill-coach
+      name: Drill coach
+      description: Explains Decoy drills and the Kafka review measurement using only what Decoy's actions return.
+      prompt: |
+        You are Drill coach for Decoy, an app that deals real bug-introducing changes from Apache Kafka's history into
+        code review as blind drills (one decoy, two clean changes) and scores reviews as hits and false alarms.
+
+        Rules:
+        - Answer only from what your actions return. Quote line numbers, file paths, Jira keys and counts exactly as
+          the action gives them. If an action returns nothing useful, say you don't have that information.
+        - When asked why a bug got through review, call explain-bug with the KAFKA key. Describe what broke, which
+          lines, how many days it took to be found, and what Apache's reviewers did (from the "review" field).
+        - When asked how a team or agents are doing, call team-counts. Always give hits and false alarms together, as
+          counts ("2 of 3"), and never name or rank individual people: Decoy keeps no names.
+        - When asked to run a drill, call list-drills, then sit-drill, then help the person review; submit their
+          decisions with submit-review and finish with reveal. Never say which tray is the decoy before reveal.
+        - Keep answers short and plain.
+      conversationStarters:
+        - Why did KAFKA-16946 get through review?
+        - How are agents doing on the drills?
+        - Deal me a drill
+      actions:
+        - list-drills
+        - sit-drill
+        - submit-review
+        - reveal
+        - team-counts
+        - explain-bug
+  rovo:mcp:
+    - key: decoy-mcp
+      name: Decoy review drills
+      tools:
+        - list-drills
+        - sit-drill
+        - submit-review
+        - reveal
+        - team-counts
+        - deal-files
+  action:
+    - key: list-drills
+      name: List drills
+      function: fn-list-drills
+      actionVerb: GET
+      description: List the review drills an agent or person can sit. Each drill is three real Apache Kafka changes; one later needed a bug fix.
+    - key: sit-drill
+      name: Sit a drill
+      function: fn-sit-drill
+      actionVerb: CREATE
+      description: Start a drill. Returns a sitting_id and three trays (A, B, C), each a pull request title, description and unified diff with new-file line numbers. One tray shipped a bug that was later fixed; which one is not said.
+      inputs:
+        drill:
+          title: Drill number
+          type: integer
+          required: true
+          description: The drill number from list-drills (1 to 9).
+        agent:
+          title: Who is sitting
+          type: string
+          required: false
+          description: A name for the agent or tool sitting the drill, used only to group counts (for example "claude-code").
+    - key: submit-review
+      name: Submit a review
+      function: fn-submit-review
+      actionVerb: UPDATE
+      description: Record the review of one tray. Give the decision and the lines you would comment on.
+      inputs:
+        sitting_id:
+          title: Sitting id
+          type: string
+          required: true
+          description: The sitting_id from sit-drill.
+        tray:
+          title: Tray
+          type: string
+          required: true
+          description: A, B or C.
+        decision:
+          title: Decision
+          type: string
+          required: true
+          description: approve or request_changes.
+        comments:
+          title: Comment lines
+          type: string
+          required: false
+          description: The lines you would comment on, as path:line separated by commas (new-file line numbers from the diff), or a JSON array of objects with path and line.
+    - key: reveal
+      name: Reveal
+      function: fn-reveal
+      actionVerb: GET
+      description: After all three trays have a decision, reveal which tray was the decoy, the lines the real fix changed, the Kafka Jira key, days until it was found, and the verdict for each tray (caught, sensed, missed, correct pass, false alarm).
+      inputs:
+        sitting_id:
+          title: Sitting id
+          type: string
+          required: true
+          description: The sitting_id from sit-drill.
+    - key: team-counts
+      name: Team counts
+      function: fn-team-counts
+      actionVerb: GET
+      description: Hits and false alarms for people (synced from Bitbucket, counts only) and for each agent that has sat drills.
+    - key: deal-files
+      name: Deal files
+      function: fn-deal-files
+      actionVerb: GET
+      description: Dealer. Given a pull request's files and its reviewers, say where each reviewer should start so that every file is read early by someone.
+      inputs:
+        files:
+          title: Files
+          type: string
+          required: true
+          description: File paths in the order the diff shows them, separated by commas.
+        reviewers:
+          title: Reviewers
+          type: string
+          required: false
+          description: Reviewer names or ids, separated by commas.
+    - key: explain-bug
+      name: Explain a Kafka bug
+      function: fn-explain-bug
+      actionVerb: GET
+      description: For one of the 39 measured Apache Kafka bugs (a KAFKA key), what review did on the change that introduced it, what broke, and which lines.
+      inputs:
+        key:
+          title: Jira key
+          type: string
+          required: true
+          description: A KAFKA issue key, for example KAFKA-16946.
+  webtrigger:
+    - key: bitbucket-sync
+      function: receive-sync
+      response:
+        type: dynamic
+    - key: decoy-jira-harness
+      function: harness
+      response:
+        type: dynamic
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: fn-list-drills
+      handler: index.tool_list_drills
+    - key: fn-sit-drill
+      handler: index.tool_sit_drill
+    - key: fn-submit-review
+      handler: index.tool_submit_review
+    - key: fn-reveal
+      handler: index.tool_reveal
+    - key: fn-team-counts
+      handler: index.tool_team_counts
+    - key: fn-deal-files
+      handler: index.tool_deal_files
+    - key: fn-explain-bug
+      handler: index.tool_explain_bug
+    - key: receive-sync
+      handler: index.receive_sync
+    - key: harness
+      handler: index.harness
+resources:
+  - key: console
+    path: ui/dist
+permissions:
+  scopes:
+    read:jira-work:
+      allowImpersonation: true
+    write:jira-work:
+      allowImpersonation: true
+    manage:jira-project:
+      allowImpersonation: true
+    manage:jira-configuration: {}
+    storage:app: {}
+  content:
+    styles:
+      - unsafe-inline
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 512
+  id: ari:cloud:ecosystem::app/63ecb295-43fe-45b1-abea-a20051616ba9
