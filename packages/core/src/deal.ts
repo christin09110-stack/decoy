@@ -2,7 +2,8 @@ import type { broken_line, comment_position, third } from './types';
 
 /** Which third of the dealt file order a 1-based position falls in. */
 export const third_of = (position: number, of: number): third => {
-  const frac = (position - 1) / Math.max(1, of);
+  if (of <= 1) return 'first';
+  const frac = (position - 0.5) / of;
   if (frac < 1 / 3) return 'first';
   if (frac < 2 / 3) return 'middle';
   return 'last';
@@ -26,10 +27,14 @@ export const rotate = <t>(xs: readonly t[], offset: number): t[] => {
 
 /**
  * Starting offsets spread evenly round the file list, one per reviewer (a cyclic Latin square: reviewer i reads
- * the list rotated by round(i*n/r)). With three or more reviewers every file lands in someone's first third.
+ * the list rotated by round(i*n/r)). Whenever r first-thirds can hold all n files, every file lands in someone's
+ * first third.
  */
+const offset_for = (i: number, n_files: number, n_reviewers: number): number =>
+  Math.round((i * n_files) / Math.max(1, n_reviewers)) % Math.max(1, n_files);
+
 export const start_offsets = (n_files: number, n_reviewers: number): number[] =>
-  Array.from({ length: n_reviewers }, (_, i) => Math.round((i * n_files) / Math.max(1, n_reviewers)) % Math.max(1, n_files));
+  Array.from({ length: n_reviewers }, (_, i) => offset_for(i, n_files, n_reviewers));
 
 export type position_counts = Readonly<Record<third, { readonly caught: number; readonly sat: number }>>;
 
@@ -67,10 +72,9 @@ export const deal = (files: readonly string[], reviewers: readonly string[], pos
   const weighted = tail_is_weak(positions);
   const base = weighted ? [...files].reverse() : [...files];
   const people = [...new Set(reviewers)].sort();
-  const offsets = start_offsets(base.length, people.length);
   return people.map((reviewer, i) => {
-    const order = rotate(base, offsets[i] ?? 0);
-    const start = order[0] ?? '';
+    const order = rotate(base, offset_for(i, base.length, people.length));
+    const start = order.length > 0 ? (order[0] as string) : '';
     return { reviewer, order, start, start_index: files.indexOf(start) + 1, weighted };
   });
 };
