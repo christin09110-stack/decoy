@@ -13,3 +13,5 @@ build/
 packages/bitbucket-app/e2e/results/
 packages/jira-app/e2e/results/
 packages/bitbucket-app/e2e/shots2/
+evidence/mcp/sitting-drill1.jsonl
+evidence/mcp/*.err

@@ -34,7 +34,8 @@ example "Why did KAFKA-16946 get through review?".
 Coding agents: Decoy for Jira has an MCP server at `https://mcp.atlassian.com/forge/63ecb295-43fe-45b1-abea-a20051616ba9`
 with `list-drills`, `sit-drill`, `submit-review`, `reveal`, `team-counts` and `deal-files`. An org admin first turns
 it on in admin.atlassian.com: the site → Connected apps → Decoy for Jira → Tools → "Expose tools to MCP-compatible
-apps". Then, for example, `claude mcp add --transport http decoy <that URL>` and approve the consent once.
+apps". Then, for example, `claude mcp add --transport http decoy <that URL>` and approve the consent once. A live
+sitting against the production app, Claude Code catching drill 1 over MCP, is in `evidence/mcp/TRANSCRIPT.md`.
 
 ### Practice drills, and drills in the review queue
 - **Practice** (the judge path): you ask for a drill, so you know one of the three had the bug, but not which. The

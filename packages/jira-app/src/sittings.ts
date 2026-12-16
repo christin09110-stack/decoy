@@ -15,6 +15,7 @@ import {
   parse_agent_comments,
   parse_agent_decision,
   score_batch,
+  source_lines,
   tally,
   TRAY_LETTERS,
 } from '@decoy/core';
@@ -48,8 +49,8 @@ export const list_drills = () => ({
   how_it_works:
     'Each drill is three real Apache Kafka changes (trays A, B, C). One of them later needed a bug fix; two never did. Call sit_drill, review each tray, call submit_review once per tray with your decision and the lines you would comment on, then call reveal.',
   drills: drills().map((b, i) => {
-    const sizes = [b.decoy, ...b.controls].map((id) => item_by_id(id).lines_changed);
-    return { drill: i + 1, trays: 3, lines_changed: sizes.reduce((a, n) => a + n, 0) };
+    const sizes = [b.decoy, ...b.controls].map((id) => source_lines(item_by_id(id)));
+    return { drill: i + 1, trays: 3, lines_of_source: sizes.reduce((a, n) => a + n, 0) };
   }),
 });
 
@@ -57,6 +58,8 @@ export const sit_drill = async (d: deps, drill: number, agent: string) => {
   const all = drills();
   const b = all[Math.max(1, Math.min(all.length, Math.floor(drill) || 1)) - 1];
   if (!b) throw new Error('No drills in the library.');
+  // Tray order is drawn per sitting from its own token, so it differs from any other sitting of the same drill
+  // (including the Bitbucket one): position never gives the bug away.
   const token = make_token(d.rand, 10);
   const tray_map = assign_trays(b, token);
   const s: agent_sitting = { sitting_id: token, drill: all.indexOf(b) + 1, agent: agent.slice(0, 60) || 'agent', decoy: b.decoy, tray_map, decisions: {}, comments: {}, started_at: d.now() };
