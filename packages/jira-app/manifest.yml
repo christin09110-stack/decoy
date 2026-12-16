@@ -132,7 +132,7 @@ modules:
       name: Team counts
       function: fn-team-counts
       actionVerb: GET
-      description: Hits and false alarms for people (synced from Bitbucket, counts only) and for each agent that has sat drills.
+      description: Hits and false alarms for each agent that has sat drills over MCP, and Claude Code's benchmark over the whole library. Counts only.
     - key: deal-files
       name: Deal files
       function: fn-deal-files
@@ -161,10 +161,6 @@ modules:
           required: true
           description: A KAFKA issue key, for example KAFKA-16946.
   webtrigger:
-    - key: bitbucket-sync
-      function: receive-sync
-      response:
-        type: dynamic
     - key: decoy-jira-harness
       function: harness
       response:
@@ -186,8 +182,6 @@ modules:
       handler: index.tool_deal_files
     - key: fn-explain-bug
       handler: index.tool_explain_bug
-    - key: receive-sync
-      handler: index.receive_sync
     - key: harness
       handler: index.harness
 resources:

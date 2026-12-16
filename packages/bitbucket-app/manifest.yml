@@ -74,10 +74,6 @@ permissions:
     read:workspace:bitbucket: {}
     read:user:bitbucket: {}
     storage:app: {}
-  external:
-    fetch:
-      backend:
-        - address: '*.hello.atlassian-dev.net'
   content:
     styles:
       - unsafe-inline

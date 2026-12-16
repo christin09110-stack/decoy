@@ -5,8 +5,7 @@ import api, { assumeTrustedRoute } from '@forge/api';
 import { kvs } from '@forge/kvs';
 import Resolver from '@forge/resolver';
 import { randomBytes } from 'crypto';
-import { AGENT_BENCH, deal, DRILL_SET, gauges, KAFKA_HISTORY, slipped_text, tally } from '@decoy/core';
-import type { sitting } from '@decoy/core';
+import { AGENT_BENCH, deal, DRILL_SET, KAFKA_HISTORY, slipped_text } from '@decoy/core';
 import { load_history } from './history';
 import type { field_value, jira_send } from './history';
 import { agent_counts, list_drills, reveal, sit_drill, submit_review } from './sittings';
@@ -47,19 +46,11 @@ const set_field = async (field: string, updates: { issueIds: number[]; value: fi
   }
 };
 
-const human_counts = async () => {
-  const synced = await store.get<{ sittings: sitting[]; at: string }>('human-sync');
-  if (!synced) return null;
-  const t = tally(synced.sittings);
-  return { decoys: t.decoys, ...gauges(t), positions: t.positions, at: synced.at };
-};
-
 const MCP_URL = 'https://mcp.atlassian.com/forge/63ecb295-43fe-45b1-abea-a20051616ba9';
 
 const page = async () => ({
   history: KAFKA_HISTORY.map((r) => ({ ...r, field: slipped_text(r) })),
   agents: await agent_counts(store),
-  humans: await human_counts(),
   loaded: (await store.get<{ project: string; at: string }>('history-loaded')) ?? null,
   mcp_url: MCP_URL,
   bench: AGENT_BENCH,
@@ -86,7 +77,7 @@ export const tool_list_drills = async () => list_drills();
 export const tool_sit_drill = async (p: action_payload) => sit_drill(d, Number(s(p, 'drill')) || 1, s(p, 'agent') || 'agent');
 export const tool_submit_review = async (p: action_payload) => submit_review(d, s(p, 'sitting_id'), s(p, 'tray'), s(p, 'decision'), s(p, 'comments'));
 export const tool_reveal = async (p: action_payload) => reveal(d, s(p, 'sitting_id'));
-export const tool_team_counts = async () => ({ people: await human_counts(), agents: await agent_counts(store), note: 'Counts only. Decoy keeps no names.' });
+export const tool_team_counts = async () => ({ agents: await agent_counts(store), benchmark: AGENT_BENCH, note: 'Counts only. Decoy keeps no names. People see their own and their team\'s counts in Bitbucket.' });
 export const tool_deal_files = async (p: action_payload) => {
   const files = s(p, 'files').split(/[\n,]+/).map((x) => x.trim()).filter(Boolean);
   const reviewers = s(p, 'reviewers').split(/[\n,]+/).map((x) => x.trim()).filter(Boolean);
@@ -119,26 +110,11 @@ export const tool_explain_bug = async (p: action_payload) => {
   };
 };
 
-// ---- Bitbucket → Jira sync (HMAC) and the development harness ----
+// ---- Development harness ----
 
-import { createHmac, timingSafeEqual } from 'crypto';
 
 type wt = { body?: string; headers?: Record<string, string[] | string>; queryParameters?: Record<string, string[] | string> };
-const hdr = (e: wt, k: string) => {
-  const v = e.headers?.[k] ?? e.headers?.[k.toLowerCase()];
-  return (Array.isArray(v) ? v[0] : v) ?? '';
-};
 const reply = (status: number, body: unknown) => ({ statusCode: status, headers: { 'Content-Type': ['application/json'] }, body: JSON.stringify(body, null, 1) });
-
-export const receive_sync = async (e: wt) => {
-  const raw = e.body ?? '';
-  const want = 'sha256=' + createHmac('sha256', process.env.DECOY_HMAC ?? '').update(raw).digest('hex');
-  const got = hdr(e, 'x-decoy-signature');
-  if (!process.env.DECOY_HMAC || got.length !== want.length || !timingSafeEqual(Buffer.from(got), Buffer.from(want))) return reply(401, { ok: false });
-  const body = JSON.parse(raw) as { sittings?: sitting[] };
-  await store.set('human-sync', { sittings: (body.sittings ?? []).map((x) => ({ ...x, sat_by: 'human' })), at: d.now() });
-  return reply(200, { ok: true });
-};
 
 export const harness = async (e: wt) => {
   if (process.env.DECOY_HARNESS !== '1') return reply(404, { error: 'not found' });
