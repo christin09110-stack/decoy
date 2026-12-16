@@ -1,0 +1,13 @@
+{
+ "first_parent_commits": 3769,
+ "F_candidates": 821,
+ "ambiguous_multi_B": 198,
+ "fixlines_0": 362,
+ "B_no_pr_number": 107,
+ "selected": 89,
+ "fixlines_gt30": 52,
+ "revert": 5,
+ "multi_key": 15,
+ "B_before_2019": 6,
+ "B_already_counted": 7
+}
