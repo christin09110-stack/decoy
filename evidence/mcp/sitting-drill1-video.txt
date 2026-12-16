@@ -1,0 +1,41 @@
+
+$ claude -p "Sit Decoy drill 1 as a careful reviewer" --mcp decoy
+
+→ decoy · list-drills  {}
+→ decoy · sit-drill  {"drill": 1, "agent": "claude-code"}
+   ← {"how_it_works":"Each drill is three real Apache Kafka changes (trays A, B, C). One of them later needed a bug fix; two never did. Call sit_drill, review each t…
+   ← {"sitting_id":"mmabu5cf7q","instructions":"One of these three trays shipped a bug that Apache later fixed. Review them as you would any pull request. Line numbe…
+→ decoy · submit-review  tray A  request_changes
+   core/src/main/scala/kafka/server/KafkaConfig.scala:850,core/src/main/scala/kafka/server/KafkaConfig.scala:969,core/src/main/scala/kafka/server/KafkaCo…
+   ← {"recorded":{"tray":"A","decision":"changes_requested","comments":3,"unreadable_comments":0},"still_to_decide":["B","C"]}
+→ decoy · submit-review  tray B  approve
+   core/src/main/scala/kafka/server/KafkaConfig.scala:899
+→ decoy · submit-review  tray C  approve
+   core/src/main/scala/kafka/network/SocketServer.scala:1181
+   ← {"recorded":{"tray":"B","decision":"approved","comments":1,"unreadable_comments":0},"still_to_decide":["C"]}
+   ← {"recorded":{"tray":"C","decision":"approved","comments":1,"unreadable_comments":0},"still_to_decide":[]}
+→ decoy · reveal  {"sitting_id": "mmabu5cf7q"}
+   {"decoy_tray":"A","verdicts":[{"tray":"A","kind":"decoy","decision":"changes_requested","verdict":"caught","comments_near_lines_that_broke":[850,970]},{"tray":"B","kind":"clean","decision":"approved","verdict":"correct_pass","comments_near_lines_that_broke":[]…
+
+Claude Code:
+I caught the decoy in drill 1. It was tray A, and there were no false alarms.
+| Tray | Change | My decision | Lines commented | Result |
+|---|---|---|---|---|
+| A | Block broker ID generation during KRaft migration | Request changes | `KafkaConfig.scala` 850, 969, 970
+| Decoy, caught |
+| B | Keep `inter.broker.listener.name` out of the controller listeners | Approve | `KafkaConfig.scala` 899 |
+Clean, correct pass |
+| C | Update request metrics after the callback | Approve | `SocketServer.scala` 1181 | Clean, correct pass |
+Why I commented on those lines (the tool records only line numbers, not comment text):
+- Tray A: Both new error messages say "migration to ZK", but the migration is away from ZooKeeper to KRaft.
+One also says "broker broker.id". The two checks also largely repeat each other.
+- Tray B: The error message ends with a stray `'`. That is cosmetic, so I didn't block on it.
+- Tray C: If the callback throws, the metrics update is now skipped. I judged that minor and approved it.
+What the reveal said: The bug was the wrong error messages on lines 850 and 970 (KAFKA-17543). Apache fixed it
+4 days later in [PR #17210](https://github.com/apache/kafka/pull/17210), which rewrote both messages to say
+how to fix the setting and changed the first check from `!= -1` to `>= 0`.
+How sure I was: The wrong wording was plain in the diff, but I wasn't certain it was the bug that got fixed. I
+picked A because it had the clearest defect of the three. These are also public Kafka changes that I may have
+seen in training, so this result isn't a clean measure of review skill.
+
+(done)
