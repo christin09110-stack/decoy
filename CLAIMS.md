@@ -26,6 +26,7 @@ Every figure used in the drill room, the Jira page, the README, the write-up and
 | Rates instead of counts only from 10 decoys | 10 | `packages/core/src/rates.ts` (`RATE_AFTER`) |
 | Unasked drills: at most one batch per reviewer per fortnight | 14 days | `packages/core/src/guards.ts` (`FORTNIGHT_MS`) |
 | Setting up a drill | about a minute (about 60 s in the production browser pass; 28 s in an earlier development run) | production browser pass (screen recording in the demo video) |
-| Unit and service tests | 1,135 (core 1,093, Bitbucket app 35, Jira app 7) | `pnpm test` |
+| Unit and service tests | 1,156 (core 1,105, Bitbucket app 41, Jira app 10), plus 10 library-builder tests | `pnpm test`; `python3 data-pipeline/scripts/test_repo_library.py` |
+| Drills from any repository: `pnpm decoy-library` on Kafka picks the same 11 decoys and 19 controls as the shipped library; on Apache Commons Lang it builds 27 drills from 284 fix commits | 11/19 identical; 27 drills | `examples/kafka-parity/PARITY.md`, `examples/commons-lang/LIBRARY-REPORT.md` |
 | Browser tests | 64 (54 Bitbucket screens, 10 Jira page) at 375, 768, 1280, 1440 px, light and dark; axe with no serious or critical findings | `packages/*/e2e` |
 | Engine coverage | 100% statements, branches, functions, lines | `packages/core/jest.config.js` gate |
