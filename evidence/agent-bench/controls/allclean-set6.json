@@ -1,0 +1,11 @@
+{
+ "name": "allclean-set6",
+ "items": [
+  "c12935",
+  "c16832",
+  "c11370"
+ ],
+ "prompt_chars": 30022,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/clients/admin/KafkaAdminClient.java\",\"line\":1403,\"why\":\"Latency is recorded inside the try block, after call.handleResponse(). If handleResponse throws, this response's latency is never recorded, so the metric leaves out requests that came back with a response. If recordLatency itself throws, the catch block fails a call whose response was already handled. Record the latency before handleResponse and outside this try/catch. Also, KafkaAdminClient has no test showing the node latency sensor gets recorded.\"}]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T05:52:48.959Z"
+}

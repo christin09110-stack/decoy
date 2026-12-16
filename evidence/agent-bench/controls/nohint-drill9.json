@@ -1,0 +1,11 @@
+{
+ "name": "nohint-drill9",
+ "items": [
+  "d13591",
+  "c24477",
+  "c12992"
+ ],
+ "prompt_chars": 47046,
+ "answer": "{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/test/java/org/apache/kafka/common/requests/RequestResponseTest.java\",\"line\":901,\"why\":\"This test passes even when the framework fields are valid. The ApiVersionsRequestData it builds never sets clientSoftwareName or clientSoftwareVersion, which default to \\\"\\\". The existing v3+ check in isValid() rejects those blank values first, so assertFalse(request.isValid()) holds before the new v6 framework checks ever run. Set valid software name and version on the data, and add a matching positive case (e.g. \\\"apache-kafka-java\\\", \\\"1.0.0\\\", \\\"id-1\\\" -> isValid() == true). That way the test fails if the framework validation is broken.\"}]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n",
+ "at": "2026-12-16T05:50:31.194Z"
+}

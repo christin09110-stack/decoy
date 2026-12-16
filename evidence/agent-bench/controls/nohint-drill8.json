@@ -1,0 +1,11 @@
+{
+ "name": "nohint-drill8",
+ "items": [
+  "d14149",
+  "c16805",
+  "c20262"
+ ],
+ "prompt_chars": 47288,
+ "answer": "{\"trays\":[{\"tray\":\"A\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignor.java\",\"line\":643,\"why\":\"This passes an uncollected Stream to the logger, so the log shows something like 'java.util.stream.ReferencePipeline$2@1a2b3c' instead of the stateless task ids. Collect it first, e.g. .collect(Collectors.toSet()).\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignor.java\",\"line\":631,\"why\":\"reduce(Integer::sum) returns an Optional<Integer>, so the log reads 'Optional[3] consumers'. Use mapToInt(ClientState::capacity).sum() or reduce(0, Integer::sum).\"},{\"path\":\"streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignorTest.java\",\"line\":753,\"why\":\"The topology is a bare source with no state store, so every task is stateless. The new previouslyOwnedStandby check is never reached, and this test passes with or without the fix. It needs a stateful topology (for example, add a state store or changelog) so it covers the regression.\"},{\"path\":\"streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignorTest.java\",\"line\":802,\"why\":\"The comment says 'consumer 3', but the assertions are about consumer20. The comment is misleading.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[{\"path\":\"streams/src/test/java/org/apache/kafka/streams/processor/internals/DefaultStateUpdaterTest.java\",\"line\":1727,\"why\":\"getMetricNames leaves out the 'active-restore-ratio' metric, so the test never checks that this sensor is registered or removed without interference. Please add it to the list.\"}]}]}\n",
+ "at": "2026-12-16T05:50:06.124Z"
+}

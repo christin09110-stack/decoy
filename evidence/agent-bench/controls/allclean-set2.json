@@ -1,0 +1,11 @@
+{
+ "name": "allclean-set2",
+ "items": [
+  "c17819",
+  "c16805",
+  "c14216"
+ ],
+ "prompt_chars": 32299,
+ "answer": "{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"tests/setup.py\",\"line\":54,\"why\":\"This change has nothing to do with the RocksDB upgrade, and it moves things backwards: requests drops from 2.31.0 to 2.24.0, losing fixes like CVE-2023-32681 (Proxy-Authorization header leak), and ducktape gets pinned to 0.8.14. A PR meant to fix a CVE shouldn't bring back an older one. Please revert this file.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/state/internals/RocksDBGenericOptionsToDbOptionsColumnFamilyOptionsAdapter.java\",\"line\":1732,\"why\":\"This line has trailing whitespace, which checkstyle will likely flag.\"}]}]}\n",
+ "at": "2026-12-16T05:51:03.176Z"
+}

@@ -11,7 +11,7 @@ export class HistoryPage {
     await this.page.evaluate(() => document.fonts.ready);
   }
   load_button() { return this.page.getByRole('button', { name: /Add the 39 bugs to Jira/ }); }
-  rows() { return this.page.locator('table tbody tr'); }
+  rows() { return this.page.getByRole('heading', { name: 'The bugs' }).locator('xpath=../..').locator('ul > li'); }
   show_all() { return this.page.getByRole('button', { name: /^All / }); }
   async axe() {
     const r = await new AxeBuilder({ page: this.page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();

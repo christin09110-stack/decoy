@@ -1,0 +1,13 @@
+{
+ "no_hint": {
+  "drills": 9,
+  "caught": "6 of 9",
+  "decoy_changes_requested": "7 of 9",
+  "false_alarms": "4 of 18"
+ },
+ "all_clean": {
+  "sets": 6,
+  "clean_flagged": "7 of 18",
+  "sets_with_any_flag": "6 of 6"
+ }
+}

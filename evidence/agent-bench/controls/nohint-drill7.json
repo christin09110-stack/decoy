@@ -1,0 +1,11 @@
+{
+ "name": "nohint-drill7",
+ "items": [
+  "c18975",
+  "c10846",
+  "d10921"
+ ],
+ "prompt_chars": 35441,
+ "answer": "{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/state/internals/QueryableStoreProvider.java\",\"line\":39,\"why\":\"storeProviders is now changed after startup: addStreamThread/removeStreamThread run on user threads while IQ calls read it at the same time. A plain HashMap isn't safe for that. WrappingStoreProvider also keeps the live values() view and iterates it during lookups, so adding or removing a thread mid-query can throw ConcurrentModificationException or hide entries. Use a ConcurrentHashMap, or give WrappingStoreProvider a snapshot copy.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/KafkaStreams.java\",\"line\":1085,\"why\":\"The provider is removed only on the path where another thread joins the removed thread. When the last remaining thread removes itself, or a thread dies and is replaced through the REPLACE_THREAD handler, its StreamThreadStateStoreProvider stays in the map. IQ then keeps querying dead threads, which is the stale-provider problem this PR is meant to fix.\"}]}]}\n",
+ "at": "2026-12-16T05:49:40.050Z"
+}

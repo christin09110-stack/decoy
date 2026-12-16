@@ -6,12 +6,18 @@ for (const mode of ['light', 'dark'] as const) {
     test(`history page ${width}px ${mode}`, async ({ page }) => {
       const h = new HistoryPage(page);
       await h.open('history-fresh', mode, width);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kafka review history');
-      await expect(page.getByText('21 of 39')).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Which reviews let bugs through?');
       await expect(h.load_button()).toBeVisible();
+      await expect(h.rows()).toHaveCount(10);
+      await page.getByRole('button', { name: 'Show all 21' }).click();
       await expect(h.rows()).toHaveCount(21);
       await h.show_all().click();
       await expect(h.rows()).toHaveCount(39);
+      await h.load_button().click();
+      await expect(page.getByRole('button', { name: 'Create project' })).toBeVisible();
+      await page.getByRole('button', { name: 'Cancel' }).click();
+      const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(scroll).toBeLessThanOrEqual(width);
       expect(await h.axe()).toEqual([]);
       await h.shoot(`history-${width}-${mode}`);
     });
@@ -22,5 +28,5 @@ test('after loading, the page says where the bugs went', async ({ page }) => {
   const h = new HistoryPage(page);
   await h.open('history', 'light', 1280);
   await expect(page.getByText(/bugs are in project KRH, 21 with no comment/)).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Open the 21 in Jira →' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open the 21 in Jira' })).toBeVisible();
 });

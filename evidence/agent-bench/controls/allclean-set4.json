@@ -1,0 +1,11 @@
+{
+ "name": "allclean-set4",
+ "items": [
+  "c15383",
+  "c10846",
+  "c16833"
+ ],
+ "prompt_chars": 25630,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/clients/consumer/internals/CommitRequestManager.java\",\"line\":1193,\"why\":\"Dropping failAndRemoveExpiredFetchRequests() means unsent offset fetches no longer expire on their own. An expired request is still sent to the broker, and its future only gets a TimeoutException once a response arrives. If the coordinator stays unknown, the request can never be sent, so the future is never completed and stays in unsentOffsetFetches indefinitely. The test change at CommitRequestManagerTest line 681, which now needs mimicResponse before TimeoutException is raised, shows this regression. Keep the expiry sweep before sending, as is still done for commits.\"}]}]}\n```\n",
+ "at": "2026-12-16T05:51:59.915Z"
+}

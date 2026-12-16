@@ -18,8 +18,11 @@
   let busy = $state(false);
   let done = $state<loaded | null>(null);
   let filter = $state<'missed' | 'all'>('missed');
+  let confirming = $state(false);
+  let show_all = $state(false);
   const missed = $derived(data ? data.history.filter((r) => !r.comment_near_lines).length : 0);
-  const rows = $derived(data ? data.history.filter((r) => filter === 'all' || !r.comment_near_lines) : []);
+  const matching = $derived(data ? data.history.filter((r) => filter === 'all' || !r.comment_near_lines) : []);
+  const rows = $derived(show_all ? matching : matching.slice(0, 10));
   const jql = $derived(data?.loaded ? `/issues/?jql=${encodeURIComponent(`project = ${data.loaded.project} AND "Slipped past review.Outcome" = missed`)}` : '');
 
   onMount(async () => {
@@ -32,6 +35,7 @@
   });
 
   const load = async () => {
+    confirming = false;
     busy = true;
     done = null;
     try {
@@ -48,67 +52,77 @@
 </script>
 
 <main class="mx-auto max-w-page px-4 pb-12 pt-6 sm:px-6">
-  <h1 class="text-xl font-semibold">Kafka review history</h1>
   {#if data}
-    <p class="mt-2 max-w-copy text-md text-subtle">
-      <strong class="text-text">{missed} of {data.history.length}</strong> approved Apache Kafka changes that later needed a bug fix had no review comment near the code that broke.
-    </p>
+    <h1 class="text-2xl font-semibold">Which reviews let bugs through?</h1>
+    <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-6">
+      <p class="text-[48px] font-semibold leading-[52px]">{missed} <span class="text-2xl font-normal text-subtle">of {data.history.length}</span></p>
+      <div class="min-w-0 max-w-copy pb-1 sm:flex-1">
+        <p class="text-md">approved Apache Kafka changes that later needed a bug fix had no review comment near the code that broke.</p>
+        <div class="mt-2 flex h-2 overflow-hidden rounded-full bg-neutral" aria-hidden="true">
+          <div class="bg-lit-border" style="width: {(100 * missed) / data.history.length}%"></div>
+        </div>
+      </div>
+    </div>
+    <p class="mt-5 max-w-copy text-subtle">Bring these bugs into Jira as work items, each saying what review did on the lines that broke, and query them like any other field.</p>
 
     {#if done || data.loaded}
-      <div class="mt-4 flex max-w-copy gap-3 rounded bg-success-bg p-4" role="status">
+      <div class="mt-4 flex gap-3 rounded bg-success-bg p-4" role="status">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="mt-0.5 shrink-0 text-success-icon"><circle cx="8" cy="8" r="7" fill="currentColor" /><path d="M5 8.2l2 2 4-4.4" stroke="var(--ds-surface)" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
         <div>
           <p class="font-semibold">{data.history.length} bugs are in project {data.loaded?.project ?? done?.project}, {missed} with no comment on the broken lines</p>
-          <p class="mt-1 text-subtle">Each has a <strong class="text-text">Slipped past review</strong> field. Search it with <code class="font-mono text-sm">"Slipped past review.Outcome" = missed</code>.</p>
-          <a class="mt-2 inline-block font-medium" href={jql} target="_top" onclick={(e) => open_in_jira(jql, e)}>Open the {missed} in Jira →</a>
+          <p class="mt-1">Search with <code class="font-mono text-sm">"Slipped past review.Outcome" = missed</code></p>
+          <a class="btn-default mt-3 no-underline hover:no-underline" href={jql} target="_top" onclick={(e) => open_in_jira(jql, e)}>Open the {missed} in Jira</a>
+        </div>
+      </div>
+    {:else if confirming}
+      <div class="mt-4 rounded bg-warning-bg p-4" role="alertdialog" aria-labelledby="confirm-h">
+        <p id="confirm-h" class="font-semibold">Create project KRH with {data.history.length} work items?</p>
+        <p class="mt-1">One work item per Kafka bug, each with the Slipped past review field. You can delete the project afterwards like any other.</p>
+        <div class="mt-3 flex gap-2">
+          <button class="btn-primary" onclick={load} disabled={busy}>Create project</button>
+          <button class="btn-subtle" onclick={() => (confirming = false)}>Cancel</button>
         </div>
       </div>
     {:else}
-      <div class="mt-5">
-        <button class="btn-primary h-10 px-4 text-md" onclick={load} disabled={busy}>{busy ? 'Adding the bugs…' : `Add the ${data.history.length} bugs to Jira`}</button>
-        <p class="mt-2 text-sm text-subtlest">Creates project KRH with one work item per bug. Takes about 20 seconds.</p>
+      <div class="mt-4">
+        <button class="btn-primary h-10 px-4 text-md" onclick={() => (confirming = true)} disabled={busy}>{busy ? 'Adding the bugs…' : `Add the ${data.history.length} bugs to Jira`}</button>
       </div>
     {/if}
-    {#if error}<p class="mt-3 max-w-copy rounded bg-danger-bg p-3 text-danger-text" role="alert">{error}</p>{/if}
+    {#if error}<p class="mt-3 rounded bg-danger-bg p-3 text-danger-text" role="alert">{error}</p>{/if}
 
-    <section class="mt-8" aria-labelledby="list-h">
+    <section class="mt-10" aria-labelledby="list-h">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="list-h" class="text-md font-semibold">The {data.history.length} bugs</h2>
+        <h2 id="list-h" class="text-md font-semibold">The bugs</h2>
         <div class="inline-flex rounded bg-neutral p-0.5" role="group" aria-label="Show">
           <button class="btn h-7 px-3 {filter === 'missed' ? 'bg-surface text-text shadow-sm' : 'text-subtle'}" aria-pressed={filter === 'missed'} onclick={() => (filter = 'missed')}>No comment ({missed})</button>
           <button class="btn h-7 px-3 {filter === 'all' ? 'bg-surface text-text shadow-sm' : 'text-subtle'}" aria-pressed={filter === 'all'} onclick={() => (filter = 'all')}>All {data.history.length}</button>
         </div>
       </div>
-      <table class="card mt-3 w-full text-left">
-        <thead class="border-b border-border text-sm text-subtle">
-          <tr><th class="px-4 py-2 font-semibold">Bug</th><th class="px-4 py-2 font-semibold">Summary</th><th class="hidden px-4 py-2 font-semibold sm:table-cell">Review</th></tr>
-        </thead>
-        <tbody>
-          {#each rows as r (r.key)}
-            <tr class="border-b border-border last:border-0 align-top">
-              <td class="whitespace-nowrap px-4 py-2"><a href="https://issues.apache.org/jira/browse/{r.key}" target="_blank" rel="noreferrer">{r.key}</a></td>
-              <td class="px-4 py-2">{r.summary}<span class="mt-1 block text-sm text-subtle sm:hidden">{r.comment_near_lines ? 'Commented near the bug' : 'No comment near the bug'}</span></td>
-              <td class="hidden whitespace-nowrap px-4 py-2 sm:table-cell">
-                {#if r.comment_near_lines}<span class="lozenge bg-neutral text-subtle">Commented</span>{:else}<span class="lozenge bg-danger-bg text-danger-text">No comment</span>{/if}
-              </td>
-            </tr>
-          {/each}
-        </tbody>
-      </table>
-      <p class="mt-2 text-sm text-subtlest">Measured on public GitHub reviews with a rule fixed before any review was read. Any comment within three lines counts, typo notes included.</p>
+      <ul class="card mt-3 divide-y divide-[color:var(--ds-border)]">
+        {#each rows as r (r.key)}
+          <li class="grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1 px-4 py-2.5 sm:grid-cols-[7rem_1fr_auto]">
+            <a href="https://issues.apache.org/jira/browse/{r.key}" target="_blank" rel="noreferrer">{r.key}</a>
+            <span class="col-span-2 row-start-2 min-w-0 break-words sm:col-span-1 sm:row-start-1">{r.summary}</span>
+            <span class="justify-self-end">{#if r.comment_near_lines}<span class="lozenge bg-neutral text-subtle">Commented</span>{:else}<span class="lozenge bg-lit-bg text-lit-text">No comment</span>{/if}</span>
+          </li>
+        {/each}
+      </ul>
+      {#if matching.length > 10}
+        <button class="btn-subtle mt-2" onclick={() => (show_all = !show_all)}>{show_all ? 'Show fewer' : `Show all ${matching.length}`}</button>
+      {/if}
     </section>
 
-    <section class="mt-8 max-w-copy" aria-labelledby="agents-h">
-      <h2 id="agents-h" class="text-md font-semibold">Coding agents</h2>
-      <p class="mt-1 text-subtle">
-        Agents can sit the same review drills through this app's MCP server (<code class="break-all font-mono text-sm">{data.mcp_url}</code>) once an admin turns on
-        tools under Connected apps → Decoy for Jira.
-        {#if data.agents.agents.length > 0}So far: {data.agents.agents.map((a) => `${a.agent} caught ${a.hits.label}`).join('; ')}.{/if}
-      </p>
-    </section>
+    <details class="mt-10 border-t border-border pt-4">
+      <summary class="cursor-pointer font-medium">How it works</summary>
+      <ul class="mt-3 max-w-copy list-disc space-y-2 pl-5 text-subtle">
+        <li>Each bug was traced back to the reviewed pull request that introduced it, using a rule fixed before any review was read. A review comment within three lines of the code that later broke counts, typo notes included.</li>
+        <li>Of the 18 changes that did get a comment there, only 4 comments were about the defect (one reader's judgement, made after the count).</li>
+        <li>Coding agents can sit Decoy's review drills through this app's MCP server once an org admin turns on tools under Connected apps → Decoy for Jira. Ask Rovo's Drill coach about any bug on this page.</li>
+      </ul>
+    </details>
   {:else if error}
-    <p class="mt-3 max-w-copy rounded bg-danger-bg p-3 text-danger-text" role="alert">{error}</p>
+    <p class="max-w-copy rounded bg-danger-bg p-3 text-danger-text" role="alert">{error}</p>
   {:else}
-    <div class="mt-4 space-y-3" aria-busy="true" aria-label="Loading"><div class="skeleton h-5 w-2/3"></div><div class="skeleton h-10 w-56"></div></div>
+    <div class="space-y-3" aria-busy="true" aria-label="Loading"><div class="skeleton h-6 w-1/2"></div><div class="skeleton h-12 w-40"></div><div class="skeleton h-10 w-56"></div></div>
   {/if}
 </main>

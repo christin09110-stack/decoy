@@ -1,0 +1,11 @@
+{
+ "name": "allclean-set1",
+ "items": [
+  "c10502",
+  "c13297",
+  "c16769"
+ ],
+ "prompt_chars": 12210,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/common/security/authenticator/LoginManager.java\",\"line\":71,\"why\":\"If closeResources() throws here (for example, the login or callback handler's close() fails after a partial configure), that new exception replaces the original failure and `throw e` is never reached. The caller then sees the cleanup error, not the real configure or login cause. Wrap the cleanup in its own try/catch and add any cleanup failure to e with e.addSuppressed(...), so the original exception is always rethrown.\"}]}]}\n```\n",
+ "at": "2026-12-16T05:50:47.103Z"
+}

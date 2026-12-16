@@ -1,0 +1,11 @@
+{
+ "name": "allclean-set5",
+ "items": [
+  "c24477",
+  "c21992",
+  "c18975"
+ ],
+ "prompt_chars": 104773,
+ "answer": "```json\n{\"trays\":[\n{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},\n{\"tray\":\"B\",\"decision\":\"request_changes\",\"comments\":[\n{\"path\":\"streams/src/test/java/org/apache/kafka/streams/state/internals/StreamThreadStateStoreProviderTest.java\",\"line\":455,\"why\":\"The list is declared as List<ReadOnlyKeyValueStore<String, ValueAndTimestamp<String>>>, but timestampedKeyValueStoreWithHeaders() returns ReadOnlyKeyValueStore<K, ValueTimestampHeaders<V>>. Java generics are invariant, so this should not compile. Use ValueTimestampHeaders<String> here and in the loop variable on line 459.\"},\n{\"path\":\"streams/src/test/java/org/apache/kafka/streams/state/internals/GlobalStateStoreProviderTest.java\",\"line\":381,\"why\":\"This test is about window stores, but it queries 'ts-w-store' with timestampedKeyValueStoreWithHeaders(). A key-value type never matches a window store, so the test passes without checking anything. Use timestampedWindowStoreWithHeaders() and List<ReadOnlyWindowStore<String, ValueTimestampHeaders<String>>>.\"},\n{\"path\":\"streams/src/test/java/org/apache/kafka/streams/state/internals/GlobalStateStoreProviderTest.java\",\"line\":389,\"why\":\"Same problem: 'w-store' is queried with the key-value headers type, so the window-store negative case is never tested. Use timestampedWindowStoreWithHeaders().\"},\n{\"path\":\"streams/src/main/java/org/apache/kafka/streams/state/QueryableStoreTypes.java\",\"line\":65,\"why\":\"The @return javadoc links TimestampedKeyValueStoreType, but the method returns TimestampedKeyValueStoreWithHeadersType. That class is private, so the link should just describe the return type instead.\"},\n{\"path\":\"streams/src/main/java/org/apache/kafka/streams/state/QueryableStoreTypes.java\",\"line\":94,\"why\":\"Typo in public javadoc: 'ValueTimestampeHeaders' should be 'ValueTimestampHeaders'.\"},\n{\"path\":\"streams/src/main/java/org/apache/kafka/streams/state/QueryableStoreTypes.java\",\"line\":116,\"why\":\"Typo in public javadoc: 'ReadOnlySessionStoree' should be 'ReadOnlySessionStore'.\"}\n]},\n{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}\n]}\n```\n",
+ "at": "2026-12-16T05:52:24.560Z"
+}
