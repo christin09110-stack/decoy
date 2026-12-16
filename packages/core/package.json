@@ -10,7 +10,8 @@
     "test": "jest",
     "measure": "ts-node --transpile-only scripts/measure.ts",
     "agent-bench": "ts-node --transpile-only scripts/agent_bench.ts",
-    "agent-controls": "ts-node --transpile-only scripts/agent_controls.ts"
+    "agent-controls": "ts-node --transpile-only scripts/agent_controls.ts",
+    "measure-other": "ts-node --transpile-only scripts/measure_other.ts"
   },
   "devDependencies": {
     "@types/jest": "^29.5.12",
