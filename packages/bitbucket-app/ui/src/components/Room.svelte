@@ -21,15 +21,16 @@
   const open = $derived(result && 'sealed' in result && !result.sealed ? result : null);
   const sealed = $derived(result && 'sealed' in result && result.sealed ? result : null);
 
-  const poll = async () => {
+  // While a batch is loading, each call to `load` puts up one more step; the room keeps calling until it is ready.
+  const poll = async (step = false) => {
     try {
-      data = await api.room();
+      data = step ? await api.load() : await api.room();
       error = null;
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
     }
     clearTimeout(timer);
-    if (data?.batch?.status === 'loading') timer = setTimeout(poll, 1500);
+    if (data?.batch?.status === 'loading') timer = setTimeout(() => poll(true), step ? 300 : 0);
     else if (data?.batch?.status === 'ready' && !open) void check();
   };
 
@@ -39,7 +40,7 @@
     try {
       data = await api.sit();
       error = null;
-      if (data.batch?.status === 'loading') timer = setTimeout(poll, 1200);
+      if (data.batch?.status === 'loading') timer = setTimeout(() => poll(true), 0);
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
     } finally {
@@ -64,7 +65,7 @@
   };
 
   onMount(() => {
-    void poll();
+    void poll(false);
     window.addEventListener('focus', on_focus);
   });
   onDestroy(() => {

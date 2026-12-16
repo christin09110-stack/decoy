@@ -1,13 +1,12 @@
 // Forge entry points for Decoy for Bitbucket. Thin: read the context, build the deps, call the services.
 
 import api, { assumeTrustedRoute } from '@forge/api';
-import { Queue } from '@forge/events';
 import { kvs } from '@forge/kvs';
 import Resolver from '@forge/resolver';
 import { createHash, randomBytes } from 'crypto';
 import { bb_api } from './bb_rest';
 import type { send_fn } from './bb_rest';
-import { current_batch, load_batch, start_sitting, view_of } from './drill';
+import { current_batch, load_step, start_sitting, view_of } from './drill';
 import type { drill_deps } from './drill';
 import { HEADLINE } from './headline';
 import { reveal, settle_from_event } from './reveal';
@@ -15,6 +14,7 @@ import { keys } from './store';
 import type { batch_record, kv, repo_record } from './store';
 import { card_view, team_view } from './team';
 import { merge_verdict, on_fulfilled } from './events';
+import { run_harness } from './harness';
 
 const store: kv = {
   get: async <t>(k: string) => (await kvs.get(k)) as t | undefined,
@@ -43,7 +43,6 @@ const send_as_app: send_fn = async (method, path, body, content_type) => {
 };
 
 const bb = bb_api(send_as_app);
-const loader = new Queue({ key: 'drill-loader' });
 
 const salt = async (): Promise<string> => {
   const known = await store.get<string>(keys.salt());
@@ -62,9 +61,6 @@ const deps: drill_deps = {
   now: () => new Date().toISOString(),
   rand: () => randomBytes(4).readUInt32BE(0) / 4294967296,
   hash_id,
-  enqueue: async (job) => {
-    await loader.push({ body: job });
-  },
 };
 
 type ctx = {
@@ -116,6 +112,14 @@ resolver.define('sit', async ({ context }) => {
   return room(c);
 });
 
+resolver.define('load', async ({ context }) => {
+  const c = context as ctx;
+  const ws = workspace_of(c);
+  const b = await current_batch(store, ws, await hash_id(caller(c)));
+  if (b && b.status === 'loading') await load_step(deps, b.batch_id, caller(c));
+  return room(c);
+});
+
 resolver.define('reveal', async ({ payload, context }) => {
   const batch_id = String((payload as { batch_id?: string }).batch_id ?? '');
   return reveal(deps, batch_id, caller(context as ctx));
@@ -148,13 +152,7 @@ resolver.define('team', async ({ context }) => {
 
 export const handler = resolver.getDefinitions();
 
-/** Queue consumer: loads one batch into the sandbox repo. */
-const loader_defs = new Resolver();
-loader_defs.define('load', async ({ payload }) => {
-  const body = (payload ?? {}) as { batch_id?: string; account_id?: string };
-  if (body.batch_id && body.account_id) await load_batch(deps, body.batch_id, body.account_id);
-});
-export const loader_resolver = loader_defs.getDefinitions();
+
 
 type bb_event = {
   eventType?: string;
@@ -178,3 +176,7 @@ export const on_event = async (event: bb_event) => {
 /** Merge check (enforced on Premium): a drill pull request never merges. The target-branch rule is the real safety. */
 export const merge_check = async (event: { pullrequest?: { source?: { branch?: { name?: string } }; destination?: { branch?: { name?: string } } } }) =>
   merge_verdict(event.pullrequest?.source?.branch?.name ?? '', event.pullrequest?.destination?.branch?.name ?? '');
+
+/** Development-only harness (refuses unless DECOY_HARNESS=1 in that environment). */
+export const harness = async (event: { queryParameters?: Record<string, string[] | string>; body?: string }) =>
+  run_harness(event, { ...deps, send_as_app });

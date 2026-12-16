@@ -36,35 +36,37 @@ modules:
       events:
         - avi:bitbucket:updated:pullrequest-reviewer-status
         - avi:bitbucket:fulfilled:pullrequest
-  consumer:
-    - key: drill-loader-consumer
-      queue: drill-loader
-      resolver:
-        function: loader
-        method: load
+  webtrigger:
+    - key: decoy-harness
+      function: harness
+      response:
+        type: dynamic
   function:
+    - key: harness
+      handler: index.harness
     - key: resolver
       handler: index.handler
     - key: events
       handler: index.on_event
     - key: merge-check
       handler: index.merge_check
-    - key: loader
-      handler: index.loader_resolver
-      timeoutSeconds: 300
 resources:
   - key: console
     path: ui/dist
 permissions:
   scopes:
-    - read:repository:bitbucket
-    - write:repository:bitbucket
-    - admin:repository:bitbucket
-    - read:pullrequest:bitbucket
-    - write:pullrequest:bitbucket
-    - read:workspace:bitbucket
-    - read:user:bitbucket
-    - storage:app
+    read:repository:bitbucket:
+      allowImpersonation: true
+    write:repository:bitbucket:
+      allowImpersonation: true
+    admin:repository:bitbucket: {}
+    read:pullrequest:bitbucket:
+      allowImpersonation: true
+    write:pullrequest:bitbucket:
+      allowImpersonation: true
+    read:workspace:bitbucket: {}
+    read:user:bitbucket: {}
+    storage:app: {}
   content:
     styles:
       - unsafe-inline

@@ -25,7 +25,6 @@ export type drill_deps = {
   readonly now: () => string;
   readonly rand: () => number;
   readonly hash_id: (account_id: string) => Promise<string>;
-  readonly enqueue: (job: { batch_id: string; account_id: string }) => Promise<void>;
 };
 
 const README = `# Decoy drill room
@@ -128,7 +127,6 @@ export const start_sitting = async (d: drill_deps, ws: string, account_id: strin
   };
   await d.store.set(keys.batch(token), record);
   await update<string[]>(d.store, keys.reviewer_batches(ws, reviewer), (old) => [...(old ?? []), token]);
-  await d.enqueue({ batch_id: token, account_id });
   return record;
 };
 
@@ -179,23 +177,40 @@ const load_tray = async (d: drill_deps, repo: repo_record, b: batch_record, tray
   return pr.id;
 };
 
-/** Queue job. Every step updates progress so the drill room can show it. */
-export const load_batch = async (d: drill_deps, batch_id: string, account_id: string): Promise<void> => {
+/**
+ * One step of loading, small enough for one resolver call: step 1 sets up the repo, steps 2-4 put up trays A, B, C.
+ * The drill room calls this until the batch is ready, so a closed tab simply resumes next time. A step that is
+ * already running (claimed in the last 40 seconds) is not started twice.
+ */
+export const load_step = async (d: drill_deps, batch_id: string, account_id: string): Promise<batch_record | undefined> => {
   const b0 = await d.store.get<batch_record>(keys.batch(batch_id));
-  if (!b0 || b0.status !== 'loading') return;
+  if (!b0 || b0.status !== 'loading') return b0;
+  if (b0.claimed_at && Date.parse(d.now()) - Date.parse(b0.claimed_at) < 40_000) return b0;
+  const b = await step(d, batch_id, { claimed_at: d.now() });
   try {
-    const repo = await ensure_repo(d, b0.workspace);
-    let b = await step(d, batch_id, { repo_uuid: repo.uuid, repo_slug: repo.slug, progress: 1 });
+    if (b.progress < 2) {
+      const repo = await ensure_repo(d, b.workspace);
+      const uuid = await d.bb.user_uuid(account_id);
+      return await step(d, batch_id, { repo_uuid: repo.uuid, repo_slug: repo.slug, reviewer_uuid: uuid ?? '', progress: 2, claimed_at: '' });
+    }
+    const repo = (await d.store.get<repo_record>(keys.repo(b.workspace))) as repo_record;
     const main = await d.bb.branch_head(b.workspace, repo.slug, 'main');
     if (!main) throw new Error('the drill repo has no main branch');
-    const uuid = await d.bb.user_uuid(account_id);
-    b = await step(d, batch_id, { progress: 2 });
-    for (const [i, tray] of TRAY_LETTERS.entries()) {
-      const pr_id = await load_tray(d, repo, b, tray, main, uuid ? [uuid] : []);
-      b = await step(d, batch_id, { prs: { ...b.prs, [tray]: pr_id }, progress: 2 + 3 * (i + 1) });
-    }
-    await step(d, batch_id, { status: 'ready', progress: LOAD_STEPS });
+    const tray = TRAY_LETTERS.find((t) => !b.prs[t]);
+    if (!tray) return await step(d, batch_id, { status: 'ready', progress: LOAD_STEPS, claimed_at: '' });
+    const pr_id = await load_tray(d, repo, b, tray, main, b.reviewer_uuid ? [b.reviewer_uuid] : []);
+    const prs = { ...b.prs, [tray]: pr_id };
+    const done = TRAY_LETTERS.every((t) => prs[t]);
+    return await step(d, batch_id, { prs, progress: done ? LOAD_STEPS : b.progress + 3, status: done ? 'ready' : 'loading', claimed_at: '' });
   } catch (e) {
-    await step(d, batch_id, { status: 'failed', error: e instanceof Error ? e.message : String(e) });
+    return step(d, batch_id, { status: 'failed', error: e instanceof Error ? e.message : String(e), claimed_at: '' });
+  }
+};
+
+/** Run every remaining step (tests and the harness). */
+export const load_batch = async (d: drill_deps, batch_id: string, account_id: string): Promise<void> => {
+  for (let i = 0; i < 6; i++) {
+    const b = await load_step(d, batch_id, account_id);
+    if (!b || b.status !== 'loading') return;
   }
 };

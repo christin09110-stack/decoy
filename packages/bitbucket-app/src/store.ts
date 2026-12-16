@@ -25,6 +25,8 @@ export type batch_record = {
   readonly progress: number; // steps done, of LOAD_STEPS
   readonly prs: Partial<Record<tray_letter, number>>;
   readonly error?: string;
+  readonly claimed_at?: string;
+  readonly reviewer_uuid?: string;
   readonly created_at: string;
   readonly revealed_at?: string;
   readonly decisions?: Partial<Record<tray_letter, decision>>;
@@ -37,15 +39,18 @@ export type team_record = {
   readonly sittings: readonly sitting[];
 };
 
+/** KVS keys allow letters, digits and :._-# only, so Bitbucket's {uuid} braces are dropped. */
+export const safe = (s: string): string => s.replace(/[^a-zA-Z0-9:._#-]/g, '');
+
 export const keys = {
   salt: () => 'salt',
-  repo: (ws: string) => `repo:${ws}`,
-  batch: (id: string) => `batch:${id}`,
-  pr: (repo_uuid: string, pr_id: number) => `pr:${repo_uuid}:${pr_id}`,
-  reviewer_batches: (ws: string, reviewer: string) => `reviewer:${ws}:${reviewer}`,
-  team: (ws: string) => `team:${ws}`,
+  repo: (ws: string) => `repo:${safe(ws)}`,
+  batch: (id: string) => `batch:${safe(id)}`,
+  pr: (repo_uuid: string, pr_id: number) => `pr:${safe(repo_uuid)}:${pr_id}`,
+  reviewer_batches: (ws: string, reviewer: string) => `reviewer:${safe(ws)}:${safe(reviewer)}`,
+  team: (ws: string) => `team:${safe(ws)}`,
   sync: () => 'jira-sync',
-  last_dealt: (ws: string, reviewer: string) => `dealt:${ws}:${reviewer}`,
+  last_dealt: (ws: string, reviewer: string) => `dealt:${safe(ws)}:${safe(reviewer)}`,
 } as const;
 
 export const LOAD_STEPS = 11;
