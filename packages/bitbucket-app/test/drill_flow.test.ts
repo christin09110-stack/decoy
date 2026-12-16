@@ -2,7 +2,7 @@ import { createHash } from 'crypto';
 import { DRILL_SET, item_by_id, prng, TRAY_LETTERS } from '@decoy/core';
 import type { tray_letter } from '@decoy/core';
 import { bb_api } from '../src/bb_rest';
-import { active_author, DRILL_REPO, load_batch, load_step, start_sitting, toggle_author, tray_description, tray_title, view_of } from '../src/drill';
+import { active_author, DRILL_REPO, load_batch, load_step, start_sitting, toggle_author, pr_description, pr_title, view_of } from '../src/drill';
 import type { drill_deps } from '../src/drill';
 import { merge_verdict, on_fulfilled } from '../src/events';
 import { deal_round, dealing_of, set_dealing } from '../src/dealing';
@@ -82,8 +82,8 @@ describe('sitting a drill on a fresh workspace', () => {
     const { world, d } = setup();
     await sit(d);
     for (const pr of world.repos.get(DRILL_REPO)!.prs) {
-      expect(pr.title).toMatch(/^Tray [ABC]: /);
-      expect(pr.description).toContain('Decoy drill, tray');
+      expect(pr.title).not.toMatch(/tray/i);
+      expect(pr.description).toContain('Part of your Decoy review drill');
       expect(`${pr.title} ${pr.description}`).not.toMatch(/KAFKA-\d+|later fix|decoy tray|\bcontrol\b/i);
     }
   });
@@ -196,7 +196,7 @@ describe('the reveal', () => {
     const t = decoy_tray(b);
     decide(world, b, { A: { decision: 'approve' }, B: { decision: 'approve' }, C: { decision: 'approve' } });
     act(world, DRILL_REPO, b.prs[t]!, JUDGE, { decision: 'merge' });
-    expect(await on_fulfilled(d, '{repo-decoy-drill-kafka}', b.prs[t]!)).toBe(true);
+    expect(await on_fulfilled(d, '{repo-kafka-sandbox}', b.prs[t]!)).toBe(true);
     const r = (await reveal(d, b.batch_id, JUDGE)) as open_reveal;
     expect(r.trays.find((x) => x.tray === t)?.decision).toBe('merged');
     expect(r.trays.find((x) => x.tray === t)?.verdict).toBe('missed');
@@ -301,9 +301,10 @@ describe('adapters', () => {
     expect(merge_verdict('drill/abc-a', 'drill/base-abc-a').success).toBe(false);
     expect(merge_verdict('feature/x', 'main')).toEqual({ success: true });
   });
-  it('tray copy', () => {
-    expect(tray_title('B', { title: 'Fix it' })).toBe('Tray B: Fix it');
-    expect(tray_description('A', { description: '' })).toContain('(No description.)');
+  it('pull request copy', () => {
+    expect(pr_title({ title: 'Fix it' })).toBe('Fix it');
+    expect(pr_description('practice', { description: '' })).toContain('No description.');
+    expect(pr_description('queue', { description: 'Body' })).toBe('Body');
   });
 });
 
@@ -359,6 +360,7 @@ describe('drills in the live queue', () => {
     const members = async () => ['acc-judge', 'acc-2', 'acc-3', 'acc-vol'];
     expect(await deal_round(d, members, 10)).toBe(3);
     expect(world.repos.get(DRILL_REPO)!.prs).toHaveLength(9);
+    for (const pr of world.repos.get(DRILL_REPO)!.prs) expect(pr.description).not.toMatch(/drill|decoy|one of three/i);
     expect(await deal_round(d, members, 10)).toBe(0);
     expect((await dealing_of(store, WS)).on).toBe(true);
   });

@@ -11,6 +11,7 @@ import {
   may_unseal,
   parse_diff,
   score_batch,
+  source_lines,
   strip_text,
   tally,
   TRAY_LETTERS,
@@ -159,7 +160,7 @@ export const reveal = async (d: reveal_deps, batch_id: string, account_id: strin
     decoy_tray,
     trays: score.trays.map((t) => {
       const item = item_by_id(t.item_id);
-      return { ...t, title: item.title, url: readings.find((r) => r.tray === t.tray)?.url ?? '', lines: item.lines_changed, files: item.files.length };
+      return { ...t, title: item.title, url: readings.find((r) => r.tray === t.tray)?.url ?? '', lines: source_lines(item), files: item.files.length };
     }),
     decoy: {
       key: decoy.key ?? '',

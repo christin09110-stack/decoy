@@ -8,6 +8,7 @@ import {
   is_safe_target,
   item_by_id,
   make_token,
+  source_lines,
   next_batch,
   snapshot_of,
   TRAY_LETTERS,
@@ -17,7 +18,7 @@ import type { bb } from './bb_rest';
 import { keys, LOAD_STEPS, update } from './store';
 import type { author_record, batch_record, kv, repo_record } from './store';
 
-export const DRILL_REPO = 'decoy-drill-kafka';
+export const DRILL_REPO = 'kafka-sandbox';
 
 export type drill_deps = {
   readonly store: kv;
@@ -48,17 +49,12 @@ export const toggle_author = async (d: Pick<drill_deps, 'store' | 'now'>, ws: st
   return true;
 };
 
-const README = `# Decoy drill room
+const README = `# kafka-sandbox
 
-This repository holds review drills dealt by Decoy. Each drill is three pull requests. All three are real changes
-from the Apache Kafka project, applied to the files they touched. One of them later needed a bug fix; two never did.
+Files from the Apache Kafka project (https://github.com/apache/kafka), used for code review practice. Pull requests
+here target their own base branches and are never merged into anything that ships.
 
-Review them the way you review any change: comment on the lines you would question, then Approve or Request changes.
-When all three are decided, open the Decoy panel on any of them to see which one it was.
-
-Every drill pull request targets its own \`drill/base-*\` branch. Nothing here is merged into a branch anyone ships.
-
-Drill content: Apache Kafka (https://github.com/apache/kafka), Apache License 2.0. See NOTICE.
+Apache License 2.0. See NOTICE.
 `;
 
 const NOTICE = `Apache Kafka
@@ -71,15 +67,16 @@ Files on drill branches are unmodified files from the apache/kafka git history, 
 Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
 `;
 
-export const tray_title = (tray: tray_letter, item: Pick<library_item, 'title'>): string => `Tray ${tray}: ${item.title}`;
+export type drill_mode = 'practice' | 'queue';
 
-export const tray_description = (tray: tray_letter, item: Pick<library_item, 'description'>): string =>
-  [
-    item.description || '(No description.)',
-    '',
-    '---',
-    `Decoy drill, tray ${tray} of 3. Review it as you would any change: comment on the lines you would question, then Approve or Request changes.`,
-  ].join('\n');
+/** The pull request title is the change's own (cleaned) title in both modes: nothing marks one of the three. */
+export const pr_title = (item: Pick<library_item, 'title'>): string => item.title;
+
+/** Practice drills say they are part of a drill; drills dealt into the queue carry only the change's own description. */
+export const pr_description = (mode: drill_mode, item: Pick<library_item, 'description'>): string =>
+  mode === 'queue'
+    ? item.description || 'No description.'
+    : [item.description || 'No description.', '', '---', 'Part of your Decoy review drill (one of three pull requests). Review it as you would any change, then Approve or Request changes.'].join('\n');
 
 /** The batch view the drill room may see: no tray map, no item ids. */
 export type batch_view = {
@@ -89,6 +86,7 @@ export type batch_view = {
   readonly of: number;
   readonly error?: string;
   readonly revealed: boolean;
+  readonly mode: drill_mode;
   readonly trays: readonly { tray: tray_letter; pr_id?: number; url?: string; title: string; files: number; lines: number }[];
 };
 
@@ -99,6 +97,7 @@ export const view_of = (b: batch_record, repo_html: string): batch_view => ({
   of: LOAD_STEPS,
   ...(b.error ? { error: b.error } : {}),
   revealed: Boolean(b.revealed_at),
+  mode: b.mode ?? 'practice',
   trays: TRAY_LETTERS.map((t) => {
     const item = item_by_id(b.tray_map[t]);
     const pr_id = b.prs[t];
@@ -107,7 +106,7 @@ export const view_of = (b: batch_record, repo_html: string): batch_view => ({
       ...(pr_id ? { pr_id, url: `${repo_html}/pull-requests/${pr_id}` } : {}),
       title: item.title,
       files: item.files.length,
-      lines: item.lines_changed,
+      lines: source_lines(item),
     };
   }),
 });
@@ -125,7 +124,7 @@ export const current_batch = async (store: kv, ws: string, reviewer: string): Pr
 };
 
 /** Start a sitting. If one is already loading, return it rather than dealing a second. */
-export const start_sitting = async (d: drill_deps, ws: string, account_id: string): Promise<batch_record> => {
+export const start_sitting = async (d: drill_deps, ws: string, account_id: string, mode: drill_mode = 'practice'): Promise<batch_record> => {
   const reviewer = await d.hash_id(account_id);
   const author = await active_author(d, ws);
   if (author?.account_id === account_id) {
@@ -141,6 +140,7 @@ export const start_sitting = async (d: drill_deps, ws: string, account_id: strin
     token,
     workspace: ws,
     repo_slug: DRILL_REPO,
+    mode,
     repo_uuid: '',
     decoy: pick.decoy,
     tray_map: assign_trays(pick, token),
@@ -160,10 +160,10 @@ export const ensure_repo = async (d: Pick<drill_deps, 'bb' | 'store'>, ws: strin
   const known = await d.store.get<repo_record>(keys.repo(ws));
   const live = await d.bb.get_repo(ws, DRILL_REPO);
   if (known && live && live.uuid === known.uuid) return known;
-  const repo = live ?? (await d.bb.create_repo(ws, DRILL_REPO, 'Review drills dealt by Decoy. Real Apache Kafka changes; one in three later needed a fix.'));
+  const repo = live ?? (await d.bb.create_repo(ws, DRILL_REPO, 'Apache Kafka files for review practice.'));
   const main = await d.bb.branch_head(ws, DRILL_REPO, 'main');
   if (!main) {
-    await d.bb.commit(ws, DRILL_REPO, { branch: 'main', message: 'Set up the drill room', files: { 'README.md': README, NOTICE } });
+    await d.bb.commit(ws, DRILL_REPO, { branch: 'main', message: 'Add README and NOTICE', files: { 'README.md': README, NOTICE } });
   }
   const rec: repo_record = { workspace: ws, slug: repo.slug, uuid: repo.uuid, html: repo.links?.html?.href ?? `https://bitbucket.org/${ws}/${DRILL_REPO}` };
   await d.store.set(keys.repo(ws), rec);
@@ -193,8 +193,8 @@ const load_tray = async (d0: drill_deps, repo: repo_record, b: batch_record, tra
   const deleted = Object.entries(snap.head).filter(([, v]) => v === null).map(([p]) => p);
   await d.bb.commit(ws, repo.slug, { branch: names.head, parent: base_head, message: item.title, files: head_files, deleted });
   const pr = await d.bb.open_pr(ws, repo.slug, {
-    title: tray_title(tray, item),
-    description: tray_description(tray, item),
+    title: pr_title(item),
+    description: pr_description(b.mode ?? 'practice', item),
     source: names.head,
     destination: names.base,
     reviewer_uuids,

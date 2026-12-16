@@ -28,6 +28,7 @@ export type batch_record = {
   readonly claimed_at?: string;
   readonly reviewer_uuid?: string;
   readonly created_at: string;
+  readonly mode?: 'practice' | 'queue';
   readonly revealed_at?: string;
   readonly decisions?: Partial<Record<tray_letter, decision>>;
 };

@@ -41,7 +41,7 @@ export const deal_round = async (d: drill_deps, members: member_lister, budget =
       if (account === author?.account_id) continue;
       const key = keys.last_dealt(ws, await d.hash_id(account));
       if (!may_deal_unasked(await d.store.get<string>(key), d.now())) continue;
-      const b = await start_sitting(d, ws, account);
+      const b = await start_sitting(d, ws, account, 'queue');
       await load_batch(d, b.batch_id, account);
       await d.store.set(key, d.now());
       dealt++;

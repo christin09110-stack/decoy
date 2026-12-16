@@ -156,7 +156,11 @@ export const harness = async (e: wt) => {
     if (op === 'counts') return reply(200, await tool_team_counts());
     if (op === 'explain') return reply(200, await tool_explain_bug(p));
     if (op === 'deal') return reply(200, await tool_deal_files(p));
-    if (op === 'load') return reply(200, await load_history(q('as') === 'app' ? jira('app') : jira({ user: q('account') }), q('account'), set_field));
+    if (op === 'load') {
+      const r = await load_history(q('as') === 'app' ? jira('app') : jira({ user: q('account') }), q('account'), set_field);
+      await store.set('history-loaded', { project: r.project, at: d.now() });
+      return reply(200, r);
+    }
     if (op === 'page') return reply(200, await page());
     if (op === 'reset-agents') {
       await store.set('agent-tally', []);
