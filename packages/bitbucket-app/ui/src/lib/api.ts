@@ -6,7 +6,7 @@ import type { card_view, team_view } from '../../../src/team';
 
 export type { open_reveal, reveal_result, sealed_reveal, batch_view, card_view, team_view };
 
-export type headline = { misses: number; of: number; text: string; source_url: string };
+export type headline = { misses: number; of: number; decoys: number; near: number; about: number; text: string };
 export type author_view = { active: boolean; is_you: boolean; until: string | null };
 export type room_data = { headline: headline; batch: batch_view | null; team: team_view; author?: author_view; dealing?: { on: boolean; changed_at: string } };
 export type panel_data =

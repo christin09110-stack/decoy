@@ -1,0 +1,11 @@
+{
+ "name": "nohint-drill5",
+ "items": [
+  "c16833",
+  "c16832",
+  "d16217"
+ ],
+ "prompt_chars": 29951,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/clients/consumer/internals/CommitRequestManager.java\",\"line\":1194,\"why\":\"Removing failAndRemoveExpiredFetchRequests() means unsent fetches that have already expired are no longer failed before the send loop. Any expired request that is sendable is still sent to the broker, and its future only times out after a response (or another failure) comes back. That wastes a request and delays the TimeoutException. Previously an expired request failed right away on poll.\"},{\"path\":\"clients/src/test/java/org/apache/kafka/clients/consumer/internals/CommitRequestManagerTest.java\",\"line\":1219,\"why\":\"This asserts that a request is still sent after defaultApiTimeoutMs has passed, so the test locks in the regression above. The test should instead check that the expired request is completed with TimeoutException and removed without being sent.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"path_note\":\"\",\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/clients/admin/KafkaAdminClient.java\",\"line\":2329,\"why\":\"KafkaFuture.whenComplete passes the unwrapped failure cause to the callback, not an ExecutionException. Calling exception.getCause() here usually gives null, so the topic futures are completed exceptionally with null (or this throws) and the real DescribeCluster error is lost. Pass `exception` directly.\"},{\"path\":\"clients/src/main/java/org/apache/kafka/clients/admin/KafkaAdminClient.java\",\"line\":2334,\"why\":\"Any exception thrown in this callback (for example from toMap or from building or enqueuing the call) is swallowed by whenComplete, and the topic futures then never complete. Catch it and complete all topicFutures exceptionally.\"}]}]}\n```\n",
+ "at": "2026-12-16T05:49:07.824Z"
+}

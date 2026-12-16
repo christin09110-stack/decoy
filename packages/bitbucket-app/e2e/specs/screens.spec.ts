@@ -107,6 +107,6 @@ test('workspace page with no team results offers a drill', async ({ page }) => {
   const team = new TeamPage(page);
   await team.open('room-empty', 'light', 1440);
   await expect(page.getByText('No team results yet')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Sit a 10-minute review drill' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sit a review drill' })).toBeVisible();
   await team.shoot('team-empty-1440-light');
 });

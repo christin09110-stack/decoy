@@ -110,7 +110,7 @@
       <div class="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div class="max-w-copy">
           <h1 class="text-2xl font-semibold">Would your review catch the bug?</h1>
-          <p class="mt-3 text-md text-subtle">Review three real pull requests from Apache Kafka. One of them later needed a bug fix.</p>
+          <p class="mt-3 text-md text-subtle">Review three short pull requests from Apache Kafka. One of them later needed a bug fix.</p>
           <div class="mt-5" aria-busy="true" aria-label="Loading"><div class="skeleton h-10 w-60"></div></div>
         </div>
         <Tiles />
@@ -127,12 +127,13 @@
           {:else}
             <h1 class="text-2xl font-semibold">Would your review catch the bug?</h1>
           {/if}
-          <p class="mt-3 text-md text-subtle">
-            Review three real pull requests from Apache Kafka. One of them later needed a bug fix. Kafka's own reviewers approved
-            {data.headline.misses} of {data.headline.of} changes like these without a comment near the bug.
+          <p class="mt-3 text-md text-subtle">Review three short pull requests from Apache Kafka. One of them later needed a bug fix.</p>
+          <p class="mt-3 text-md">
+            Kafka's own reviewers approved all <strong>{data.headline.decoys}</strong> of these bugs. They commented on the bug in
+            only <strong>{data.headline.about}</strong>.
           </p>
           <div class="mt-5">
-            <button class="btn-primary h-10 px-4 text-md" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : 'Sit a 10-minute review drill'}</button>
+            <button class="btn-primary h-10 px-4 text-md" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : 'Sit a review drill'}</button>
           </div>
           <p class="mt-3 text-subtle">Decoy creates a private <span class="font-mono text-sm">kafka-sandbox</span> repository with the three pull requests. Setting up takes about a minute.</p>
         </div>
@@ -163,7 +164,7 @@
       <h1 class="{workspace ? 'mt-10 text-xl' : 'text-2xl'} font-semibold">Review the three pull requests</h1>
       <p class="mt-2 text-md text-subtle">
         Review each one as you normally would: comment on anything you'd question, then approve or request changes. One of them
-        later needed a bug fix. About ten minutes.
+        later needed a bug fix.
       </p>
       <div class="mt-4"><PrList {batch} decisions={sealed?.decisions ?? {}} /></div>
       <div class="mt-4 flex flex-wrap items-center gap-3">

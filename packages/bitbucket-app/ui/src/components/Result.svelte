@@ -2,6 +2,7 @@
   import type { open_reveal } from '../lib/api';
   import { long_date, plural } from '../lib/format';
   import Icon from './Icon.svelte';
+  import Baseline from './Baseline.svelte';
   import LitDiff from './LitDiff.svelte';
 
   let { reveal, compact = false }: { reveal: open_reveal; compact?: boolean } = $props();
@@ -26,13 +27,15 @@
       <h2 id="result-h" class="{compact ? 'text-lg' : 'text-2xl'} font-semibold">{headline}</h2>
       <p class="mt-1 font-semibold text-subtle">{score}</p>
       <p class="mt-2 max-w-copy">
-        {#if pr_no}Pull request #{pr_no}{:else}{bug?.title}{/if} had the bug. Kafka shipped it on {long_date(d.merged_on)} and found it
-        <strong class="font-semibold">{plural(d.days_to_fix, 'day')} later</strong>.
+        {#if pr_no}Pull request #{pr_no}{:else}{bug?.title}{/if} had the bug.
         {#if verdict === 'caught'}Your comment sits on the code the fix changed.{:else if verdict === 'sensed'}You were suspicious, but none of your comments were within three lines of the lines that broke.{:else}Nothing you wrote was within three lines of the lines that broke.{/if}
       </p>
     </div>
   </div>
 
+  <Baseline {reveal} />
+
+  <h3 class="mt-6 font-semibold">Where the bug was</h3>
   <LitDiff files={d.lit} broken={d.broken} marks={d.your_lines} />
 
   <h3 class="mt-5 font-semibold">What went wrong</h3>

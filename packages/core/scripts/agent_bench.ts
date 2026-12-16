@@ -97,5 +97,5 @@ const summary = {
   rows,
 };
 writeFileSync(join(OUT, 'summary.json'), JSON.stringify(summary, null, 1));
-writeFileSync(join(__dirname, '..', 'library', 'agent_bench.json'), JSON.stringify({ agent: 'Claude Code', sittings: rows.length, hits: hits, false_alarms: fa, controls: rows.length * 2, runs: RUNS, drills: n_drills }, null, 1));
+writeFileSync(join(__dirname, '..', 'library', 'agent_bench.json'), JSON.stringify({ agent: 'Claude Code', sittings: rows.length, hits: hits, false_alarms: fa, controls: rows.length * 2, runs: RUNS, drills: n_drills, per_decoy: Object.fromEntries([...new Set(rows.map((r) => r.decoy))].sort().map((k) => [k, { caught: rows.filter((r) => r.decoy === k && r.hit).length, runs: rows.filter((r) => r.decoy === k).length }])) }, null, 1));
 console.log(JSON.stringify({ ...summary, rows: undefined }, null, 1));

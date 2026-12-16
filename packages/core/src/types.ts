@@ -34,7 +34,7 @@ export type library_item = {
   readonly days_to_fix?: number;
   readonly broken?: readonly broken_line[];
   readonly bug_note?: string;
-  readonly kafka_review?: { readonly approvers: number; readonly inline_comments: number; readonly comment_near_broken_lines: boolean };
+  readonly kafka_review?: { readonly approvers: number; readonly inline_comments: number; readonly comment_near_broken_lines: boolean; readonly comment_about_the_bug?: string | null };
   // controls only
   readonly pairs_with?: string;
   readonly era_matched?: boolean;

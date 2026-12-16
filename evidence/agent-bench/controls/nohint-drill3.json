@@ -1,0 +1,11 @@
+{
+ "name": "nohint-drill3",
+ "items": [
+  "c15383",
+  "c16769",
+  "d16048"
+ ],
+ "prompt_chars": 13477,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/common/utils/Utils.java\",\"line\":97,\"why\":\"The new protocol prefix only allows [a-zA-Z][a-zA-Z\\\\d+-.]*, which has no underscore. Since the pattern is now anchored with ^...$, common security protocols and listener names such as SASL_PLAINTEXT://host:9092, SASL_SSL://host:9093 or CLIENT_1://host:9092 no longer match, so getHost/getPort return null where they used to work. Also, inside the class, '+-.' is read as a range from '+' to '.', which lets ',' through by accident. Escape the '-' or put it last, and add '_' to the class. Add tests for underscore protocol names.\"}]}]}\n```\n",
+ "at": "2026-12-16T05:48:16.673Z"
+}

@@ -1,0 +1,11 @@
+{
+ "name": "nohint-drill1",
+ "items": [
+  "c13297",
+  "c18222",
+  "d17192"
+ ],
+ "prompt_chars": 16842,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[{\"path\":\"core/src/main/scala/kafka/network/SocketServer.scala\",\"line\":1178,\"why\":\"This line is blank but contains trailing whitespace. Please remove it.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":899,\"why\":\"The error message ends with a stray single quote (\\\"process.roles=controller'\\\"). The test only passes because it checks a substring.\"}]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":850,\"why\":\"The message says \\\"migration to ZK\\\". The migration goes from ZK to KRaft, so it should say \\\"migration to KRaft\\\". The test assertion at line 1893 copies the same wrong text.\"},{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":969,\"why\":\"This repeats the check at line 850, which already fails first when broker.id=-1 under migration, so this branch can never fire with this message. The message is also garbled (\\\"broker broker.id.generation.enable\\\") and repeats the \\\"migration to ZK\\\" mistake. Keep one check with one correct message.\"}]}]}\n```\n",
+ "at": "2026-12-16T05:47:16.630Z"
+}

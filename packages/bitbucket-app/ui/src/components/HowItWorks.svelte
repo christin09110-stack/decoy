@@ -3,7 +3,7 @@
   <ul class="mt-3 max-w-copy list-disc space-y-2 pl-5 text-subtle">
     <li>Each drill is three real changes from Apache Kafka's history. One of them later needed a bug fix; the other two never did. You're not told which.</li>
     <li>You catch it if you leave a comment within three lines of the code the fix changed. Asking for changes on a clean pull request counts as a false alarm.</li>
-    <li>Why bother: Kafka's reviewers approved 21 of 39 small changes that later needed a fix without a comment near the bug.</li>
+    <li>Why bother: across 39 small Kafka changes that later needed a fix, reviewers approved 21 without a comment within three lines of the bug. Of the 18 that did get a comment there, only 4 comments were about the defect.</li>
     <li>Only you see your results. Your team sees totals, and only once three people have finished a drill. Comment text is never stored.</li>
     <li>Drill pull requests live in a separate <code class="font-mono text-sm">kafka-sandbox</code> repository and never merge into anything that ships.</li>
   </ul>

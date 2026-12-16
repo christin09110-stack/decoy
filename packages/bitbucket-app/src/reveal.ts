@@ -2,6 +2,7 @@
 // and (once) record the sitting. The tray map leaves the server only when all three trays are decided.
 
 import {
+  AGENT_BENCH,
   bug_position,
   decision_of,
   file_order,
@@ -91,7 +92,8 @@ export type open_reveal = {
     readonly lit: readonly parsed_file[];
     readonly fix_diff: readonly parsed_file[];
     readonly your_lines: readonly comment_position[];
-    readonly kafka_review: { approvers: number; inline_comments: number; comment_near_broken_lines: boolean };
+    readonly kafka_review: { approvers: number; inline_comments: number; comment_near_broken_lines: boolean; comment_about_the_bug?: string | null };
+    readonly agent: { caught: number; runs: number } | null;
   };
   readonly position: { index: number; of: number; third: string; your_files: readonly number[] };
   readonly you: ReturnType<typeof gauges> & { sittings: number };
@@ -178,6 +180,7 @@ export const reveal = async (d: reveal_deps, batch_id: string, account_id: strin
       fix_diff: parse_diff(fix.diff),
       your_lines: decoy_reading.comments.filter((c) => broken_paths.has(c.path)),
       kafka_review: decoy.kafka_review ?? { approvers: 0, inline_comments: 0, comment_near_broken_lines: false },
+      agent: AGENT_BENCH.per_decoy[decoy.key ?? ''] ?? null,
     },
     position: { ...pos, your_files: score.trays.find((t) => t.tray === decoy_tray)?.commented_files ?? [] },
     you: { ...gauges(tally(mine)), sittings: mine.length },

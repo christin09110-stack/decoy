@@ -644,6 +644,10 @@
      "comment_about_the_bug": "Yes",
      "comment_near_broken_lines": true,
      "inline_comments": 5
+    },
+    "agent": {
+     "caught": 3,
+     "runs": 3
     }
    },
    "position": {

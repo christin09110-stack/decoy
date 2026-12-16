@@ -56,4 +56,23 @@ export const slipped_text = (r: kafka_history_row): string =>
 import agent_bench_json from '../library/agent_bench.json';
 
 /** Claude Code's sittings of the whole library (evidence/agent-bench), shown next to people's counts. */
-export const AGENT_BENCH = agent_bench_json as { agent: string; sittings: number; hits: number; false_alarms: number; controls: number; runs: number; drills: number };
+export const AGENT_BENCH = agent_bench_json as {
+  agent: string;
+  sittings: number;
+  hits: number;
+  false_alarms: number;
+  controls: number;
+  runs: number;
+  drills: number;
+  per_decoy: Record<string, { caught: number; runs: number }>;
+};
+
+/** Across the decoys: on how many did Kafka's reviewers comment near the bug, and on how many about it. */
+export const kafka_baseline = (items: readonly { kind: string; kafka_review?: { comment_near_broken_lines: boolean; comment_about_the_bug?: string | null } }[]) => {
+  const decoys = items.filter((i) => i.kind === 'decoy');
+  return {
+    decoys: decoys.length,
+    near: decoys.filter((d) => d.kafka_review?.comment_near_broken_lines).length,
+    about: decoys.filter((d) => d.kafka_review?.comment_about_the_bug === 'Yes').length,
+  };
+};

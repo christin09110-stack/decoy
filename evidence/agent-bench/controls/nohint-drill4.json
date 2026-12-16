@@ -1,0 +1,11 @@
+{
+ "name": "nohint-drill4",
+ "items": [
+  "d13592",
+  "c12935",
+  "c14216"
+ ],
+ "prompt_chars": 38343,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamImplJoin.java\",\"line\":63,\"why\":\"The topology's processor suppliers are shared by all StreamThreads, so one TimeTrackerSupplier is used by tasks on different threads. Those threads call get() (computeIfAbsent) and remove() at the same time. A plain HashMap is not safe for that, which can corrupt the map or hand back a wrong or missing tracker. Use a ConcurrentHashMap.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"tests/setup.py\",\"line\":54,\"why\":\"This change has nothing to do with the RocksDB upgrade and makes things worse. It pins requests back from 2.31.0 to 2.24.0, which brings back known CVEs such as CVE-2023-32681, the Proxy-Authorization header leak. It also changes the ducktape constraint from <0.9 to an exact ==0.8.14 pin. A PR meant to fix a CVE should not add others. Please revert this file.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/state/internals/RocksDBGenericOptionsToDbOptionsColumnFamilyOptionsAdapter.java\",\"line\":1732,\"why\":\"Trailing whitespace on a blank line, which is likely to fail checkstyle. Please remove it.\"}]}]}\n```\n",
+ "at": "2026-12-16T05:48:42.096Z"
+}

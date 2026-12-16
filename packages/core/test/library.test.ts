@@ -76,3 +76,18 @@ describe('controls', () => {
     expect(days_between(c.date, d.date) <= ERA_DAYS + 1).toBe(Boolean(c.era_matched));
   });
 });
+
+import { AGENT_BENCH, kafka_baseline } from '../src/library';
+
+describe('human and agent baselines', () => {
+  it("Kafka's reviewers approved all 11 decoys, commented near the bug on 5 and about it on 3", () => {
+    expect(kafka_baseline(DRILL_SET.items)).toEqual({ decoys: 11, near: 5, about: 3 });
+  });
+  it('the benchmark has a per-decoy record for every playable drill', () => {
+    for (const b of DRILL_SET.batches) {
+      const key = item_by_id(b.decoy).key as string;
+      expect(AGENT_BENCH.per_decoy[key]?.runs).toBe(3);
+    }
+    expect(Object.values(AGENT_BENCH.per_decoy).reduce((n, v) => n + v.caught, 0)).toBe(AGENT_BENCH.hits);
+  });
+});

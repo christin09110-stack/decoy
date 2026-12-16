@@ -55,6 +55,17 @@ def clean_body(body):
     return text[:1200]
 
 
+def clean_pr_body(body):
+    """A GitHub PR body as a description: drop the committer checklist, review pings and links to other PRs."""
+    body = re.split(r"#+\s*Committer Checklist", body or "")[0]
+    body = re.sub(r"(?im)^\s*(call for review|cc|ping)\b.*$", "", body)
+    body = re.sub(r"@\w[\w-]*", "", body)
+    body = re.sub(r"\[[^\]]*\]\(https?://github\.com/apache/kafka/pull/\d+[^)]*\)", "an earlier pull request", body)
+    body = re.sub(r"https?://github\.com/apache/kafka/pull/\d+(#\S*)?", "an earlier pull request", body)
+    body = re.sub(r"(?im)^\s*follow up to an earlier pull request\s*$", "", body)
+    return clean_body(body.replace("\r\n", "\n"))
+
+
 def files_of(sha):
     out = git("show", "--name-status", "--no-renames", "--format=", sha)
     files = []
@@ -132,9 +143,12 @@ def main():
         r = json.loads(ln)
         anchors[r["pr"]] = r
     notes = json.load(open(os.path.join(LIB, "reveal_notes.json")))
+    pr_bodies = json.load(open(os.path.join(ROOT, "data-pipeline", "kafka_reviews", "pr_bodies.json")))
     snapshots, items, batches = {}, [], []
     for d in sorted(decoys, key=lambda x: x["B_date"]):
         rec = build_item("decoy", d["B"], d, snapshots)
+        if not rec["description"]:
+            rec["description"] = clean_pr_body(pr_bodies.get(str(d["pr"]), ""))
         broken_paths = sorted({b["path"] for b in d["broken"]})
         fsubj = git("log", "-1", "--format=%s", d["F"]).strip()
         fpr = re.search(r"\(#(\d+)\)\s*$", fsubj)
@@ -163,6 +177,8 @@ def main():
         mine = [c for c in controls if c["pairs_with_decoy_sha"] == d["B"]]
         for c in mine:
             crec = build_item("control", c["sha"], c, snapshots)
+            if not crec["description"]:
+                crec["description"] = clean_pr_body(pr_bodies.get(str(c["pr"]), ""))
             crec.update({"pairs_with": rec["item_id"], "era_matched": c["era_matched"]})
             items.append(crec)
         if len(mine) >= 2:

@@ -1,0 +1,11 @@
+{
+ "name": "nohint-drill6",
+ "items": [
+  "d11151",
+  "c10502",
+  "c11370"
+ ],
+ "prompt_chars": 12186,
+ "answer": "{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n",
+ "at": "2026-12-16T05:49:22.520Z"
+}
