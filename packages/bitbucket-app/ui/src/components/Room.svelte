@@ -7,6 +7,9 @@
   import Result from './Result.svelte';
   import SectionMessage from './SectionMessage.svelte';
   import Settings from './Settings.svelte';
+  import TeamTotals from './TeamTotals.svelte';
+
+  let { workspace = false }: { workspace?: boolean } = $props();
 
   let data = $state<room_data | null>(null);
   let error = $state<string | null>(null);
@@ -79,10 +82,10 @@
 <main class="mx-auto max-w-page px-4 pb-12 pt-6 sm:px-6">
   {#if !data && !error}
     <h1 class="text-xl font-semibold">Review drill</h1>
-    <div class="mt-4 space-y-3" aria-busy="true" aria-label="Loading">
-      <div class="skeleton h-5 w-2/3"></div>
-      <div class="skeleton h-8 w-56"></div>
-    </div>
+    <p class="mt-2 max-w-copy text-md text-subtle">
+      Review three real pull requests from Apache Kafka. One of them later needed a bug fix. See whether you'd have caught it.
+    </p>
+    <div class="mt-5" aria-busy="true" aria-label="Loading"><div class="skeleton h-10 w-60"></div></div>
   {:else if data}
     {#if !batch || batch.status === 'failed'}
       <h1 class="text-xl font-semibold">Review drill</h1>
@@ -104,7 +107,7 @@
       <h1 class="text-xl font-semibold">Setting up your drill</h1>
       <div class="mt-4 max-w-copy" role="progressbar" aria-label="Setting up the drill" aria-valuemin="0" aria-valuemax={batch.of} aria-valuenow={batch.progress}>
         <div class="h-1.5 w-full overflow-hidden rounded-full bg-neutral"><div class="h-1.5 rounded-full bg-brand transition-[width] duration-500" style="width: {Math.round((100 * batch.progress) / batch.of)}%"></div></div>
-        <p class="mt-2 text-sm text-subtle">{step_text}</p>
+        <p class="mt-2 text-sm text-subtle">{step_text} This takes about a minute; the pull requests appear below as they're ready.</p>
       </div>
       <div class="mt-6"><PrList {batch} /></div>
     {:else if open}
@@ -122,8 +125,8 @@
       </div>
       <div class="mt-4"><PrList {batch} decisions={sealed?.decisions ?? null} /></div>
       <div class="mt-4 flex flex-wrap items-center gap-3">
-        <button class="btn-primary" onclick={check} disabled={checking}>{checking ? 'Checking…' : 'Show my result'}</button>
-        {#if sealed}<p class="text-sm text-subtle" aria-live="polite">{decided} of 3 reviewed. Approve or request changes on the rest to see your result.</p>{/if}
+        <button class="btn-primary" onclick={check} disabled={checking || (sealed !== null && decided < 3)}>{checking ? 'Checking…' : 'Show my result'}</button>
+        {#if sealed}<p class="text-sm text-subtle" aria-live="polite">{decided} of 3 reviewed. Approve or request changes on {3 - decided === 1 ? 'the last one' : `the other ${3 - decided}`} and your result appears here.</p>{/if}
       </div>
     {/if}
 
@@ -131,6 +134,7 @@
       <div class="mt-4 max-w-copy"><SectionMessage appearance="error" title="Something went wrong"><p>{error}</p></SectionMessage></div>
     {/if}
 
+    {#if workspace && data.team}<TeamTotals team={data.team} />{/if}
     {#if data.dealing && data.author && !loading}<Settings dealing={data.dealing} author={data.author} onchange={(r) => (data = r)} />{/if}
     <HowItWorks />
   {:else}

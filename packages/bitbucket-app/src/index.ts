@@ -45,9 +45,11 @@ const send_as_app: send_fn = async (method, path, body, content_type) => {
 
 const bb = bb_api(send_as_app);
 
+let salt_cache: string | null = null;
 const salt = async (): Promise<string> => {
+  if (salt_cache) return salt_cache;
   const known = await store.get<string>(keys.salt());
-  if (known) return known;
+  if (known) return (salt_cache = known);
   const fresh = randomBytes(16).toString('hex');
   await store.set(keys.salt(), fresh);
   return fresh;
@@ -108,19 +110,23 @@ const caller = (c: ctx): string => {
 };
 
 const room = async (c: ctx) => {
-  console.log(JSON.stringify({ at: 'room', context_keys: Object.keys(c), extension: c.extension, workspaceId: c.workspaceId }));
   const ws = workspace_of(c);
   const me = caller(c);
   const reviewer = await hash_id(me);
-  const repo = await store.get<repo_record>(keys.repo(ws));
-  const b = await current_batch(store, ws, reviewer);
-  const author = await active_author(deps, ws);
+  // Independent reads, in parallel: the first paint waits on the slowest one, not the sum.
+  const [repo, b, author, dealing, team] = await Promise.all([
+    store.get<repo_record>(keys.repo(ws)),
+    current_batch(store, ws, reviewer),
+    active_author(deps, ws),
+    dealing_of(store, ws),
+    team_view(store, ws, reviewer),
+  ]);
   return {
-    dealing: await dealing_of(store, ws),
+    dealing,
     author: { active: Boolean(author), is_you: author?.account_id === me, until: author ? new Date(Date.parse(author.since) + 14 * 86_400_000).toISOString().slice(0, 10) : null },
     headline: HEADLINE,
     batch: b ? view_of(b, repo?.html ?? '') : null,
-    team: await team_view(store, ws, reviewer),
+    team,
   };
 };
 
@@ -176,7 +182,6 @@ resolver.define('panel', async ({ context }) => {
 
 resolver.define('card', async ({ context }) => {
   const c = context as ctx;
-  console.log(JSON.stringify({ at: 'card', extension: c.extension }));
   const repo_uuid = c.extension?.repository?.uuid ?? '';
   return card_view(store, bb, workspace_of(c), repo_uuid, repo_uuid, pr_id_of(c), caller(c));
 });
