@@ -40,14 +40,7 @@ modules:
     - key: decoy-daily-deal
       function: daily-deal
       interval: day
-  webtrigger:
-    - key: decoy-harness
-      function: harness
-      response:
-        type: dynamic
   function:
-    - key: harness
-      handler: index.harness
     - key: daily-deal
       handler: index.daily_deal
       timeoutSeconds: 600

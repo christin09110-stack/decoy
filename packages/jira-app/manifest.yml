@@ -160,11 +160,6 @@ modules:
           type: string
           required: true
           description: A KAFKA issue key, for example KAFKA-16946.
-  webtrigger:
-    - key: decoy-jira-harness
-      function: harness
-      response:
-        type: dynamic
   function:
     - key: resolver
       handler: index.handler
@@ -182,8 +177,6 @@ modules:
       handler: index.tool_deal_files
     - key: fn-explain-bug
       handler: index.tool_explain_bug
-    - key: harness
-      handler: index.harness
 resources:
   - key: console
     path: ui/dist
