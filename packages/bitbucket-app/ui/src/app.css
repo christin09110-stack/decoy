@@ -4,7 +4,10 @@
 
 /* Fallbacks for the Atlassian tokens, used only when the host hasn't injected its own (local screenshots).
    :where() keeps specificity at zero so Bitbucket's and Jira's theme always wins. Values are Atlassian's. */
+/* Font stacks are written out in full so a missing token never falls back to the browser's serif. */
 :where(:root) {
+  --ds-font-family-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif;
+  --ds-font-family-code: ui-monospace, Menlo, "Segoe UI Mono", "Ubuntu Mono", monospace;
   --ds-surface: #ffffff; --ds-surface-sunken: #f7f8f9; --ds-surface-raised: #ffffff;
   --ds-text: #172b4d; --ds-text-subtle: #44546f; --ds-text-subtlest: #626f86; --ds-text-inverse: #ffffff;
   --ds-border: #091e4224; --ds-link: #0c66e4; --ds-border-focused: #388bff;

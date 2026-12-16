@@ -51,7 +51,7 @@ const MCP_URL = 'https://mcp.atlassian.com/forge/63ecb295-43fe-45b1-abea-a200516
 const page = async () => ({
   history: KAFKA_HISTORY.map((r) => ({ ...r, field: slipped_text(r) })),
   agents: await agent_counts(store),
-  loaded: (await store.get<{ project: string; at: string }>('history-loaded')) ?? null,
+  loaded: (await store.get<{ project: string; at: string; site?: string }>('history-loaded')) ?? null,
   mcp_url: MCP_URL,
   bench: AGENT_BENCH,
   drills: DRILL_SET.batches.length,

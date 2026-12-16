@@ -22,6 +22,14 @@ export const theme = async () => {
     const { view } = await import('@forge/bridge');
     await view.theme.enable();
   } catch {
-    /* CSS falls back to prefers-color-scheme */
+    /* falls back to the light tokens */
   }
+};
+
+/** Open a Jira path (for example the issue search) in the main window. */
+export const open_in_jira = async (path: string, e?: MouseEvent) => {
+  if (fixture) return;
+  e?.preventDefault();
+  const { router } = await import('@forge/bridge');
+  await router.navigate(path);
 };

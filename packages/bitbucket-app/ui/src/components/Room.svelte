@@ -92,6 +92,7 @@
       <div class="mt-5">
         <button class="btn-primary h-10 px-4 text-md" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : 'Sit a 10-minute review drill'}</button>
       </div>
+      <p class="mt-3 max-w-copy text-sm text-subtlest">In Kafka's own reviews, {data.headline.misses} of {data.headline.of} small changes that later needed a fix were approved with no comment near the bug.</p>
       {#if batch?.status === 'failed'}
         <div class="mt-4 max-w-copy">
           <SectionMessage appearance="error" title="The last drill didn't finish setting up">

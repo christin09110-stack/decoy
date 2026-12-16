@@ -42,8 +42,8 @@ export default {
       'removed-bg': ds('background-accent-red-subtlest'),
     },
     fontFamily: {
-      sans: [ds('font-family-body'), 'ui-sans-serif', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Ubuntu', '"Helvetica Neue"', 'sans-serif'],
-      mono: [ds('font-family-code'), 'ui-monospace', 'Menlo', '"Segoe UI Mono"', '"Ubuntu Mono"', 'monospace'],
+      sans: [ds('font-family-body')],
+      mono: [ds('font-family-code')],
     },
     // Atlassian type scale (body 14/20).
     fontSize: {
