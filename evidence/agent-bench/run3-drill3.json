@@ -1,0 +1,8 @@
+{
+ "run": 3,
+ "drill": 3,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 13611,
+ "answer": "{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/common/utils/Utils.java\",\"line\":97,\"why\":\"The new protocol prefix `[a-zA-Z][a-zA-Z\\\\d+-.]*://` does not allow underscores. Kafka listener names often contain them, such as PLAINTEXT_HOST://host:9092 or INTERNAL_SSL://host:9093. Because the pattern is now anchored with ^, those valid addresses no longer match, so getHost and getPort return null. Before this change, the leading `.*?` accepted any prefix. Also, inside the character class, `+-.` is read as a range from '+' to '.', so it matches ',' as well. Escape the '-' or put it last. Add '_' to the allowed scheme characters, and add tests for listener names that contain underscores.\"}]}]}\n",
+ "at": "2026-12-16T01:07:05.421Z"
+}

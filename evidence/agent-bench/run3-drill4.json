@@ -1,0 +1,8 @@
+{
+ "run": 3,
+ "drill": 4,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 38477,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamImplJoin.java\",\"line\":63,\"why\":\"One TimeTrackerSupplier is built per topology and shared by every task's processors. Tasks run on several StreamThreads, which call get() (computeIfAbsent) and remove() at the same time during init and close. A plain HashMap is not thread-safe under that, so the map can be corrupted, the trackers for different tasks can get mixed up, and get() can return a wrong or lost tracker. Use a ConcurrentHashMap.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamKStreamJoin.java\",\"line\":271,\"why\":\"close() on either the left or the right processor removes the task's tracker, and the other processor closes afterwards. Whether this is safe depends on close and re-init ordering, for example when a task is recycled or revived. If one side re-initializes before the other closes, the second remove() drops the new tracker, and the two sides no longer share stream time.\"}]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[{\"path\":\"tests/setup.py\",\"line\":54,\"why\":\"This change has nothing to do with the RocksDB upgrade. It downgrades requests from 2.31.0 to 2.24.0, which undoes a security bump, and it pins ducktape back to 0.8.14. It looks like an accidental rebase or merge artifact. Please drop it from this PR.\"}]}]}\n```\n",
+ "at": "2026-12-16T01:07:25.183Z"
+}
