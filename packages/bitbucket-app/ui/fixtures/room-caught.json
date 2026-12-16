@@ -21,6 +21,7 @@
    "progress": 11,
    "of": 11,
    "revealed": true,
+   "mode": "practice",
    "trays": [
     {
      "tray": "A",
@@ -28,7 +29,7 @@
      "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/1",
      "title": "Validate controller.listener.names is not in inter.broker.listener.name for kcontrollers",
      "files": 4,
-     "lines": 32
+     "lines": 7
     },
     {
      "tray": "B",
@@ -36,7 +37,7 @@
      "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/2",
      "title": "Enforce that broker.id.generation.enable is not used when migrating to KRaft",
      "files": 4,
-     "lines": 20
+     "lines": 8
     },
     {
      "tray": "C",
@@ -44,7 +45,7 @@
      "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/3",
      "title": "Update request metrics after callback",
      "files": 3,
-     "lines": 42
+     "lines": 7
     }
    ]
   },
@@ -107,8 +108,8 @@
     "near_lines": [],
     "commented_files": [],
     "title": "Validate controller.listener.names is not in inter.broker.listener.name for kcontrollers",
-    "url": "https://bitbucket.org/ws/decoy-drill-kafka/pull-requests/1",
-    "lines": 32,
+    "url": "https://bitbucket.org/ws/kafka-sandbox/pull-requests/1",
+    "lines": 7,
     "files": 4
    },
    {
@@ -124,8 +125,8 @@
      1
     ],
     "title": "Enforce that broker.id.generation.enable is not used when migrating to KRaft",
-    "url": "https://bitbucket.org/ws/decoy-drill-kafka/pull-requests/2",
-    "lines": 20,
+    "url": "https://bitbucket.org/ws/kafka-sandbox/pull-requests/2",
+    "lines": 8,
     "files": 4
    },
    {
@@ -137,8 +138,8 @@
     "near_lines": [],
     "commented_files": [],
     "title": "Update request metrics after callback",
-    "url": "https://bitbucket.org/ws/decoy-drill-kafka/pull-requests/3",
-    "lines": 42,
+    "url": "https://bitbucket.org/ws/kafka-sandbox/pull-requests/3",
+    "lines": 7,
     "files": 3
    }
   ],
@@ -166,6 +167,336 @@
     }
    ],
    "diff": [
+    {
+     "path": "core/src/main/scala/kafka/server/KafkaConfig.scala",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -846,6 +846,9 @@ class KafkaConfig private(doLog: Boolean, val props: util.Map[_, _])"
+      },
+      {
+       "kind": "context",
+       "old_no": 846,
+       "new_no": 846,
+       "text": "        throw new ConfigException(s\"Missing required configuration `${ZkConfigs.ZK_CONNECT_CONFIG}` which has no default value.\")"
+      },
+      {
+       "kind": "context",
+       "old_no": 847,
+       "new_no": 847,
+       "text": "      }"
+      },
+      {
+       "kind": "context",
+       "old_no": 848,
+       "new_no": 848,
+       "text": "      if (brokerIdGenerationEnable) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 849,
+       "text": "        if (migrationEnabled) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 850,
+       "text": "          require(brokerId != -1, \"broker id generation is incompatible with migration to ZK. Please disable it before enabling migration\")"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 851,
+       "text": "        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 849,
+       "new_no": 852,
+       "text": "        require(brokerId >= -1 && brokerId <= maxReservedBrokerId, \"broker.id must be greater than or equal to -1 and not greater than reserved.broker.max.id\")"
+      },
+      {
+       "kind": "context",
+       "old_no": 850,
+       "new_no": 853,
+       "text": "      } else {"
+      },
+      {
+       "kind": "context",
+       "old_no": 851,
+       "new_no": 854,
+       "text": "        require(brokerId >= 0, \"broker.id must be greater than or equal to 0\")"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -963,6 +966,8 @@ class KafkaConfig private(doLog: Boolean, val props: util.Map[_, _])"
+      },
+      {
+       "kind": "context",
+       "old_no": 963,
+       "new_no": 966,
+       "text": "    } else {"
+      },
+      {
+       "kind": "context",
+       "old_no": 964,
+       "new_no": 967,
+       "text": "      // ZK-based"
+      },
+      {
+       "kind": "context",
+       "old_no": 965,
+       "new_no": 968,
+       "text": "      if (migrationEnabled) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 969,
+       "text": "        require(brokerId >= 0,"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 970,
+       "text": "          \"broker broker.id.generation.enable is incompatible with migration to ZK. Please disable it before enabling migration\")"
+      },
+      {
+       "kind": "context",
+       "old_no": 966,
+       "new_no": 971,
+       "text": "        validateQuorumVotersAndQuorumBootstrapServerForMigration()"
+      },
+      {
+       "kind": "context",
+       "old_no": 967,
+       "new_no": 972,
+       "text": "        require(controllerListenerNames.nonEmpty,"
+      },
+      {
+       "kind": "context",
+       "old_no": 968,
+       "new_no": 973,
+       "text": "          s\"${KRaftConfigs.CONTROLLER_LISTENER_NAMES_CONFIG} must not be empty when running in ZooKeeper migration mode: ${controllerListenerNames.asJava}\")"
+      }
+     ]
+    },
+    {
+     "path": "core/src/main/scala/kafka/server/KafkaServer.scala",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -260,9 +260,6 @@ class KafkaServer("
+      },
+      {
+       "kind": "context",
+       "old_no": 260,
+       "new_no": 260,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 261,
+       "new_no": 261,
+       "text": "        /* generate brokerId */"
+      },
+      {
+       "kind": "context",
+       "old_no": 262,
+       "new_no": 262,
+       "text": "        config._brokerId = getOrGenerateBrokerId(initialMetaPropsEnsemble)"
+      },
+      {
+       "kind": "del",
+       "old_no": 263,
+       "new_no": null,
+       "text": "        // Currently, we are migrating from ZooKeeper to KRaft. If broker.id.generation.enable is set to true,"
+      },
+      {
+       "kind": "del",
+       "old_no": 264,
+       "new_no": null,
+       "text": "        // we must ensure that the nodeId synchronizes with the broker.id to prevent the nodeId from being -1,"
+      },
+      {
+       "kind": "del",
+       "old_no": 265,
+       "new_no": null,
+       "text": "        // which would result in a failure during the migration."
+      },
+      {
+       "kind": "context",
+       "old_no": 266,
+       "new_no": 263,
+       "text": "        config._nodeId = config.brokerId"
+      },
+      {
+       "kind": "context",
+       "old_no": 267,
+       "new_no": 264,
+       "text": "        logContext = new LogContext(s\"[KafkaServer id=${config.brokerId}] \")"
+      },
+      {
+       "kind": "context",
+       "old_no": 268,
+       "new_no": 265,
+       "text": "        this.logIdent = logContext.logPrefix"
+      }
+     ]
+    },
+    {
+     "path": "core/src/test/scala/unit/kafka/server/KafkaConfigTest.scala",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -1883,6 +1883,17 @@ class KafkaConfigTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1883,
+       "new_no": 1883,
+       "text": "      assertThrows(classOf[IllegalArgumentException], () => KafkaConfig.fromProps(props)).getMessage)"
+      },
+      {
+       "kind": "context",
+       "old_no": 1884,
+       "new_no": 1884,
+       "text": "  }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1885,
+       "new_no": 1885,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1886,
+       "text": "  @Test"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1887,
+       "text": "  def testMigrationCannotBeEnabledWithBrokerIdGeneration(): Unit = {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1888,
+       "text": "    val props = TestUtils.createBrokerConfig(-1, TestUtils.MockZkConnect, port = TestUtils.MockZkPort, logDirCount = 2)"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1889,
+       "text": "    props.setProperty(KRaftConfigs.MIGRATION_ENABLED_CONFIG, \"true\")"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1890,
+       "text": "    props.setProperty(QuorumConfig.QUORUM_VOTERS_CONFIG, \"3000@localhost:9093\")"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1891,
+       "text": "    props.setProperty(KRaftConfigs.CONTROLLER_LISTENER_NAMES_CONFIG, \"CONTROLLER\")"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1892,
+       "text": "    assertEquals("
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1893,
+       "text": "      \"requirement failed: broker id generation is incompatible with migration to ZK. Please disable it before enabling migration\","
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1894,
+       "text": "      assertThrows(classOf[IllegalArgumentException], () => KafkaConfig.fromProps(props)).getMessage)"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1895,
+       "text": "  }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1896,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 1886,
+       "new_no": 1897,
+       "text": "  @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 1887,
+       "new_no": 1898,
+       "text": "  def testMigrationEnabledKRaftMode(): Unit = {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1888,
+       "new_no": 1899,
+       "text": "    val props = new Properties()"
+      }
+     ]
+    },
+    {
+     "path": "core/src/test/scala/unit/kafka/server/KafkaServerTest.scala",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -201,5 +201,4 @@ class KafkaServerTest extends QuorumTestHarness {"
+      },
+      {
+       "kind": "context",
+       "old_no": 201,
+       "new_no": 201,
+       "text": "    val kafkaConfig = KafkaConfig.fromProps(props)"
+      },
+      {
+       "kind": "context",
+       "old_no": 202,
+       "new_no": 202,
+       "text": "    TestUtils.createServer(kafkaConfig)"
+      },
+      {
+       "kind": "context",
+       "old_no": 203,
+       "new_no": 203,
+       "text": "  }"
+      },
+      {
+       "kind": "del",
+       "old_no": 204,
+       "new_no": null,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 205,
+       "new_no": 204,
+       "text": "}"
+      }
+     ]
+    }
+   ],
+   "lit": [
     {
      "path": "core/src/main/scala/kafka/server/KafkaConfig.scala",
      "rows": [

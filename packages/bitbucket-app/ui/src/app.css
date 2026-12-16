@@ -2,62 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Lightbox (light) and console (dark). Contrast of every text pairing is checked in test/contrast.test.ts. */
-:root {
-  --ground: 244 246 249;
-  --panel: 255 255 255;
-  --well: 236 240 246;
-  --ink: 14 21 38;
-  --muted: 74 84 104;
-  --rule: 207 213 224;
-  --cobalt: 37 76 214;
-  --on-cobalt: 255 255 255;
-  --threat: 176 18 92;
-  --threat-wash: 252 228 239;
-  --clear: 22 112 70;
-  --clear-wash: 223 243 232;
-  --mark: 150 80 0;
-  --mark-wash: 253 238 214;
-  color-scheme: light;
+/* Fallbacks for the Atlassian tokens, used only when the host hasn't injected its own (local screenshots).
+   :where() keeps specificity at zero so Bitbucket's and Jira's theme always wins. Values are Atlassian's. */
+:where(:root) {
+  --ds-surface: #ffffff; --ds-surface-sunken: #f7f8f9; --ds-surface-raised: #ffffff;
+  --ds-text: #172b4d; --ds-text-subtle: #44546f; --ds-text-subtlest: #626f86; --ds-text-inverse: #ffffff;
+  --ds-border: #091e4224; --ds-link: #0c66e4; --ds-border-focused: #388bff;
+  --ds-background-brand-bold: #0c66e4; --ds-background-brand-bold-hovered: #0055cc;
+  --ds-background-neutral: #091e420f; --ds-background-neutral-hovered: #091e4224;
+  --ds-background-success: #dcfff1; --ds-text-success: #216e4e; --ds-icon-success: #22a06b;
+  --ds-background-danger: #ffeceb; --ds-text-danger: #ae2e24; --ds-icon-danger: #c9372c;
+  --ds-background-warning: #fff7d6; --ds-text-warning: #a54800; --ds-icon-warning: #e56910;
+  --ds-background-information: #e9f2ff; --ds-text-information: #0055cc; --ds-icon-information: #1d7afc;
+  --ds-background-accent-magenta-subtlest: #ffecf8; --ds-border-accent-magenta: #cd519d; --ds-text-accent-magenta: #943d73;
+  --ds-background-accent-green-subtlest: #dcfff1; --ds-background-accent-red-subtlest: #ffeceb;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-color-mode='light']) {
-    --ground: 11 16 32; --panel: 18 26 46; --well: 8 12 24; --ink: 220 230 242; --muted: 154 166 189; --rule: 44 56 86;
-    --cobalt: 110 145 255; --on-cobalt: 8 12 28; --threat: 255 92 160; --threat-wash: 64 18 44;
-    --clear: 80 200 140; --clear-wash: 14 48 34; --mark: 240 165 70; --mark-wash: 60 38 10;
-    color-scheme: dark;
-  }
-}
-[data-color-mode='dark'] {
-  --ground: 11 16 32; --panel: 18 26 46; --well: 8 12 24; --ink: 220 230 242; --muted: 154 166 189; --rule: 44 56 86;
-  --cobalt: 110 145 255; --on-cobalt: 8 12 28; --threat: 255 92 160; --threat-wash: 64 18 44;
-  --clear: 80 200 140; --clear-wash: 14 48 34; --mark: 240 165 70; --mark-wash: 60 38 10;
-  color-scheme: dark;
+:where([data-color-mode='dark']) {
+  --ds-surface: #1d2125; --ds-surface-sunken: #161a1d; --ds-surface-raised: #22272b;
+  --ds-text: #b6c2cf; --ds-text-subtle: #9fadbc; --ds-text-subtlest: #8c9bab; --ds-text-inverse: #1d2125;
+  --ds-border: #a6c5e229; --ds-link: #579dff; --ds-border-focused: #85b8ff;
+  --ds-background-brand-bold: #579dff; --ds-background-brand-bold-hovered: #85b8ff;
+  --ds-background-neutral: #a1bdd914; --ds-background-neutral-hovered: #a6c5e229;
+  --ds-background-success: #164b35; --ds-text-success: #7ee2b8; --ds-icon-success: #2abb7f;
+  --ds-background-danger: #5d1f1a; --ds-text-danger: #fd9891; --ds-icon-danger: #e2483d;
+  --ds-background-warning: #533f04; --ds-text-warning: #f5cd47; --ds-icon-warning: #f38a3f;
+  --ds-background-information: #09326c; --ds-text-information: #85b8ff; --ds-icon-information: #388bff;
+  --ds-background-accent-magenta-subtlest: #50253f; --ds-border-accent-magenta: #e774bb; --ds-text-accent-magenta: #f797d2;
+  --ds-background-accent-green-subtlest: #164b35; --ds-background-accent-red-subtlest: #5d1f1a;
 }
 
 @layer base {
-  html { @apply bg-ground text-ink font-sans text-body antialiased; }
+  html { @apply bg-surface text-text font-sans text-base antialiased; }
   body { margin: 0; }
-  :focus-visible { outline: 2px solid rgb(var(--cobalt)); outline-offset: 2px; }
-  a { @apply text-cobalt underline decoration-1 underline-offset-2; }
-  a:hover { @apply decoration-2; }
+  :focus-visible { outline: 2px solid var(--ds-border-focused); outline-offset: 2px; }
+  a { @apply text-link no-underline; }
+  a:hover { @apply underline; }
 }
 
 @layer components {
-  .eyebrow { @apply font-display text-micro uppercase text-muted; font-stretch: 85%; font-weight: 600; }
-  .btn-primary {
-    @apply inline-flex min-h-[44px] items-center gap-2 rounded bg-cobalt px-5 font-display text-lead font-semibold text-on-cobalt;
-    @apply disabled:cursor-not-allowed disabled:opacity-60;
-  }
-  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
-  .btn-quiet {
-    @apply inline-flex min-h-[36px] items-center gap-1.5 rounded border border-rule bg-panel px-3 text-small font-medium text-ink;
-  }
-  .btn-quiet:hover { @apply border-cobalt; }
-  .num { @apply font-mono; font-variant-numeric: tabular-nums; }
+  /* Atlassian-style buttons: 32px tall, 3px radius, 14px medium. */
+  .btn { @apply inline-flex h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded px-3 text-base font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-inverse hover:bg-brand-hover; }
+  .btn-default { @apply btn bg-neutral text-subtle hover:bg-neutral-hover; }
+  .btn-subtle { @apply btn bg-transparent text-subtle hover:bg-neutral; }
+  .lozenge { @apply inline-flex h-4 items-center rounded-sm px-1 text-xs font-bold uppercase; }
+  .card { @apply rounded border border-border bg-surface; }
+  .skeleton { @apply animate-skeleton rounded bg-neutral; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-sweep { animation: none !important; display: none; }
+  .animate-sweep, .animate-skeleton { animation: none !important; }
+  .animate-sweep { display: none; }
 }

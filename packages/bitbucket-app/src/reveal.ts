@@ -7,6 +7,7 @@ import {
   file_order,
   gauges,
   item_by_id,
+  lit_hunks,
   may_read_results,
   may_unseal,
   parse_diff,
@@ -66,7 +67,7 @@ export const read_trays = async (api: bb, b: batch_record, account_id: string): 
     }),
   );
 
-export type sealed_reveal = { readonly sealed: true; readonly decided: Readonly<Record<tray_letter, boolean>> };
+export type sealed_reveal = { readonly sealed: true; readonly decided: Readonly<Record<tray_letter, boolean>>; readonly decisions: Readonly<Record<tray_letter, decision>> };
 
 export type open_reveal = {
   readonly sealed: false;
@@ -87,6 +88,7 @@ export type open_reveal = {
     readonly bug_note: string;
     readonly broken: readonly { path: string; line: number }[];
     readonly diff: readonly parsed_file[];
+    readonly lit: readonly parsed_file[];
     readonly fix_diff: readonly parsed_file[];
     readonly your_lines: readonly comment_position[];
     readonly kafka_review: { approvers: number; inline_comments: number; comment_near_broken_lines: boolean };
@@ -119,7 +121,11 @@ export const reveal = async (d: reveal_deps, batch_id: string, account_id: strin
   const readings = await read_trays(d.bb, b, account_id);
   const decisions = Object.fromEntries(readings.map((r) => [r.tray, r.decision])) as Record<tray_letter, decision>;
   if (!may_unseal(readings.map((r) => r.decision))) {
-    return { sealed: true, decided: Object.fromEntries(readings.map((r) => [r.tray, r.decision !== 'none'])) as Record<tray_letter, boolean> };
+    return {
+      sealed: true,
+      decided: Object.fromEntries(readings.map((r) => [r.tray, r.decision !== 'none'])) as Record<tray_letter, boolean>,
+      decisions,
+    };
   }
   const score = score_batch(
     readings.map((r) => {
@@ -167,7 +173,8 @@ export const reveal = async (d: reveal_deps, batch_id: string, account_id: strin
       days_to_fix: decoy.days_to_fix ?? 0,
       bug_note: decoy.bug_note ?? '',
       broken: broken.map((x) => ({ path: x.path, line: x.line })),
-      diff: parse_diff(decoy.diff).filter((f) => broken_paths.has(f.path)),
+      diff: parse_diff(decoy.diff),
+      lit: lit_hunks(parse_diff(decoy.diff), broken),
       fix_diff: parse_diff(fix.diff),
       your_lines: decoy_reading.comments.filter((c) => broken_paths.has(c.path)),
       kafka_review: decoy.kafka_review ?? { approvers: 0, inline_comments: 0, comment_near_broken_lines: false },

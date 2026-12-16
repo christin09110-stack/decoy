@@ -9,6 +9,11 @@
     "A": true,
     "B": false,
     "C": false
+   },
+   "decisions": {
+    "A": "approved",
+    "B": "none",
+    "C": "none"
    }
   },
   "ready": true

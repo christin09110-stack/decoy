@@ -15,7 +15,7 @@ export class ConsolePage {
   }
 
   async shoot(name: string) {
-    await this.page.screenshot({ path: `e2e/shots/${name}.png`, fullPage: true });
+    await this.page.screenshot({ path: `e2e/shots2/${name}.png`, fullPage: true });
   }
 
   async serious_axe_violations() {

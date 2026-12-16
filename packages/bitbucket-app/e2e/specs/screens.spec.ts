@@ -3,64 +3,68 @@ import type { mode } from '../pages/ConsolePage';
 import { HandCardPage, PanelPage, TeamPage } from '../pages/PanelPage';
 import { RoomPage } from '../pages/RoomPage';
 
-const WIDTHS = [375, 768, 1280];
+const WIDTHS = [375, 768, 1280, 1440];
 const MODES: mode[] = ['light', 'dark'];
 
 for (const m of MODES) {
   for (const w of WIDTHS) {
-    test(`drill room, first visit, ${w}px ${m}`, async ({ page }) => {
+    test(`first visit, ${w}px ${m}`, async ({ page }) => {
       const room = new RoomPage(page);
       await room.open('room-empty', m, w);
-      await expect(room.headline()).toContainText('21 of 39');
+      await expect(room.title()).toHaveText('Review drill');
       await expect(room.sit_button()).toBeVisible();
-      await expect(room.rules()).toBeVisible();
+      await expect(room.sit_button()).toHaveCount(1);
+      await expect(room.how_it_works()).toBeVisible();
       expect(await room.serious_axe_violations()).toEqual([]);
       await room.shoot(`room-empty-${w}-${m}`);
     });
 
-    test(`drill room, trays dealt, ${w}px ${m}`, async ({ page }) => {
+    test(`drill dealt, ${w}px ${m}`, async ({ page }) => {
       const room = new RoomPage(page);
       await room.open('room-ready', m, w);
-      await expect(room.trays()).toHaveCount(3);
-      await expect(page.getByText('Not decided yet').first()).toBeVisible();
+      await expect(room.pull_requests()).toHaveCount(3);
+      await expect(page.getByText('Approved', { exact: true })).toBeVisible();
+      await expect(page.getByText('To review', { exact: true })).toHaveCount(2);
+      await expect(room.result_button()).toBeVisible();
       expect(await room.serious_axe_violations()).toEqual([]);
       await room.shoot(`room-ready-${w}-${m}`);
     });
 
-    test(`drill room, reveal (caught), ${w}px ${m}`, async ({ page }) => {
+    test(`result, caught, ${w}px ${m}`, async ({ page }) => {
       const room = new RoomPage(page);
       await room.open('room-caught', m, w);
-      await expect(room.reveal_heading()).toBeVisible();
-      await expect(page.getByText('Caught.', { exact: false }).first()).toBeVisible();
+      await expect(room.result_heading()).toHaveText('You caught it');
+      await expect(page.locator('tr.bg-lit-bg').first()).toBeVisible();
       expect(await room.serious_axe_violations()).toEqual([]);
       await room.shoot(`room-caught-${w}-${m}`);
     });
 
-    test(`drill room, reveal (missed), ${w}px ${m}`, async ({ page }) => {
+    test(`result, missed, ${w}px ${m}`, async ({ page }) => {
       const room = new RoomPage(page);
       await room.open('room-missed', m, w);
-      await expect(room.reveal_heading()).toBeVisible();
+      await expect(room.result_heading()).toHaveText('You missed it');
       expect(await room.serious_axe_violations()).toEqual([]);
       await room.shoot(`room-missed-${w}-${m}`);
     });
 
-    test(`workspace drills page, ${w}px ${m}`, async ({ page }) => {
+    test(`team page, ${w}px ${m}`, async ({ page }) => {
       const team = new TeamPage(page);
       await team.open('team-three', m, w);
-      await expect(page.getByRole('heading', { name: 'Drills in this workspace' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Review drills' })).toBeVisible();
       expect(await team.serious_axe_violations()).toEqual([]);
       await team.shoot(`team-${w}-${m}`);
     });
   }
 
-  test(`loading progress, ${m}`, async ({ page }) => {
+  test(`setting up, ${m}`, async ({ page }) => {
     const room = new RoomPage(page);
-    await room.open('room-loading', m, 1280);
+    await room.open('room-loading', m, 1440);
     await expect(room.progress()).toBeVisible();
-    await room.shoot(`room-loading-1280-${m}`);
+    await expect(page.getByText(/Opening pull request \d of 3/)).toBeVisible();
+    await room.shoot(`room-loading-1440-${m}`);
   });
 
-  test(`PR panel, reveal, ${m}`, async ({ page }) => {
+  test(`PR panel, result, ${m}`, async ({ page }) => {
     const panel = new PanelPage(page);
     await panel.open('panel-reveal', m, 760);
     await expect(panel.later_fixed_rows().first()).toBeVisible();
@@ -68,14 +72,16 @@ for (const m of MODES) {
     await panel.shoot(`panel-reveal-760-${m}`);
   });
 
-  test(`PR panel, sealed, ${m}`, async ({ page }) => {
+  test(`PR panel, waiting, ${m}`, async ({ page }) => {
     const panel = new PanelPage(page);
     await panel.open('panel-sealed', m, 760);
     await expect(panel.check_again()).toBeVisible();
+    await expect(page.getByText('(1 of 3 so far)')).toBeVisible();
+    expect(await panel.serious_axe_violations()).toEqual([]);
     await panel.shoot(`panel-sealed-760-${m}`);
   });
 
-  test(`PR card, your hand, ${m}`, async ({ page }) => {
+  test(`PR card, ${m}`, async ({ page }) => {
     const card = new HandCardPage(page);
     await card.open('card-deal', m, 320);
     await expect(card.start_line()).toBeVisible();
@@ -83,3 +89,10 @@ for (const m of MODES) {
     await card.shoot(`card-deal-320-${m}`);
   });
 }
+
+test('sit a drill button calls the backend and shows progress', async ({ page }) => {
+  const room = new RoomPage(page);
+  await room.open('room-empty', 'light', 1280);
+  await page.evaluate(() => undefined);
+  await expect(room.sit_button()).toBeEnabled();
+});

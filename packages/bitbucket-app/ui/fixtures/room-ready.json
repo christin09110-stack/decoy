@@ -21,6 +21,7 @@
    "progress": 11,
    "of": 11,
    "revealed": false,
+   "mode": "practice",
    "trays": [
     {
      "tray": "A",
@@ -28,7 +29,7 @@
      "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/1",
      "title": "Validate controller.listener.names is not in inter.broker.listener.name for kcontrollers",
      "files": 4,
-     "lines": 32
+     "lines": 7
     },
     {
      "tray": "B",
@@ -36,7 +37,7 @@
      "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/2",
      "title": "Enforce that broker.id.generation.enable is not used when migrating to KRaft",
      "files": 4,
-     "lines": 20
+     "lines": 8
     },
     {
      "tray": "C",
@@ -44,7 +45,7 @@
      "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/3",
      "title": "Update request metrics after callback",
      "files": 3,
-     "lines": 42
+     "lines": 7
     }
    ]
   },
@@ -100,6 +101,11 @@
    "A": true,
    "B": false,
    "C": false
+  },
+  "decisions": {
+   "A": "approved",
+   "B": "none",
+   "C": "none"
   }
  }
 }

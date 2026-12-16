@@ -2,41 +2,45 @@
   import { onMount } from 'svelte';
   import { api } from '../lib/api';
   import type { panel_data } from '../lib/api';
-  import Reveal from './Reveal.svelte';
-  import HandBody from './HandBody.svelte';
+  import Hand from './Hand.svelte';
+  import Result from './Result.svelte';
+  import SectionMessage from './SectionMessage.svelte';
 
   let data = $state<panel_data | null>(null);
   let error = $state<string | null>(null);
+  let busy = $state(false);
   const load = async () => {
+    busy = true;
     try {
       data = await api.panel();
       error = null;
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
+    } finally {
+      busy = false;
     }
   };
   onMount(load);
 </script>
 
-<div class="px-1 py-2">
+<div class="py-2">
   {#if error}
-    <p class="border-l-2 border-threat pl-3 text-small" role="alert">{error}</p>
+    <SectionMessage appearance="error" title="Decoy couldn't read this pull request"><p>{error}</p></SectionMessage>
   {:else if !data}
-    <p class="text-small text-muted">Reading this pull request…</p>
+    <div class="space-y-2" aria-busy="true" aria-label="Loading"><div class="skeleton h-4 w-1/2"></div><div class="skeleton h-4 w-3/4"></div></div>
   {:else if data.kind === 'drill'}
     {#if 'forbidden' in data.reveal}
-      <p class="text-small">This is a review drill dealt to someone else. Its result goes only to them.</p>
+      <p class="text-subtle">This pull request is part of someone else's review drill. Its result goes only to them.</p>
     {:else if data.reveal.sealed}
-      <p class="eyebrow">Decoy drill · Tray {data.tray}</p>
-      <p class="mt-1 text-body">One of three trays shipped a bug that Apache later fixed. Decide all three to see which.</p>
-      <p class="mt-2 text-small text-muted num">
-        Decided: {Object.entries(data.reveal.decided).filter(([, v]) => v).map(([k]) => k).join(', ') || 'none yet'}
-      </p>
-      <button class="btn-quiet mt-3" onclick={load}>Check again</button>
+      {@const n = Object.values(data.reveal.decided).filter(Boolean).length}
+      <SectionMessage title="This pull request is part of your review drill">
+        <p>Review it as you normally would. Your result appears here once all three drill pull requests are approved or have changes requested ({n} of 3 so far).</p>
+        <button class="btn-default mt-3" onclick={load} disabled={busy}>{busy ? 'Checking…' : 'Check again'}</button>
+      </SectionMessage>
     {:else}
-      <Reveal reveal={data.reveal} compact={true} />
+      <Result reveal={data.reveal} compact={true} />
     {/if}
   {:else}
-    <HandBody card={data.card} />
+    <Hand card={data.card} />
   {/if}
 </div>

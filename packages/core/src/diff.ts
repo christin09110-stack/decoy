@@ -55,3 +55,17 @@ export const numbered = (file: parsed_file): string =>
       r.kind === 'hunk' ? r.header : `${r.kind === 'add' ? '+' : r.kind === 'del' ? '-' : ' '} ${String(r.new_no ?? '').padStart(5)} | ${r.text}`,
     ),
   ].join('\n');
+
+/** Only the hunks that hold a later-fixed line, so a reveal opens on the bug and not on import changes. */
+export const lit_hunks = (files: readonly parsed_file[], broken: readonly { path: string; line: number }[]): parsed_file[] =>
+  files.flatMap((f) => {
+    const lines = broken.filter((b) => b.path === f.path).map((b) => b.line);
+    if (lines.length === 0) return [];
+    const hunks: diff_row[][] = [];
+    for (const r of f.rows) {
+      if (r.kind === 'hunk') hunks.push([r]);
+      else hunks[hunks.length - 1]?.push(r);
+    }
+    const keep = hunks.filter((h) => h.some((r) => r.kind === 'add' && r.new_no !== null && lines.includes(r.new_no)));
+    return keep.length ? [{ path: f.path, rows: keep.flat() }] : [];
+  });

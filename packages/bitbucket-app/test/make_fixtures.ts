@@ -46,7 +46,7 @@ const main = async () => {
   write('room-loading', { room: loading_room, load: loading_room });
   await load_batch(d, started.batch_id, ME);
   const b = (await store.get<batch_record>(keys.batch(started.batch_id))) as batch_record;
-  write('room-ready', { room: await room(b), reveal: { sealed: true, decided: { A: true, B: false, C: false } } });
+  write('room-ready', { room: await room(b), reveal: { sealed: true, decided: { A: true, B: false, C: false }, decisions: { A: 'approved', B: 'none', C: 'none' } } });
 
   // The judge's sitting for the screenshots: comments near the broken line on the decoy, approves it, flags one control.
   const t = TRAY_LETTERS.find((x) => b.tray_map[x] === b.decoy) as tray_letter;
@@ -59,7 +59,7 @@ const main = async () => {
   const after = (await store.get<batch_record>(keys.batch(b.batch_id))) as batch_record;
   write('room-caught', { room: await room(after), reveal: caught });
   write('panel-reveal', { panel: { kind: 'drill', tray: t, batch_id: b.batch_id, reveal: caught, ready: true } });
-  write('panel-sealed', { panel: { kind: 'drill', tray: 'B', batch_id: b.batch_id, reveal: { sealed: true, decided: { A: true, B: false, C: false } }, ready: true } });
+  write('panel-sealed', { panel: { kind: 'drill', tray: 'B', batch_id: b.batch_id, reveal: { sealed: true, decided: { A: true, B: false, C: false }, decisions: { A: 'approved', B: 'none', C: 'none' } }, ready: true } });
 
   // Second batch, approved straight through: a miss.
   const s2 = await start_sitting(d, WS, ME);

@@ -145,7 +145,7 @@ describe('the reveal', () => {
     const b = await sit(d);
     decide(world, b, { A: { decision: 'approve' } });
     const r = await reveal(d, b.batch_id, JUDGE);
-    expect(r).toEqual({ sealed: true, decided: { A: true, B: false, C: false } });
+    expect(r).toEqual({ sealed: true, decided: { A: true, B: false, C: false }, decisions: { A: 'approved', B: 'none', C: 'none' } });
     expect(JSON.stringify(r)).not.toContain(b.decoy);
   });
 

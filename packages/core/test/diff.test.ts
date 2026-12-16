@@ -1,4 +1,4 @@
-import { added_lines, numbered, parse_diff, removed_lines } from '../src/diff';
+import { added_lines, lit_hunks, numbered, parse_diff, removed_lines } from '../src/diff';
 import { DRILL_SET } from '../src/library';
 
 const sample = [
@@ -62,5 +62,24 @@ describe('every library diff parses and every broken line is a + line of it', ()
   });
   it.each(DRILL_SET.items.map((d) => [d.item_id, d] as const))('%s diff lists every file', (_, d) => {
     expect(parse_diff(d.diff).map((f) => f.path).sort()).toEqual(d.files.map((f) => f.path).sort());
+  });
+});
+
+describe('lit_hunks', () => {
+  const files = parse_diff(sample);
+  it('keeps only hunks with a broken line, in files that have one', () => {
+    expect(lit_hunks(files, [{ path: 'x/B.java', line: 2 }])).toEqual([{ path: 'x/B.java', rows: files[1]!.rows }]);
+  });
+  it('drops files with no broken line and files whose broken line is not added', () => {
+    expect(lit_hunks(files, [{ path: 'x/A.java', line: 10 }])).toEqual([]);
+    expect(lit_hunks(files, [])).toEqual([]);
+  });
+  it('for every library decoy, opens on at least one hunk and every hunk holds a broken line', () => {
+    for (const d of DRILL_SET.items.filter((i) => i.kind === 'decoy')) {
+      const lit = lit_hunks(parse_diff(d.diff), d.broken ?? []);
+      expect(lit.length).toBeGreaterThan(0);
+      const lines = lit.flatMap((f) => f.rows.flatMap((r) => (r.kind === 'add' ? [`${f.path}:${r.new_no}`] : [])));
+      for (const b of d.broken ?? []) expect(lines).toContain(`${b.path}:${b.line}`);
+    }
   });
 });

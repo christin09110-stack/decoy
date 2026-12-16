@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { api } from '../lib/api';
   import type { card_view } from '../lib/api';
-  import HandBody from './HandBody.svelte';
+  import Hand from './Hand.svelte';
 
   let card = $state<card_view | null>(null);
   let error = $state<string | null>(null);
@@ -15,6 +15,6 @@
   });
 </script>
 
-<div class="p-2">
-  {#if card}<HandBody {card} />{:else if error}<p class="text-small" role="alert">{error}</p>{:else}<p class="text-small text-muted">Dealing…</p>{/if}
+<div class="p-1">
+  {#if card}<Hand {card} />{:else if error}<p class="text-sm text-danger-text" role="alert">{error}</p>{:else}<div class="skeleton h-4 w-2/3" aria-busy="true" aria-label="Loading"></div>{/if}
 </div>

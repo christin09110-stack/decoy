@@ -21,6 +21,7 @@
    "progress": 11,
    "of": 11,
    "revealed": true,
+   "mode": "practice",
    "trays": [
     {
      "tray": "A",
@@ -28,7 +29,7 @@
      "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/4",
      "title": "Add timeout and static group rebalance to remove thread",
      "files": 5,
-     "lines": 227
+     "lines": 113
     },
     {
      "tray": "B",
@@ -36,7 +37,7 @@
      "url": "https://bitbucket.org/decoy-drills/decoy-drill-kafka/pull-requests/5",
      "title": "Expose header-stores natively in IQv1",
      "files": 5,
-     "lines": 614
+     "lines": 125
     },
     {
      "tray": "C",
@@ -107,8 +108,8 @@
     "near_lines": [],
     "commented_files": [],
     "title": "Add timeout and static group rebalance to remove thread",
-    "url": "https://bitbucket.org/ws/decoy-drill-kafka/pull-requests/4",
-    "lines": 227,
+    "url": "https://bitbucket.org/ws/kafka-sandbox/pull-requests/4",
+    "lines": 113,
     "files": 5
    },
    {
@@ -120,8 +121,8 @@
     "near_lines": [],
     "commented_files": [],
     "title": "Expose header-stores natively in IQv1",
-    "url": "https://bitbucket.org/ws/decoy-drill-kafka/pull-requests/5",
-    "lines": 614,
+    "url": "https://bitbucket.org/ws/kafka-sandbox/pull-requests/5",
+    "lines": 125,
     "files": 5
    },
    {
@@ -133,7 +134,7 @@
     "near_lines": [],
     "commented_files": [],
     "title": "Refactor TimeDefinitions",
-    "url": "https://bitbucket.org/ws/decoy-drill-kafka/pull-requests/6",
+    "url": "https://bitbucket.org/ws/kafka-sandbox/pull-requests/6",
     "lines": 101,
     "files": 5
    }
@@ -162,6 +163,671 @@
     }
    ],
    "diff": [
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/KafkaStreams.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -19,12 +19,16 @@ package org.apache.kafka.streams;"
+      },
+      {
+       "kind": "context",
+       "old_no": 19,
+       "new_no": 19,
+       "text": "import org.apache.kafka.clients.CommonClientConfigs;"
+      },
+      {
+       "kind": "context",
+       "old_no": 20,
+       "new_no": 20,
+       "text": "import org.apache.kafka.clients.admin.Admin;"
+      },
+      {
+       "kind": "context",
+       "old_no": 21,
+       "new_no": 21,
+       "text": "import org.apache.kafka.clients.admin.ListOffsetsResult.ListOffsetsResultInfo;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 22,
+       "text": "import org.apache.kafka.clients.admin.MemberToRemove;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 23,
+       "text": "import org.apache.kafka.clients.admin.RemoveMembersFromConsumerGroupOptions;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 24,
+       "text": "import org.apache.kafka.clients.admin.RemoveMembersFromConsumerGroupResult;"
+      },
+      {
+       "kind": "context",
+       "old_no": 22,
+       "new_no": 25,
+       "text": "import org.apache.kafka.clients.consumer.KafkaConsumer;"
+      },
+      {
+       "kind": "context",
+       "old_no": 23,
+       "new_no": 26,
+       "text": "import org.apache.kafka.clients.producer.KafkaProducer;"
+      },
+      {
+       "kind": "context",
+       "old_no": 24,
+       "new_no": 27,
+       "text": "import org.apache.kafka.clients.producer.ProducerConfig;"
+      },
+      {
+       "kind": "context",
+       "old_no": 25,
+       "new_no": 28,
+       "text": "import org.apache.kafka.common.Metric;"
+      },
+      {
+       "kind": "context",
+       "old_no": 26,
+       "new_no": 29,
+       "text": "import org.apache.kafka.common.MetricName;"
+      },
+      {
+       "kind": "context",
+       "old_no": 27,
+       "new_no": 30,
+       "text": "import org.apache.kafka.common.TopicPartition;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 31,
+       "text": "import org.apache.kafka.common.errors.TimeoutException;"
+      },
+      {
+       "kind": "context",
+       "old_no": 28,
+       "new_no": 32,
+       "text": "import org.apache.kafka.common.metrics.JmxReporter;"
+      },
+      {
+       "kind": "context",
+       "old_no": 29,
+       "new_no": 33,
+       "text": "import org.apache.kafka.common.metrics.KafkaMetricsContext;"
+      },
+      {
+       "kind": "context",
+       "old_no": 30,
+       "new_no": 34,
+       "text": "import org.apache.kafka.common.metrics.MetricConfig;"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -88,6 +92,7 @@ import java.util.Properties;"
+      },
+      {
+       "kind": "context",
+       "old_no": 88,
+       "new_no": 92,
+       "text": "import java.util.Set;"
+      },
+      {
+       "kind": "context",
+       "old_no": 89,
+       "new_no": 93,
+       "text": "import java.util.TreeMap;"
+      },
+      {
+       "kind": "context",
+       "old_no": 90,
+       "new_no": 94,
+       "text": "import java.util.UUID;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 95,
+       "text": "import java.util.concurrent.ExecutionException;"
+      },
+      {
+       "kind": "context",
+       "old_no": 91,
+       "new_no": 96,
+       "text": "import java.util.concurrent.Executors;"
+      },
+      {
+       "kind": "context",
+       "old_no": 92,
+       "new_no": 97,
+       "text": "import java.util.concurrent.ScheduledExecutorService;"
+      },
+      {
+       "kind": "context",
+       "old_no": 93,
+       "new_no": 98,
+       "text": "import java.util.concurrent.TimeUnit;"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -983,19 +988,82 @@ public class KafkaStreams implements AutoCloseable {"
+      },
+      {
+       "kind": "context",
+       "old_no": 983,
+       "new_no": 988,
+       "text": "     *         no stream threads are alive"
+      },
+      {
+       "kind": "context",
+       "old_no": 984,
+       "new_no": 989,
+       "text": "     */"
+      },
+      {
+       "kind": "context",
+       "old_no": 985,
+       "new_no": 990,
+       "text": "    public Optional<String> removeStreamThread() {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 991,
+       "text": "        return removeStreamThread(Long.MAX_VALUE);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 992,
+       "text": "    }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 993,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 994,
+       "text": "    /**"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 995,
+       "text": "     * Removes one stream thread out of the running stream threads from this Kafka Streams client."
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 996,
+       "text": "     * <p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 997,
+       "text": "     * The removed stream thread is gracefully shut down. This method does not specify which stream"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 998,
+       "text": "     * thread is shut down."
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 999,
+       "text": "     * <p>"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1000,
+       "text": "     * Since the number of stream threads decreases, the sizes of the caches in the remaining stream"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1001,
+       "text": "     * threads are adapted so that the sum of the cache sizes over all stream threads equals the total"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1002,
+       "text": "     * cache size specified in configuration {@link StreamsConfig#CACHE_MAX_BYTES_BUFFERING_CONFIG}."
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1003,
+       "text": "     *"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1004,
+       "text": "     * @param timeout The the length of time to wait for the thread to shutdown"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1005,
+       "text": "     * @throws org.apache.kafka.common.errors.TimeoutException if the thread does not stop in time"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1006,
+       "text": "     * @return name of the removed stream thread or empty if a stream thread could not be removed because"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1007,
+       "text": "     *         no stream threads are alive"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1008,
+       "text": "     */"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1009,
+       "text": "    public Optional<String> removeStreamThread(final Duration timeout) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1010,
+       "text": "        final String msgPrefix = prepareMillisCheckFailMsgPrefix(timeout, \"timeout\");"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1011,
+       "text": "        final long timeoutMs = validateMillisecondDuration(timeout, msgPrefix);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1012,
+       "text": "        return removeStreamThread(timeoutMs);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1013,
+       "text": "    }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1014,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1015,
+       "text": "    private Optional<String> removeStreamThread(final long timeoutMs) throws TimeoutException {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1016,
+       "text": "        final long begin = time.milliseconds();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1017,
+       "text": "        boolean timeout = false;"
+      },
+      {
+       "kind": "context",
+       "old_no": 986,
+       "new_no": 1018,
+       "text": "        if (isRunningOrRebalancing()) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 987,
+       "new_no": 1019,
+       "text": "            synchronized (changeThreadCount) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 988,
+       "new_no": 1020,
+       "text": "                // make a copy of threads to avoid holding lock"
+      },
+      {
+       "kind": "context",
+       "old_no": 989,
+       "new_no": 1021,
+       "text": "                for (final StreamThread streamThread : new ArrayList<>(threads)) {"
+      },
+      {
+       "kind": "del",
+       "old_no": 990,
+       "new_no": null,
+       "text": "                    if (streamThread.isAlive() && (!streamThread.getName().equals(Thread.currentThread().getName())"
+      },
+      {
+       "kind": "del",
+       "old_no": 991,
+       "new_no": null,
+       "text": "                            || threads.size() == 1)) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1022,
+       "text": "                    final boolean callingThreadIsNotCurrentStreamThread = !streamThread.getName().equals(Thread.currentThread().getName());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1023,
+       "text": "                    if (streamThread.isAlive() && (callingThreadIsNotCurrentStreamThread || threads.size() == 1)) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1024,
+       "text": "                        log.info(\"Removing StreamThread \" + streamThread.getName());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1025,
+       "text": "                        final Optional<String> groupInstanceID = streamThread.getGroupInstanceID();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1026,
+       "text": "                        streamThread.requestLeaveGroupDuringShutdown();"
+      },
+      {
+       "kind": "context",
+       "old_no": 992,
+       "new_no": 1027,
+       "text": "                        streamThread.shutdown();"
+      },
+      {
+       "kind": "context",
+       "old_no": 993,
+       "new_no": 1028,
+       "text": "                        if (!streamThread.getName().equals(Thread.currentThread().getName())) {"
+      },
+      {
+       "kind": "del",
+       "old_no": 994,
+       "new_no": null,
+       "text": "                            streamThread.waitOnThreadState(StreamThread.State.DEAD);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1029,
+       "text": "                            if (!streamThread.waitOnThreadState(StreamThread.State.DEAD, timeoutMs - begin)) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1030,
+       "text": "                                log.warn(\"Thread \" + streamThread.getName() + \" did not shutdown in the allotted time\");"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1031,
+       "text": "                                timeout = true;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1032,
+       "text": "                            }"
+      },
+      {
+       "kind": "context",
+       "old_no": 995,
+       "new_no": 1033,
+       "text": "                        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 996,
+       "new_no": 1034,
+       "text": "                        threads.remove(streamThread);"
+      },
+      {
+       "kind": "context",
+       "old_no": 997,
+       "new_no": 1035,
+       "text": "                        final long cacheSizePerThread = getCacheSizePerThread(threads.size());"
+      },
+      {
+       "kind": "context",
+       "old_no": 998,
+       "new_no": 1036,
+       "text": "                        resizeThreadCache(cacheSizePerThread);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1037,
+       "text": "                        if (groupInstanceID.isPresent() && callingThreadIsNotCurrentStreamThread) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1038,
+       "text": "                            final MemberToRemove memberToRemove = new MemberToRemove(groupInstanceID.get());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1039,
+       "text": "                            final Collection<MemberToRemove> membersToRemove = Collections.singletonList(memberToRemove);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1040,
+       "text": "                            final RemoveMembersFromConsumerGroupResult removeMembersFromConsumerGroupResult = "
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1041,
+       "text": "                                adminClient.removeMembersFromConsumerGroup("
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1042,
+       "text": "                                    config.getString(StreamsConfig.APPLICATION_ID_CONFIG), "
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1043,
+       "text": "                                    new RemoveMembersFromConsumerGroupOptions(membersToRemove)"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1044,
+       "text": "                                );"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1045,
+       "text": "                            try {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1046,
+       "text": "                                removeMembersFromConsumerGroupResult.memberResult(memberToRemove).get(timeoutMs - begin, TimeUnit.MILLISECONDS);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1047,
+       "text": "                            } catch (final java.util.concurrent.TimeoutException e) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1048,
+       "text": "                                log.error(\"Could not remove static member {} from consumer group {} due to a timeout: {}\","
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1049,
+       "text": "                                        groupInstanceID.get(), config.getString(StreamsConfig.APPLICATION_ID_CONFIG), e);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1050,
+       "text": "                                throw new TimeoutException(e.getMessage(), e);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1051,
+       "text": "                            } catch (final InterruptedException e) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1052,
+       "text": "                                Thread.currentThread().interrupt();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1053,
+       "text": "                            } catch (final ExecutionException e) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1054,
+       "text": "                                log.error(\"Could not remove static member {} from consumer group {} due to: {}\","
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1055,
+       "text": "                                        groupInstanceID.get(), config.getString(StreamsConfig.APPLICATION_ID_CONFIG), e);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1056,
+       "text": "                                throw new StreamsException("
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1057,
+       "text": "                                        \"Could not remove static member \" + groupInstanceID.get()"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1058,
+       "text": "                                            + \" from consumer group \" + config.getString(StreamsConfig.APPLICATION_ID_CONFIG)"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1059,
+       "text": "                                            + \" for the following reason: \","
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1060,
+       "text": "                                        e.getCause()"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1061,
+       "text": "                                );"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1062,
+       "text": "                            }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1063,
+       "text": "                        }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1064,
+       "text": "                        if (timeout) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1065,
+       "text": "                            throw new TimeoutException(\"Thread \" + streamThread.getName() + \" did not stop in the allotted time\");"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1066,
+       "text": "                        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 999,
+       "new_no": 1067,
+       "text": "                        return Optional.of(streamThread.getName());"
+      },
+      {
+       "kind": "context",
+       "old_no": 1000,
+       "new_no": 1068,
+       "text": "                    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1001,
+       "new_no": 1069,
+       "text": "                }"
+      }
+     ]
+    },
     {
      "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamThread.java",
      "rows": [
@@ -806,6 +1472,1888 @@
        "old_no": 1163,
        "new_no": 1190,
        "text": "    }"
+      }
+     ]
+    },
+    {
+     "path": "streams/src/test/java/org/apache/kafka/streams/KafkaStreamsTest.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -319,6 +319,7 @@ public class KafkaStreamsTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 319,
+       "new_no": 319,
+       "text": "                StreamThread.State.PARTITIONS_ASSIGNED);"
+      },
+      {
+       "kind": "context",
+       "old_no": 320,
+       "new_no": 320,
+       "text": "            return null;"
+      },
+      {
+       "kind": "context",
+       "old_no": 321,
+       "new_no": 321,
+       "text": "        }).anyTimes();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 322,
+       "text": "        EasyMock.expect(thread.getGroupInstanceID()).andStubReturn(Optional.empty());"
+      },
+      {
+       "kind": "context",
+       "old_no": 322,
+       "new_no": 323,
+       "text": "        EasyMock.expect(thread.threadMetadata()).andReturn(new ThreadMetadata("
+      },
+      {
+       "kind": "context",
+       "old_no": 323,
+       "new_no": 324,
+       "text": "                \"newThead\","
+      },
+      {
+       "kind": "context",
+       "old_no": 324,
+       "new_no": 325,
+       "text": "                \"DEAD\","
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -330,12 +331,12 @@ public class KafkaStreamsTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 330,
+       "new_no": 331,
+       "text": "                Collections.emptySet()"
+      },
+      {
+       "kind": "context",
+       "old_no": 331,
+       "new_no": 332,
+       "text": "            )"
+      },
+      {
+       "kind": "context",
+       "old_no": 332,
+       "new_no": 333,
+       "text": "        ).anyTimes();"
+      },
+      {
+       "kind": "del",
+       "old_no": 333,
+       "new_no": null,
+       "text": "        EasyMock.expect(thread.threadMetadata()).andStubReturn(threadMetadata);"
+      },
+      {
+       "kind": "del",
+       "old_no": 334,
+       "new_no": null,
+       "text": "        thread.waitOnThreadState(StreamThread.State.DEAD);"
+      },
+      {
+       "kind": "del",
+       "old_no": 335,
+       "new_no": null,
+       "text": "        EasyMock.expectLastCall().anyTimes();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 334,
+       "text": "        EasyMock.expect(thread.waitOnThreadState(EasyMock.isA(StreamThread.State.class), anyLong())).andStubReturn(true);"
+      },
+      {
+       "kind": "context",
+       "old_no": 336,
+       "new_no": 335,
+       "text": "        EasyMock.expect(thread.isAlive()).andReturn(true).times(0, 1);"
+      },
+      {
+       "kind": "context",
+       "old_no": 337,
+       "new_no": 336,
+       "text": "        thread.resizeCache(EasyMock.anyLong());"
+      },
+      {
+       "kind": "context",
+       "old_no": 338,
+       "new_no": 337,
+       "text": "        EasyMock.expectLastCall().anyTimes();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 338,
+       "text": "        thread.requestLeaveGroupDuringShutdown();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 339,
+       "text": "        EasyMock.expectLastCall().anyTimes();"
+      },
+      {
+       "kind": "context",
+       "old_no": 339,
+       "new_no": 340,
+       "text": "        EasyMock.expect(thread.getName()).andStubReturn(\"newThread\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 340,
+       "new_no": 341,
+       "text": "        thread.shutdown();"
+      },
+      {
+       "kind": "context",
+       "old_no": 341,
+       "new_no": 342,
+       "text": "        EasyMock.expectLastCall().andAnswer(() -> {"
+      }
+     ]
+    },
+    {
+     "path": "streams/src/test/java/org/apache/kafka/streams/integration/AdjustStreamThreadCountTest.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -16,6 +16,8 @@"
+      },
+      {
+       "kind": "context",
+       "old_no": 16,
+       "new_no": 16,
+       "text": " */"
+      },
+      {
+       "kind": "context",
+       "old_no": 17,
+       "new_no": 17,
+       "text": "package org.apache.kafka.streams.integration;"
+      },
+      {
+       "kind": "context",
+       "old_no": 18,
+       "new_no": 18,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 19,
+       "text": "import org.apache.kafka.clients.consumer.ConsumerConfig;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 20,
+       "text": "import org.apache.kafka.common.errors.TimeoutException;"
+      },
+      {
+       "kind": "context",
+       "old_no": 19,
+       "new_no": 21,
+       "text": "import org.apache.kafka.common.serialization.Serdes;"
+      },
+      {
+       "kind": "context",
+       "old_no": 20,
+       "new_no": 22,
+       "text": "import org.apache.kafka.streams.KafkaStreams;"
+      },
+      {
+       "kind": "context",
+       "old_no": 21,
+       "new_no": 23,
+       "text": "import org.apache.kafka.streams.StreamsBuilder;"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -57,6 +59,7 @@ import static org.hamcrest.CoreMatchers.not;"
+      },
+      {
+       "kind": "context",
+       "old_no": 57,
+       "new_no": 59,
+       "text": "import static org.hamcrest.MatcherAssert.assertThat;"
+      },
+      {
+       "kind": "context",
+       "old_no": 58,
+       "new_no": 60,
+       "text": "import static org.junit.Assert.assertEquals;"
+      },
+      {
+       "kind": "context",
+       "old_no": 59,
+       "new_no": 61,
+       "text": "import static org.junit.Assert.assertNull;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 62,
+       "text": "import static org.junit.Assert.assertThrows;"
+      },
+      {
+       "kind": "context",
+       "old_no": 60,
+       "new_no": 63,
+       "text": "import static org.junit.Assert.assertTrue;"
+      },
+      {
+       "kind": "context",
+       "old_no": 61,
+       "new_no": 64,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 62,
+       "new_no": 65,
+       "text": "@Category(IntegrationTest.class)"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -180,6 +183,31 @@ public class AdjustStreamThreadCountTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 180,
+       "new_no": 183,
+       "text": "        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 181,
+       "new_no": 184,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 182,
+       "new_no": 185,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 186,
+       "text": "    @Test"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 187,
+       "text": "    public void shouldRemoveStreamThreadWithStaticMembership() throws Exception {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 188,
+       "text": "        properties.put(ConsumerConfig.GROUP_INSTANCE_ID_CONFIG, \"member-A\");"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 189,
+       "text": "        try (final KafkaStreams kafkaStreams = new KafkaStreams(builder.build(), properties)) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 190,
+       "text": "            addStreamStateChangeListener(kafkaStreams);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 191,
+       "text": "            startStreamsAndWaitForRunning(kafkaStreams);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 192,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 193,
+       "text": "            final int oldThreadCount = kafkaStreams.localThreadsMetadata().size();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 194,
+       "text": "            stateTransitionHistory.clear();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 195,
+       "text": "            assertThat(kafkaStreams.removeStreamThread().get().split(\"-\")[0], equalTo(appId));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 196,
+       "text": "            assertThat(kafkaStreams.localThreadsMetadata().size(), equalTo(oldThreadCount - 1));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 197,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 198,
+       "text": "            waitForTransitionFromRebalancingToRunning();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 199,
+       "text": "        }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 200,
+       "text": "    }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 201,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 202,
+       "text": "    @Test"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 203,
+       "text": "    public void shouldnNotRemoveStreamThreadWithinTimeout() throws Exception {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 204,
+       "text": "        try (final KafkaStreams kafkaStreams = new KafkaStreams(builder.build(), properties)) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 205,
+       "text": "            addStreamStateChangeListener(kafkaStreams);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 206,
+       "text": "            startStreamsAndWaitForRunning(kafkaStreams);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 207,
+       "text": "            assertThrows(TimeoutException.class, () -> kafkaStreams.removeStreamThread(Duration.ZERO.minus(DEFAULT_DURATION)));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 208,
+       "text": "        }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 209,
+       "text": "    }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 210,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 183,
+       "new_no": 211,
+       "text": "    @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 184,
+       "new_no": 212,
+       "text": "    public void shouldAddAndRemoveThreadsMultipleTimes() throws InterruptedException {"
+      },
+      {
+       "kind": "context",
+       "old_no": 185,
+       "new_no": 213,
+       "text": "        try (final KafkaStreams kafkaStreams = new KafkaStreams(builder.build(), properties)) {"
+      }
+     ]
+    },
+    {
+     "path": "streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamThreadTest.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -18,6 +18,7 @@ package org.apache.kafka.streams.processor.internals;"
+      },
+      {
+       "kind": "context",
+       "old_no": 18,
+       "new_no": 18,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 19,
+       "new_no": 19,
+       "text": "import org.apache.kafka.clients.admin.MockAdminClient;"
+      },
+      {
+       "kind": "context",
+       "old_no": 20,
+       "new_no": 20,
+       "text": "import org.apache.kafka.clients.consumer.Consumer;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 21,
+       "text": "import org.apache.kafka.clients.consumer.ConsumerGroupMetadata;"
+      },
+      {
+       "kind": "context",
+       "old_no": 21,
+       "new_no": 22,
+       "text": "import org.apache.kafka.clients.consumer.ConsumerRebalanceListener;"
+      },
+      {
+       "kind": "context",
+       "old_no": 22,
+       "new_no": 23,
+       "text": "import org.apache.kafka.clients.consumer.ConsumerRecord;"
+      },
+      {
+       "kind": "context",
+       "old_no": 23,
+       "new_no": 24,
+       "text": "import org.apache.kafka.clients.consumer.ConsumerRecords;"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -95,6 +96,7 @@ import java.util.HashSet;"
+      },
+      {
+       "kind": "context",
+       "old_no": 95,
+       "new_no": 96,
+       "text": "import java.util.LinkedList;"
+      },
+      {
+       "kind": "context",
+       "old_no": 96,
+       "new_no": 97,
+       "text": "import java.util.List;"
+      },
+      {
+       "kind": "context",
+       "old_no": 97,
+       "new_no": 98,
+       "text": "import java.util.Map;"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 99,
+       "text": "import java.util.Optional;"
+      },
+      {
+       "kind": "context",
+       "old_no": 98,
+       "new_no": 100,
+       "text": "import java.util.Properties;"
+      },
+      {
+       "kind": "context",
+       "old_no": 99,
+       "new_no": 101,
+       "text": "import java.util.Set;"
+      },
+      {
+       "kind": "context",
+       "old_no": 100,
+       "new_no": 102,
+       "text": "import java.util.UUID;"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -469,7 +471,11 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 469,
+       "new_no": 471,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 470,
+       "new_no": 472,
+       "text": "        final StreamsConfig config = new StreamsConfig(props);"
+      },
+      {
+       "kind": "context",
+       "old_no": 471,
+       "new_no": 473,
+       "text": "        final Consumer<byte[], byte[]> consumer = EasyMock.createNiceMock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 474,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 475,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 476,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "context",
+       "old_no": 472,
+       "new_no": 477,
+       "text": "        final TaskManager taskManager = mockTaskManagerCommit(consumer, 1, 1);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 478,
+       "text": "        EasyMock.replay(consumer, consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 473,
+       "new_no": 479,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 474,
+       "new_no": 480,
+       "text": "        final StreamsMetricsImpl streamsMetrics ="
+      },
+      {
+       "kind": "context",
+       "old_no": 475,
+       "new_no": 481,
+       "text": "            new StreamsMetricsImpl(metrics, CLIENT_ID, StreamsConfig.METRICS_LATEST, mockTime);"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -514,9 +520,14 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 514,
+       "new_no": 520,
+       "text": "        "
+      },
+      {
+       "kind": "context",
+       "old_no": 515,
+       "new_no": 521,
+       "text": "        final Consumer<byte[], byte[]> mockConsumer = EasyMock.createNiceMock(Consumer.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 516,
+       "new_no": 522,
+       "text": "        expect(mockConsumer.poll(anyObject())).andStubReturn(ConsumerRecords.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 523,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 524,
+       "text": "        expect(mockConsumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 525,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 526,
+       "text": "        EasyMock.replay(consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 517,
+       "new_no": 527,
+       "text": "        final EasyMockConsumerClientSupplier mockClientSupplier = new EasyMockConsumerClientSupplier(mockConsumer);"
+      },
+      {
+       "kind": "context",
+       "old_no": 518,
+       "new_no": 528,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 519,
+       "new_no": 529,
+       "text": "        mockClientSupplier.setCluster(createCluster());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 530,
+       "text": "        EasyMock.replay(mockConsumer);"
+      },
+      {
+       "kind": "context",
+       "old_no": 520,
+       "new_no": 531,
+       "text": "        final StreamThread thread = StreamThread.create("
+      },
+      {
+       "kind": "context",
+       "old_no": 521,
+       "new_no": 532,
+       "text": "            internalTopologyBuilder,"
+      },
+      {
+       "kind": "context",
+       "old_no": 522,
+       "new_no": 533,
+       "text": "            config,"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -536,7 +547,7 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 536,
+       "new_no": 547,
+       "text": "        );"
+      },
+      {
+       "kind": "context",
+       "old_no": 537,
+       "new_no": 548,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 538,
+       "new_no": 549,
+       "text": "        mockConsumer.enforceRebalance();"
+      },
+      {
+       "kind": "del",
+       "old_no": 539,
+       "new_no": null,
+       "text": "        EasyMock.replay(mockConsumer);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 550,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 540,
+       "new_no": 551,
+       "text": "        mockClientSupplier.nextRebalanceMs().set(mockTime.milliseconds() - 1L);"
+      },
+      {
+       "kind": "context",
+       "old_no": 541,
+       "new_no": 552,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 542,
+       "new_no": 553,
+       "text": "        thread.start();"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -709,6 +720,10 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 709,
+       "new_no": 720,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 710,
+       "new_no": 721,
+       "text": "        final StreamsConfig config = new StreamsConfig(props);"
+      },
+      {
+       "kind": "context",
+       "old_no": 711,
+       "new_no": 722,
+       "text": "        final Consumer<byte[], byte[]> consumer = EasyMock.createNiceMock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 723,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 724,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 725,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 726,
+       "text": "        EasyMock.replay(consumer, consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 712,
+       "new_no": 727,
+       "text": "        final TaskManager taskManager = mockTaskManagerCommit(consumer, 1, 0);"
+      },
+      {
+       "kind": "context",
+       "old_no": 713,
+       "new_no": 728,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 714,
+       "new_no": 729,
+       "text": "        final StreamsMetricsImpl streamsMetrics ="
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -752,6 +767,10 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 752,
+       "new_no": 767,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 753,
+       "new_no": 768,
+       "text": "        final StreamsConfig config = new StreamsConfig(props);"
+      },
+      {
+       "kind": "context",
+       "old_no": 754,
+       "new_no": 769,
+       "text": "        final Consumer<byte[], byte[]> consumer = EasyMock.createNiceMock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 770,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 771,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 772,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 773,
+       "text": "        EasyMock.replay(consumer, consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 755,
+       "new_no": 774,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 756,
+       "new_no": 775,
+       "text": "        final StreamsMetricsImpl streamsMetrics ="
+      },
+      {
+       "kind": "context",
+       "old_no": 757,
+       "new_no": 776,
+       "text": "            new StreamsMetricsImpl(metrics, CLIENT_ID, StreamsConfig.METRICS_LATEST, mockTime);"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -976,6 +995,10 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 976,
+       "new_no": 995,
+       "text": "    @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 977,
+       "new_no": 996,
+       "text": "    public void shouldShutdownTaskManagerOnClose() {"
+      },
+      {
+       "kind": "context",
+       "old_no": 978,
+       "new_no": 997,
+       "text": "        final Consumer<byte[], byte[]> consumer = EasyMock.createNiceMock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 998,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 999,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1000,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1001,
+       "text": "        EasyMock.replay(consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 979,
+       "new_no": 1002,
+       "text": "        final TaskManager taskManager = EasyMock.createNiceMock(TaskManager.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 980,
+       "new_no": 1003,
+       "text": "        taskManager.shutdown(true);"
+      },
+      {
+       "kind": "context",
+       "old_no": 981,
+       "new_no": 1004,
+       "text": "        EasyMock.expectLastCall();"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1078,6 +1101,10 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1078,
+       "new_no": 1101,
+       "text": "    @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 1079,
+       "new_no": 1102,
+       "text": "    public void shouldShutdownTaskManagerOnCloseWithoutStart() {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1080,
+       "new_no": 1103,
+       "text": "        final Consumer<byte[], byte[]> consumer = EasyMock.createNiceMock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1104,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1105,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1106,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1107,
+       "text": "        EasyMock.replay(consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1081,
+       "new_no": 1108,
+       "text": "        final TaskManager taskManager = EasyMock.createNiceMock(TaskManager.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1082,
+       "new_no": 1109,
+       "text": "        taskManager.shutdown(true);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1083,
+       "new_no": 1110,
+       "text": "        EasyMock.expectLastCall();"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -1111,6 +1138,10 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1111,
+       "new_no": 1138,
+       "text": "    @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 1112,
+       "new_no": 1139,
+       "text": "    public void shouldOnlyShutdownOnce() {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1113,
+       "new_no": 1140,
+       "text": "        final Consumer<byte[], byte[]> consumer = EasyMock.createNiceMock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1141,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1142,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1143,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1144,
+       "text": "        EasyMock.replay(consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1114,
+       "new_no": 1145,
+       "text": "        final TaskManager taskManager = EasyMock.createNiceMock(TaskManager.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1115,
+       "new_no": 1146,
+       "text": "        taskManager.shutdown(true);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1116,
+       "new_no": 1147,
+       "text": "        EasyMock.expectLastCall();"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2102,9 +2133,19 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2102,
+       "new_no": 2133,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 2103,
+       "new_no": 2134,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2104,
+       "new_no": 2135,
+       "text": "    @Test"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2136,
+       "text": "    @SuppressWarnings(\"unchecked\")"
+      },
+      {
+       "kind": "context",
+       "old_no": 2105,
+       "new_no": 2137,
+       "text": "    public void shouldCatchHandleCorruptionOnTaskCorruptedExceptionPath() {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2106,
+       "new_no": 2138,
+       "text": "        final TaskManager taskManager = EasyMock.createNiceMock(TaskManager.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2139,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2107,
+       "new_no": 2140,
+       "text": "        final Consumer<byte[], byte[]> consumer = mock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2141,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2142,
+       "text": "        consumer.subscribe((Collection<String>) anyObject(), anyObject());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2143,
+       "text": "        EasyMock.expectLastCall().anyTimes();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2144,
+       "text": "        consumer.unsubscribe();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2145,
+       "text": "        EasyMock.expectLastCall().anyTimes();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2146,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2147,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2148,
+       "text": "        EasyMock.replay(consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2108,
+       "new_no": 2149,
+       "text": "        final Task task1 = mock(Task.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2109,
+       "new_no": 2150,
+       "text": "        final Task task2 = mock(Task.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2110,
+       "new_no": 2151,
+       "text": "        final TaskId taskId1 = new TaskId(0, 0);"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2121,7 +2162,7 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2121,
+       "new_no": 2162,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2122,
+       "new_no": 2163,
+       "text": "        taskManager.handleCorruption(corruptedTasksWithChangelogs);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2123,
+       "new_no": 2164,
+       "text": ""
+      },
+      {
+       "kind": "del",
+       "old_no": 2124,
+       "new_no": null,
+       "text": "        EasyMock.replay(task1, task2, taskManager);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2165,
+       "text": "        EasyMock.replay(task1, task2, taskManager, consumer);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2125,
+       "new_no": 2166,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2126,
+       "new_no": 2167,
+       "text": "        final StreamsMetricsImpl streamsMetrics ="
+      },
+      {
+       "kind": "context",
+       "old_no": 2127,
+       "new_no": 2168,
+       "text": "            new StreamsMetricsImpl(metrics, CLIENT_ID, StreamsConfig.METRICS_LATEST, mockTime);"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2158,9 +2199,18 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2158,
+       "new_no": 2199,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 2159,
+       "new_no": 2200,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2160,
+       "new_no": 2201,
+       "text": "    @Test"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2202,
+       "text": "    @SuppressWarnings(\"unchecked\")"
+      },
+      {
+       "kind": "context",
+       "old_no": 2161,
+       "new_no": 2203,
+       "text": "    public void shouldCatchTaskMigratedExceptionOnOnTaskCorruptedExceptionPath() {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2162,
+       "new_no": 2204,
+       "text": "        final TaskManager taskManager = EasyMock.createNiceMock(TaskManager.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2163,
+       "new_no": 2205,
+       "text": "        final Consumer<byte[], byte[]> consumer = mock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2206,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2207,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2208,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2209,
+       "text": "        consumer.subscribe((Collection<String>) anyObject(), anyObject());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2210,
+       "text": "        EasyMock.expectLastCall().anyTimes();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2211,
+       "text": "        consumer.unsubscribe();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2212,
+       "text": "        EasyMock.expectLastCall().anyTimes();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2213,
+       "text": "        EasyMock.replay(consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2164,
+       "new_no": 2214,
+       "text": "        final Task task1 = mock(Task.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2165,
+       "new_no": 2215,
+       "text": "        final Task task2 = mock(Task.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2166,
+       "new_no": 2216,
+       "text": "        final TaskId taskId1 = new TaskId(0, 0);"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2182,7 +2232,7 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2182,
+       "new_no": 2232,
+       "text": "        taskManager.handleLostAll();"
+      },
+      {
+       "kind": "context",
+       "old_no": 2183,
+       "new_no": 2233,
+       "text": "        expectLastCall();"
+      },
+      {
+       "kind": "context",
+       "old_no": 2184,
+       "new_no": 2234,
+       "text": ""
+      },
+      {
+       "kind": "del",
+       "old_no": 2185,
+       "new_no": null,
+       "text": "        EasyMock.replay(task1, task2, taskManager);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2235,
+       "text": "        EasyMock.replay(task1, task2, taskManager, consumer);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2186,
+       "new_no": 2236,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2187,
+       "new_no": 2237,
+       "text": "        final StreamsMetricsImpl streamsMetrics ="
+      },
+      {
+       "kind": "context",
+       "old_no": 2188,
+       "new_no": 2238,
+       "text": "            new StreamsMetricsImpl(metrics, CLIENT_ID, StreamsConfig.METRICS_LATEST, mockTime);"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2222,6 +2272,10 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2222,
+       "new_no": 2272,
+       "text": "    public void shouldNotCommitNonRunningNonRestoringTasks() {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2223,
+       "new_no": 2273,
+       "text": "        final TaskManager taskManager = EasyMock.createNiceMock(TaskManager.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2224,
+       "new_no": 2274,
+       "text": "        final Consumer<byte[], byte[]> consumer = mock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2275,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2276,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2277,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2278,
+       "text": "        EasyMock.replay(consumer, consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2225,
+       "new_no": 2279,
+       "text": "        final Task task1 = mock(Task.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2226,
+       "new_no": 2280,
+       "text": "        final Task task2 = mock(Task.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2227,
+       "new_no": 2281,
+       "text": "        final Task task3 = mock(Task.class);"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2400,7 +2454,10 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2400,
+       "new_no": 2454,
+       "text": "    @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 2401,
+       "new_no": 2455,
+       "text": "    public void shouldTransmitTaskManagerMetrics() {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2402,
+       "new_no": 2456,
+       "text": "        final Consumer<byte[], byte[]> consumer = EasyMock.createNiceMock(Consumer.class);"
+      },
+      {
+       "kind": "del",
+       "old_no": 2403,
+       "new_no": null,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2457,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2458,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2459,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2460,
+       "text": "        EasyMock.replay(consumer, consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2404,
+       "new_no": 2461,
+       "text": "        final TaskManager taskManager = EasyMock.createNiceMock(TaskManager.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2405,
+       "new_no": 2462,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2406,
+       "new_no": 2463,
+       "text": "        final MetricName testMetricName = new MetricName(\"test_metric\", \"\", \"\", new HashMap<>());"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2413,7 +2470,7 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2413,
+       "new_no": 2470,
+       "text": "        final Map<MetricName, Metric> dummyProducerMetrics = singletonMap(testMetricName, testMetric);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2414,
+       "new_no": 2471,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2415,
+       "new_no": 2472,
+       "text": "        expect(taskManager.producerMetrics()).andReturn(dummyProducerMetrics);"
+      },
+      {
+       "kind": "del",
+       "old_no": 2416,
+       "new_no": null,
+       "text": "        EasyMock.replay(taskManager, consumer);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2473,
+       "text": "        EasyMock.replay(taskManager);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2417,
+       "new_no": 2474,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2418,
+       "new_no": 2475,
+       "text": "        final StreamsMetricsImpl streamsMetrics ="
+      },
+      {
+       "kind": "context",
+       "old_no": 2419,
+       "new_no": 2476,
+       "text": "            new StreamsMetricsImpl(metrics, CLIENT_ID, StreamsConfig.METRICS_LATEST, mockTime);"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2450,6 +2507,10 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2450,
+       "new_no": 2507,
+       "text": "            brokers(cluster).clusterId(null).build();"
+      },
+      {
+       "kind": "context",
+       "old_no": 2451,
+       "new_no": 2508,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2452,
+       "new_no": 2509,
+       "text": "        final Consumer<byte[], byte[]> consumer = EasyMock.createNiceMock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2510,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2511,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2512,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2513,
+       "text": "        EasyMock.replay(consumer, consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2453,
+       "new_no": 2514,
+       "text": "        final TaskManager taskManager = EasyMock.createNiceMock(TaskManager.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2454,
+       "new_no": 2515,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2455,
+       "new_no": 2516,
+       "text": "        final StreamsMetricsImpl streamsMetrics ="
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2481,7 +2542,7 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2481,
+       "new_no": 2542,
+       "text": "            null,"
+      },
+      {
+       "kind": "context",
+       "old_no": 2482,
+       "new_no": 2543,
+       "text": "            new MockTime());"
+      },
+      {
+       "kind": "context",
+       "old_no": 2483,
+       "new_no": 2544,
+       "text": ""
+      },
+      {
+       "kind": "del",
+       "old_no": 2484,
+       "new_no": null,
+       "text": "        EasyMock.replay(taskManager, consumer);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2545,
+       "text": "        EasyMock.replay(taskManager);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2485,
+       "new_no": 2546,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2486,
+       "new_no": 2547,
+       "text": "        adminClient.setMockMetrics(testMetricName, testMetric);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2487,
+       "new_no": 2548,
+       "text": "        final Map<MetricName, Metric> adminClientMetrics = thread.adminClientMetrics();"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2500,6 +2561,10 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2500,
+       "new_no": 2561,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 2501,
+       "new_no": 2562,
+       "text": "    public void runAndVerifyFailedStreamThreadRecording(final boolean shouldFail) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2502,
+       "new_no": 2563,
+       "text": "        final Consumer<byte[], byte[]> consumer = EasyMock.createNiceMock(Consumer.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2564,
+       "text": "        final ConsumerGroupMetadata consumerGroupMetadata = mock(ConsumerGroupMetadata.class);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2565,
+       "text": "        expect(consumer.groupMetadata()).andStubReturn(consumerGroupMetadata);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2566,
+       "text": "        expect(consumerGroupMetadata.groupInstanceId()).andReturn(Optional.empty());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2567,
+       "text": "        EasyMock.replay(consumer, consumerGroupMetadata);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2503,
+       "new_no": 2568,
+       "text": "        final TaskManager taskManager = EasyMock.createNiceMock(TaskManager.class);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2504,
+       "new_no": 2569,
+       "text": "        final StreamsMetricsImpl streamsMetrics ="
+      },
+      {
+       "kind": "context",
+       "old_no": 2505,
+       "new_no": 2570,
+       "text": "            new StreamsMetricsImpl(metrics, CLIENT_ID, StreamsConfig.METRICS_LATEST, mockTime);"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -2552,7 +2617,7 @@ public class StreamThreadTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 2552,
+       "new_no": 2617,
+       "text": "        expect(taskManager.tasks())"
+      },
+      {
+       "kind": "context",
+       "old_no": 2553,
+       "new_no": 2618,
+       "text": "            .andReturn(Collections.singletonMap(taskId, runningTask)).times(numberOfCommits);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2554,
+       "new_no": 2619,
+       "text": "        expect(taskManager.commit(Collections.singleton(runningTask))).andReturn(commits).times(numberOfCommits);"
+      },
+      {
+       "kind": "del",
+       "old_no": 2555,
+       "new_no": null,
+       "text": "        EasyMock.replay(taskManager, consumer, runningTask);"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 2620,
+       "text": "        EasyMock.replay(taskManager, runningTask);"
+      },
+      {
+       "kind": "context",
+       "old_no": 2556,
+       "new_no": 2621,
+       "text": "        return taskManager;"
+      },
+      {
+       "kind": "context",
+       "old_no": 2557,
+       "new_no": 2622,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 2558,
+       "new_no": 2623,
+       "text": ""
+      }
+     ]
+    }
+   ],
+   "lit": [
+    {
+     "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamThread.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -1061,6 +1076,9 @@ public class StreamThread extends Thread {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1061,
+       "new_no": 1076,
+       "text": "        } catch (final Throwable e) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1062,
+       "new_no": 1077,
+       "text": "            log.error(\"Failed to close changelog reader due to the following error:\", e);"
+      },
+      {
+       "kind": "context",
+       "old_no": 1063,
+       "new_no": 1078,
+       "text": "        }"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1079,
+       "text": "        if (leaveGroupRequested.get()) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1080,
+       "text": "            mainConsumer.unsubscribe();"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 1081,
+       "text": "        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 1064,
+       "new_no": 1082,
+       "text": "        try {"
+      },
+      {
+       "kind": "context",
+       "old_no": 1065,
+       "new_no": 1083,
+       "text": "            mainConsumer.close();"
+      },
+      {
+       "kind": "context",
+       "old_no": 1066,
+       "new_no": 1084,
+       "text": "        } catch (final Throwable e) {"
       }
      ]
     }
