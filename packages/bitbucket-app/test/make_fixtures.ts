@@ -33,7 +33,7 @@ const d: drill_deps = {
 
 const write = (name: string, data: Record<string, unknown>) => writeFileSync(join(OUT, `${name}.json`), JSON.stringify(data, null, 1));
 const me = () => d.hash_id(ME);
-const room = async (b: batch_record | null) => ({ author: { active: false, is_you: false, until: null }, headline: HEADLINE, batch: b ? view_of(b, HTML) : null, team: await team_view(store, WS, await me()) });
+const room = async (b: batch_record | null) => ({ dealing: { on: false, changed_at: '' }, author: { active: false, is_you: false, until: null }, headline: HEADLINE, batch: b ? view_of(b, HTML) : null, team: await team_view(store, WS, await me()) });
 
 const main = async () => {
   mkdirSync(OUT, { recursive: true });

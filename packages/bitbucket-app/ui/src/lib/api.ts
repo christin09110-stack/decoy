@@ -8,7 +8,7 @@ export type { open_reveal, reveal_result, sealed_reveal, batch_view, card_view, 
 
 export type headline = { misses: number; of: number; text: string; source_url: string };
 export type author_view = { active: boolean; is_you: boolean; until: string | null };
-export type room_data = { headline: headline; batch: batch_view | null; team: team_view; author?: author_view };
+export type room_data = { headline: headline; batch: batch_view | null; team: team_view; author?: author_view; dealing?: { on: boolean; changed_at: string } };
 export type panel_data =
   | { kind: 'drill'; tray: string; batch_id: string; reveal: reveal_result; ready: boolean }
   | { kind: 'real'; card: card_view };
@@ -36,6 +36,7 @@ export const api = {
   sit: () => call<room_data>('sit'),
   load: () => call<room_data>('load'),
   volunteer: () => call<room_data>('volunteer'),
+  dealing: (on: boolean) => call<room_data>('dealing', { on }),
   reveal: (batch_id: string) => call<reveal_result>('reveal', { batch_id }),
   panel: () => call<panel_data>('panel'),
   card: () => call<card_view>('card'),

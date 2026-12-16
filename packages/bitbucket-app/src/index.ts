@@ -16,6 +16,7 @@ import type { batch_record, kv, repo_record } from './store';
 import { card_view, team_view } from './team';
 import { merge_verdict, on_fulfilled } from './events';
 import { run_harness } from './harness';
+import { deal_round, dealing_of, members_via, set_dealing } from './dealing';
 
 const store: kv = {
   get: async <t>(k: string) => (await kvs.get(k)) as t | undefined,
@@ -128,6 +129,7 @@ const room = async (c: ctx) => {
   const b = await current_batch(store, ws, reviewer);
   const author = await active_author(deps, ws);
   return {
+    dealing: await dealing_of(store, ws),
     author: { active: Boolean(author), is_you: author?.account_id === me, until: author ? new Date(Date.parse(author.since) + 14 * 86_400_000).toISOString().slice(0, 10) : null },
     headline: HEADLINE,
     batch: b ? view_of(b, repo?.html ?? '') : null,
@@ -150,6 +152,13 @@ resolver.define('load', async ({ context }) => {
   const ws = workspace_of(c);
   const b = await current_batch(store, ws, await hash_id(caller(c)));
   if (b && b.status === 'loading') await load_step(deps, b.batch_id, caller(c));
+  return room(c);
+});
+
+resolver.define('dealing', async ({ payload, context }) => {
+  const c = context as ctx;
+  caller(c);
+  await set_dealing(deps, workspace_of(c), Boolean((payload as { on?: boolean }).on));
   return room(c);
 });
 
@@ -220,3 +229,9 @@ export const merge_check = async (event: { pullrequest?: { source?: { branch?: {
 /** Development-only harness (refuses unless DECOY_HARNESS=1 in that environment). */
 export const harness = async (event: { queryParameters?: Record<string, string[] | string>; body?: string }) =>
   run_harness(event, { ...deps, send_as_app });
+
+/** Daily: deal unasked drills in workspaces that turned dealing on (one batch per member per fortnight). */
+export const daily_deal = async () => {
+  const n = await deal_round(deps, members_via(bb));
+  console.log(JSON.stringify({ at: 'daily_deal', dealt: n }));
+};

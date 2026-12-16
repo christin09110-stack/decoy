@@ -5,6 +5,7 @@ import { bb_api } from '../src/bb_rest';
 import { active_author, DRILL_REPO, load_batch, load_step, start_sitting, toggle_author, tray_description, tray_title, view_of } from '../src/drill';
 import type { drill_deps } from '../src/drill';
 import { merge_verdict, on_fulfilled } from '../src/events';
+import { deal_round, dealing_of, set_dealing } from '../src/dealing';
 import { decision_from_pr, positions_from_comments, reveal, settle_from_event } from '../src/reveal';
 import type { open_reveal } from '../src/reveal';
 import { keys } from '../src/store';
@@ -346,5 +347,27 @@ describe('volunteer drill author', () => {
     const { d, used } = with_author();
     await sit(d);
     expect(used).toEqual([]);
+  });
+});
+
+describe('drills in the live queue', () => {
+  it('deals one batch to each member once per fortnight, skipping the volunteer author', async () => {
+    const { world, d, store } = setup();
+    for (const who of ['acc-2', 'acc-3', 'acc-vol']) world.users.set(who, `{${who}}`);
+    await set_dealing(d, WS, true);
+    await toggle_author(d, WS, 'acc-vol');
+    const members = async () => ['acc-judge', 'acc-2', 'acc-3', 'acc-vol'];
+    expect(await deal_round(d, members, 10)).toBe(3);
+    expect(world.repos.get(DRILL_REPO)!.prs).toHaveLength(9);
+    expect(await deal_round(d, members, 10)).toBe(0);
+    expect((await dealing_of(store, WS)).on).toBe(true);
+  });
+  it('respects the budget and the off switch', async () => {
+    const { world, d } = setup();
+    world.users.set('acc-2', '{acc-2}');
+    await set_dealing(d, WS, true);
+    expect(await deal_round(d, async () => ['acc-judge', 'acc-2'], 1)).toBe(1);
+    await set_dealing(d, WS, false);
+    expect(await deal_round(d, async () => ['acc-2'], 5)).toBe(0);
   });
 });

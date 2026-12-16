@@ -128,6 +128,11 @@ export const bb_api = (send: send_fn) => {
 
     diffstat: (ws: string, repo: string, id: number) => paged<bb_diffstat>(`${repo_path(ws, repo)}/pullrequests/${id}/diffstat?pagelen=100`, 'diffstat'),
 
+    member_ids: async (ws: string): Promise<string[]> =>
+      (await paged<{ user?: { account_id?: string; type?: string } }>(`/2.0/workspaces/${enc(ws)}/members?pagelen=100`, 'members'))
+        .filter((m) => m.user?.type !== 'app_user')
+        .flatMap((m) => (m.user?.account_id ? [m.user.account_id] : [])),
+
     user_uuid: async (account_id: string): Promise<string | null> => {
       const r = await send('GET', `/2.0/users/${enc(account_id)}`);
       if (r.status !== 200) return null;

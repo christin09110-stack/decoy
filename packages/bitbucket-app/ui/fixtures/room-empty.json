@@ -1,5 +1,9 @@
 {
  "room": {
+  "dealing": {
+   "on": false,
+   "changed_at": ""
+  },
   "author": {
    "active": false,
    "is_you": false,

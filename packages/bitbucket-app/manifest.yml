@@ -36,6 +36,10 @@ modules:
       events:
         - avi:bitbucket:updated:pullrequest-reviewer-status
         - avi:bitbucket:fulfilled:pullrequest
+  scheduledTrigger:
+    - key: decoy-daily-deal
+      function: daily-deal
+      interval: day
   webtrigger:
     - key: decoy-harness
       function: harness
@@ -44,6 +48,9 @@ modules:
   function:
     - key: harness
       handler: index.harness
+    - key: daily-deal
+      handler: index.daily_deal
+      timeoutSeconds: 600
     - key: resolver
       handler: index.handler
     - key: events
