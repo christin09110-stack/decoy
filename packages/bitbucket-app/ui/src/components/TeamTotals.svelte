@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { team_view } from '../lib/api';
-  import { plural } from '../lib/format';
 
   let { team }: { team: team_view } = $props();
   const thirds = [
@@ -49,6 +48,10 @@
     </div>
   {/if}
   {#if team.you.decoys > 0}
-    <p class="mt-4">You caught {team.you.hits.count} of {team.you.hits.of} bugs and raised {plural(team.you.false_alarms.count, 'false alarm')}.</p>
+    <div class="card mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1 p-4">
+      <p class="font-semibold">Your drills</p>
+      <p>Bugs caught: <strong>{team.you.hits.count} of {team.you.hits.of}</strong></p>
+      <p>False alarms: <strong>{team.you.false_alarms.count} of {team.you.false_alarms.of}</strong> clean pull requests</p>
+    </div>
   {/if}
 </section>

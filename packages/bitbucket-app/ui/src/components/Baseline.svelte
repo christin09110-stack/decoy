@@ -16,8 +16,16 @@
         ? { mark: 'warning' as const, cls: 'text-warning-icon', text: 'Commented near it, not about it, and approved' }
         : { mark: 'cross' as const, cls: 'text-danger-icon', text: 'No comment near it; approved' },
   );
-  // Log scale so 4 days and 946 days both read: 4 days is a short bar, 946 nearly full.
-  const width = $derived(Math.round(12 + 88 * Math.min(1, Math.log(d.days_to_fix + 1) / Math.log(1000))));
+  // A labelled log scale from 1 day to 3 years, so 4 days and 946 days both read honestly.
+  const MAX = 1095;
+  const pos = (days: number) => Math.min(100, (100 * Math.log(Math.max(1, days))) / Math.log(MAX));
+  const width = $derived(Math.max(2, pos(d.days_to_fix)));
+  const ticks = [
+    { days: 7, label: '1 week' },
+    { days: 30, label: '1 month' },
+    { days: 365, label: '1 year' },
+    { days: MAX, label: '3 years' },
+  ];
 </script>
 
 <div class="card mt-5 overflow-hidden" role="group" aria-label="How this change was reviewed">
@@ -43,12 +51,12 @@
     {/if}
   </dl>
   <div class="border-t border-border bg-sunken px-4 py-3">
-    <div class="flex items-center gap-3">
-      <span class="shrink-0 text-sm text-subtle">Shipped {long_date(d.merged_on)}</span>
-      <div class="relative h-2 flex-1 rounded-full bg-neutral" aria-hidden="true">
-        <div class="absolute inset-y-0 left-0 rounded-full bg-lit-border" style="width: {width}%"></div>
-      </div>
-      <span class="shrink-0 text-sm font-semibold">Found {plural(d.days_to_fix, 'day')} later</span>
+    <p class="text-sm"><span class="text-subtle">Shipped {long_date(d.merged_on)}.</span> <strong>Found {plural(d.days_to_fix, 'day')} later.</strong></p>
+    <div class="relative mt-2 h-2 rounded-full bg-neutral" aria-hidden="true">
+      <div class="absolute inset-y-0 left-0 rounded-full bg-lit-border" style="width: {width}%"></div>
+    </div>
+    <div class="relative mt-1 h-4 text-xs text-subtle" aria-hidden="true">
+      {#each ticks as t (t.days)}<span class="absolute -translate-x-full whitespace-nowrap" style="left: {pos(t.days)}%">{t.label}</span>{/each}
     </div>
   </div>
 </div>

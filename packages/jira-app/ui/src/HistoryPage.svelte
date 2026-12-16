@@ -75,8 +75,8 @@
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="mt-0.5 shrink-0 text-success-icon"><circle cx="8" cy="8" r="7" fill="currentColor" /><path d="M5 8.2l2 2 4-4.4" stroke="var(--ds-surface)" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
         <div>
           <p class="font-semibold">{data.history.length} bugs are in project {data.loaded?.project ?? done?.project}, {missed} with no comment on the broken lines</p>
-          <p class="mt-1">Search with <code class="font-mono text-sm">"Slipped past review.Outcome" = missed</code></p>
-          <a class="btn-default mt-3 no-underline hover:no-underline" href={jql} target="_top" onclick={(e) => open_in_jira(jql, e)}>Open the {missed} in Jira</a>
+          <p class="mt-1">Each one has a Slipped past review field you can search and filter on.</p>
+          <a class="btn-primary mt-3 no-underline hover:no-underline" href={jql} target="_top" onclick={(e) => open_in_jira(jql, e)}>Open the {missed} in Jira</a>
         </div>
       </div>
     {:else if confirming}
@@ -122,6 +122,7 @@
       <ul class="mt-3 max-w-copy list-disc space-y-2 pl-5 text-subtle">
         <li>Each bug was traced back to the reviewed pull request that introduced it, using a rule fixed before any review was read. A review comment within three lines of the code that later broke counts, typo notes included.</li>
         <li>Of the 18 changes that did get a comment there, only 4 comments were about the defect (one reader's judgement, made after the count).</li>
+        <li>To search the field yourself: <code class="font-mono text-sm">"Slipped past review.Outcome" = missed</code> (or <code class="font-mono text-sm">= commented</code>).</li>
         <li>Coding agents can sit Decoy's review drills through this app's MCP server once an org admin turns on tools under Connected apps → Decoy for Jira. Ask Rovo's Drill coach about any bug on this page.</li>
       </ul>
     </details>

@@ -51,6 +51,6 @@
   {/if}
 
   {#if !compact && reveal.you.sittings > 1}
-    <p class="mt-6 text-subtle">All your drills so far: you caught {reveal.you.hits.count} of {reveal.you.hits.of} bugs and raised {plural(reveal.you.false_alarms.count, 'false alarm')}.</p>
+    <p class="mt-6 text-subtle">All your drills so far: you caught {reveal.you.hits.count} of {reveal.you.hits.of} {reveal.you.hits.of === 1 ? 'bug' : 'bugs'} and raised {plural(reveal.you.false_alarms.count, 'false alarm')}.</p>
   {/if}
 </section>

@@ -27,7 +27,7 @@ for (const m of MODES) {
       await expect(page.getByText('Approved', { exact: true })).toBeVisible();
       await expect(room.next_button()).toHaveCount(1);
       await expect(page.getByText('To review', { exact: true })).toHaveCount(1);
-      await expect(room.result_button()).toBeDisabled();
+      await expect(room.result_button()).toHaveCount(0);
       await expect(page.getByText('1 of 3 reviewed')).toBeVisible();
       expect(await room.serious_axe_violations()).toEqual([]);
       await room.shoot(`room-ready-${w}-${m}`);
@@ -57,7 +57,8 @@ for (const m of MODES) {
       const team = new TeamPage(page);
       await team.open('team-three', m, w);
       await expect(page.getByRole('heading', { name: "Your team's review drills" })).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Team settings' })).toBeVisible();
+      await expect(page.getByText('Settings', { exact: true })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Sit a review drill' })).toHaveCount(1);
       expect(await team.serious_axe_violations()).toEqual([]);
       await team.shoot(`team-${w}-${m}`);
     });

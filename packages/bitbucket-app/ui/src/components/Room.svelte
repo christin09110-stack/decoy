@@ -136,25 +136,31 @@
       <div class="mt-8 space-y-3" aria-busy="true" aria-label="Loading"><div class="skeleton h-6 w-1/2"></div><div class="skeleton h-10 w-60"></div></div>
     {/if}
   {:else if data}
-    {#if !batch || batch.status === 'failed'}
-      <div class="{workspace ? 'mt-10' : ''} flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
+    {#if workspace && (!batch || batch.status === 'failed' || (ready && open))}
+      <section class="mt-8" aria-labelledby="drill-h">
+        <h2 id="drill-h" class="text-md font-semibold">{open ? 'Your last drill' : 'Try it yourself'}</h2>
+        {#if open}
+          {@const caught = open.trays.find((t) => t.tray === open.decoy_tray)?.verdict === 'caught'}
+          {@const fa = open.trays.filter((t) => t.verdict === 'false_alarm').length}
+          <p class="mt-1">{caught ? 'You caught the bug' : 'You missed the bug'} ({open.decoy.key}, found {open.decoy.days_to_fix} days later){fa ? `, with ${fa} false alarm${fa === 1 ? '' : 's'}` : ''}. The full result is in each repository's Decoy page.</p>
+        {:else}
+          <p class="mt-1 max-w-copy text-subtle">Review three short pull requests from Apache Kafka, one of which later needed a bug fix. Decoy creates a private kafka-sandbox repository for them.</p>
+        {/if}
+        <button class="btn-primary mt-3 h-10 px-4 text-md" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : open ? 'Sit another drill' : 'Sit a review drill'}</button>
+        {#if batch?.status === 'failed'}<p class="mt-2 text-danger-text" role="alert">The last drill didn't finish setting up: {batch.error}</p>{/if}
+      </section>
+    {:else if !batch || batch.status === 'failed'}
+      <div class="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div class="max-w-copy">
-          {#if workspace}
-            <h2 class="text-xl font-semibold">Sit a review drill</h2>
-          {:else}
-            <h1 class="text-2xl font-semibold">Would your review catch the bug?</h1>
-          {/if}
+          <h1 class="text-2xl font-semibold">Would your review catch the bug?</h1>
           <p class="mt-3 text-md text-subtle">Review three short pull requests from Apache Kafka. One of them later needed a bug fix.</p>
-          <p class="mt-3 text-md">
-            Kafka's own reviewers approved all <strong>{data.headline.decoys}</strong> of these bugs. They commented on the bug in
-            only <strong>{data.headline.about}</strong>.
-          </p>
+          <p class="mt-3 text-md">Kafka's own reviewers approved all <strong>{data.headline.decoys}</strong> of these bugs; only <strong>{data.headline.about}</strong> got a comment on the bug.</p>
           <div class="mt-5">
             <button class="btn-primary h-10 px-4 text-md" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : 'Sit a review drill'}</button>
           </div>
           <p class="mt-3 text-subtle">Decoy creates a private <span class="font-mono text-sm">kafka-sandbox</span> repository with the three pull requests. Setting up takes about a minute.</p>
         </div>
-        {#if !workspace}<Tiles />{/if}
+        <Tiles />
       </div>
       {#if batch?.status === 'failed'}
         <div class="mt-4 max-w-copy">
@@ -163,7 +169,7 @@
           </SectionMessage>
         </div>
       {/if}
-      {#if !workspace}<HowItWorks />{/if}
+      <HowItWorks />
     {:else if loading}
       <h1 class="{workspace ? 'mt-10 text-xl' : 'text-2xl'} font-semibold">Setting up your drill</h1>
       <p class="mt-2 text-subtle">{step_text} This takes about a minute. If it stops moving for two minutes, reload the page and it picks up where it left off.</p>
@@ -192,17 +198,19 @@
         later needed a bug fix.
       </p>
       <div class="mt-4"><PrList {batch} decisions={sealed?.decisions ?? {}} /></div>
-      <div class="mt-4 flex flex-wrap items-center gap-3">
-        <button class="btn-primary" onclick={check} disabled={checking || decided_now < 3}>{checking ? 'Checking…' : 'Show my result'}</button>
-        <p class="text-subtle" aria-live="polite">{decided_now} of 3 reviewed{decided_now < 3 ? '. Your result appears here when all three are done.' : '.'}</p>
-      </div>
+      <p class="mt-4 text-subtle" aria-live="polite">{decided_now} of 3 reviewed.{decided_now < 3 ? ' Your result appears here when all three are done.' : ' Getting your result…'}</p>
     {/if}
 
     {#if error}
       <div class="mt-4 max-w-copy"><SectionMessage appearance="error" title="Something went wrong"><p>{error}</p></SectionMessage></div>
     {/if}
 
-    {#if workspace && data.dealing && data.author && !loading}<Settings dealing={data.dealing} author={data.author} onchange={(r) => (data = r)} />{/if}
+    {#if workspace && data.dealing && data.author && !loading}
+      <details class="mt-10 border-t border-border pt-4">
+        <summary class="cursor-pointer font-medium">Settings</summary>
+        <Settings dealing={data.dealing} author={data.author} onchange={(r) => (data = r)} />
+      </details>
+    {/if}
   {:else}
     <div class="max-w-copy"><SectionMessage appearance="error" title="Decoy couldn't open"><p>{error}</p></SectionMessage></div>
   {/if}

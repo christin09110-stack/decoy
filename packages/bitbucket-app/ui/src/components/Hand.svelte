@@ -19,8 +19,8 @@
     <p class="mt-1 text-sm text-subtle">File {card.mine.start_index} of {card.files.length}. Each reviewer starts at a different file, so every file gets an early reader.</p>
     {#if card.unplayed.length > 0}
       <p class="mt-3 font-semibold">Not commented on yet</p>
-      <ul class="mt-1 space-y-1 text-sm">
-        {#each card.unplayed.slice(0, 6) as f (f)}<li class="flex items-center gap-2"><span class="h-3 w-3 shrink-0 rounded-sm border border-border" aria-hidden="true"></span><a class="truncate font-mono underline" title={f} href={diff_link(f)} target="_top" onclick={(e) => open_url(diff_link(f), e)}>{basename(f)}</a></li>{/each}
+      <ul class="mt-1 list-disc space-y-1.5 pl-5 text-sm">
+        {#each card.unplayed.slice(0, 6) as f (f)}<li><a class="block truncate font-mono" title={f} href={diff_link(f)} target="_top" onclick={(e) => open_url(diff_link(f), e)}>{basename(f)}</a></li>{/each}
         {#if card.unplayed.length > 6}<li class="text-subtle">and {card.unplayed.length - 6} more</li>{/if}
       </ul>
     {/if}

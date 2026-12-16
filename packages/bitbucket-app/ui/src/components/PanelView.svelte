@@ -45,7 +45,7 @@
   });
 </script>
 
-<div class="py-2">
+<div class="px-3 py-2">
   {#if error}
     <p class="text-danger-text" role="alert">Decoy couldn't read this pull request: {error}</p>
   {:else if !data}
@@ -59,7 +59,7 @@
       {@const n = Object.values(data.reveal.decided).filter(Boolean).length}
       <p class="font-semibold">Part of your review drill: {n} of 3 done</p>
       <p class="mt-1 text-subtle">Review it as you normally would. Your result appears here when all three are approved or have changes requested.</p>
-      {#if data.batch}<div class="mt-3"><PrList batch={data.batch} decisions={data.reveal.decisions} compact={true} /></div>{/if}
+      {#if data.batch}<div class="mt-3"><PrList batch={data.batch} decisions={data.reveal.decisions} compact={true} current={data.tray} /></div>{/if}
     {:else}
       <Result reveal={data.reveal} compact={true} />
     {/if}
