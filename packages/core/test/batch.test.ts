@@ -1,5 +1,5 @@
 import fc from 'fast-check';
-import { assign_trays, batch_order, branch_names, days_between, ERA_DAYS, hash32, LIBRARY_SEED, make_token, next_batch, prng, shuffle, tray_of } from '../src/batch';
+import { assign_trays, batch_order, branch_names, QUEUE_BASE, slug_of, days_between, ERA_DAYS, hash32, LIBRARY_SEED, make_token, next_batch, prng, shuffle, tray_of } from '../src/batch';
 import { DRILL_SET } from '../src/library';
 
 const { batches, items } = DRILL_SET;
@@ -71,6 +71,11 @@ describe('assign_trays', () => {
 describe('tokens and branches', () => {
   it('makes tokens from the safe alphabet', () => expect(make_token(prng(1))).toMatch(/^[a-z2-9]{6}$/));
   it('length is configurable', () => expect(make_token(prng(1), 4)).toHaveLength(4));
+  it('queue drills get ordinary-looking branch names', () => {
+    expect(branch_names('k7q2xm', 'B', 'queue', 'Fix: the HOST_PORT pattern, again!')).toEqual({ head: 'fix-the-host-port-pattern-k7q2xmb', base: 'trunk-k7q2xmb' });
+    expect(QUEUE_BASE.test('trunk-k7q2xmb')).toBe(true);
+    expect(slug_of('!!!')).toBe('change');
+  });
   it('names branches so every tray looks the same', () => {
     expect(branch_names('k7q2xm', 'B')).toEqual({ head: 'drill/k7q2xm-b', base: 'drill/base-k7q2xm-b' });
   });

@@ -62,8 +62,9 @@ export const card_view = async (
   const link = await store.get<{ batch_id: string; tray: string }>(keys.pr(repo_uuid, pr_id));
   const [pr, stat, comments] = await Promise.all([api.get_pr(ws, repo, pr_id), api.diffstat(ws, repo, pr_id), api.comments(ws, repo, pr_id)]);
   const files = stat.map((s) => s.new?.path ?? s.old?.path ?? '').filter(Boolean);
-  if (link) {
-    const b = await store.get<batch_record>(keys.batch(link.batch_id));
+  const b = link ? await store.get<batch_record>(keys.batch(link.batch_id)) : undefined;
+  // A practice drill says what it is. A drill dealt into the queue looks like any other pull request until it's decided.
+  if (link && ((b?.mode ?? 'practice') === 'practice' || b?.revealed_at)) {
     return { kind: 'drill', tray: link.tray, files, batch_id: link.batch_id, revealed: Boolean(b?.revealed_at) };
   }
   const reviewers = (pr.participants ?? []).filter((p) => p.role === 'REVIEWER' && p.user?.account_id).map((p) => p.user?.account_id as string);

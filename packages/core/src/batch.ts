@@ -77,10 +77,29 @@ export const make_token = (rand: () => number, length = 6): string => {
   return Array.from({ length }, () => alphabet[Math.floor(rand() * alphabet.length)]).join('');
 };
 
-export const branch_names = (token: string, tray: tray_letter): { readonly head: string; readonly base: string } => {
+/** A short branch slug from a title: lowercase words, at most five. */
+export const slug_of = (title: string): string =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 5)
+    .join('-') || 'change';
+
+/**
+ * Practice drills use drill/… branches. Drills dealt into the review queue use ordinary-looking names: a feature
+ * branch named after the change, into a `trunk-…` base (Kafka's own main branch is trunk), so the header gives
+ * nothing away. Both bases are created by Decoy and never the repository's default branch.
+ */
+export const branch_names = (token: string, tray: tray_letter, mode: 'practice' | 'queue' = 'practice', title = ''): { readonly head: string; readonly base: string } => {
   const t = tray.toLowerCase();
+  if (mode === 'queue') return { head: `${slug_of(title)}-${token}${t}`, base: `trunk-${token}${t}` };
   return { head: `drill/${token}-${t}`, base: `drill/base-${token}-${t}` };
 };
+
+export const QUEUE_BASE = /^trunk-[a-z2-9]{6}[abc]$/;
 
 /** Era check used by the library tests: two dates within this many days count as the same era. */
 export const ERA_DAYS = 183;

@@ -1,4 +1,4 @@
-import { branch_names } from '@decoy/core';
+import { branch_names, item_by_id, QUEUE_BASE } from '@decoy/core';
 import type { tray_letter } from '@decoy/core';
 import type { bb } from './bb_rest';
 import { keys, update } from './store';
@@ -13,13 +13,13 @@ export const on_fulfilled = async (d: { store: kv; bb: bb }, repo_uuid: string, 
     ...(old as batch_record),
     decisions: { ...(old?.decisions ?? {}), [link.tray]: 'merged' },
   }));
-  const names = branch_names(b.token, link.tray);
+  const names = branch_names(b.token, link.tray, b.mode ?? 'practice', item_by_id(b.tray_map[link.tray]).title);
   await d.bb.delete_branch(b.workspace, b.repo_slug, names.head);
   await d.bb.delete_branch(b.workspace, b.repo_slug, names.base);
   return true;
 };
 
 export const merge_verdict = (source: string, destination: string): { success: boolean; message?: string } =>
-  source.startsWith('drill/') || destination.startsWith('drill/base-')
+  source.startsWith('drill/') || destination.startsWith('drill/base-') || QUEUE_BASE.test(destination)
     ? { success: false, message: 'This is a Decoy review drill. Drill pull requests are never merged.' }
     : { success: true };

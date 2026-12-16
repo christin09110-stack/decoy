@@ -44,6 +44,9 @@ describe('rule 5: drills never ship', () => {
   it('a drill head branch is not a target', () => expect(is_safe_target('drill/abc-a', 'main')).toBe(false));
   it('a default branch named like a drill base is still refused', () => expect(is_safe_target('drill/base-x', 'drill/base-x')).toBe(false));
   it('release branches are refused', () => expect(is_safe_target('release/3.9', 'main')).toBe(false));
+  it('queue-drill bases are safe', () => expect(is_safe_target('trunk-k7q2xmb', 'main')).toBe(true));
+  it('a plain trunk is never a target', () => expect(is_safe_target('trunk', 'main')).toBe(false));
+  it('a queue-drill base that is the default branch is refused', () => expect(is_safe_target('trunk-k7q2xmb', 'trunk-k7q2xmb')).toBe(false));
 });
 
 describe('sealed tray map', () => {

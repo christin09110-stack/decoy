@@ -301,6 +301,7 @@ describe('adapters', () => {
   it('merge check blocks drills only', () => {
     expect(merge_verdict('drill/abc-a', 'drill/base-abc-a').success).toBe(false);
     expect(merge_verdict('feature/x', 'main')).toEqual({ success: true });
+    expect(merge_verdict('fix-the-thing-k7q2xmb', 'trunk-k7q2xmb').success).toBe(false);
   });
   it('pull request copy', () => {
     expect(pr_title({ title: 'Fix it' })).toBe('Fix it');
@@ -361,7 +362,11 @@ describe('drills in the live queue', () => {
     const members = async () => ['acc-judge', 'acc-2', 'acc-3', 'acc-vol'];
     expect(await deal_round(d, members, 10)).toBe(3);
     expect(world.repos.get(DRILL_REPO)!.prs).toHaveLength(9);
-    for (const pr of world.repos.get(DRILL_REPO)!.prs) expect(pr.description).not.toMatch(/drill|decoy|one of three/i);
+    for (const pr of world.repos.get(DRILL_REPO)!.prs) {
+      expect(pr.description).not.toMatch(/drill|decoy|one of three/i);
+      expect(pr.source).not.toMatch(/drill/);
+      expect(pr.destination).toMatch(/^trunk-[a-z2-9]{6}[abc]$/);
+    }
     expect(await deal_round(d, members, 10)).toBe(0);
     expect((await dealing_of(store, WS)).on).toBe(true);
   });
@@ -372,5 +377,18 @@ describe('drills in the live queue', () => {
     expect(await deal_round(d, async () => ['acc-judge', 'acc-2'], 1)).toBe(1);
     await set_dealing(d, WS, false);
     expect(await deal_round(d, async () => ['acc-2'], 5)).toBe(0);
+  });
+});
+
+describe('queue drills stay unmarked until decided', () => {
+  it('the PR card treats a queue drill like any pull request', async () => {
+    const { world, d, store } = setup();
+    world.users.set('acc-2', '{acc-2}');
+    await set_dealing(d, WS, true);
+    await deal_round(d, async () => ['acc-2'], 1);
+    const pr = world.repos.get(DRILL_REPO)!.prs[0]!;
+    const repo_uuid = world.repos.get(DRILL_REPO)!.uuid;
+    const c = await card_view(store, d.bb, WS, DRILL_REPO, repo_uuid, pr.id, 'acc-2');
+    expect(c.kind).toBe('deal');
   });
 });

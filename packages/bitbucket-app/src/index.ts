@@ -179,7 +179,7 @@ resolver.define('panel', async ({ context }) => {
       store.get<repo_record>(keys.repo(ws)),
     ]);
     const mine = b && 'sealed' in r;
-    return { kind: 'drill', tray: link.tray, batch_id: link.batch_id, reveal: r, ready: b?.status === 'ready', batch: mine && b ? view_of(b, repo?.html ?? '') : null };
+    return { kind: 'drill', tray: link.tray, batch_id: link.batch_id, reveal: r, ready: b?.status === 'ready', mode: b?.mode ?? 'practice', batch: mine && b ? view_of(b, repo?.html ?? '') : null };
   }
   return { kind: 'real', card: await card_view(store, bb, ws, repo_uuid, repo_uuid, pr_id, caller(c)) };
 });

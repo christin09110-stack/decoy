@@ -179,7 +179,7 @@ const load_tray = async (d0: drill_deps, repo: repo_record, b: batch_record, tra
   const d = as_author ? { ...d0, bb: as_author } : d0;
   const item = item_by_id(b.tray_map[tray]);
   const snap = snapshot_of(item.item_id);
-  const names = branch_names(b.token, tray);
+  const names = branch_names(b.token, tray, b.mode ?? 'practice', item.title);
   const ws = b.workspace;
   if (!is_safe_target(names.base, 'main')) throw new Error(`refusing unsafe target ${names.base}`);
   const base_files = Object.fromEntries(Object.entries(snap.base));

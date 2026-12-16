@@ -53,6 +53,8 @@
   {:else if data.kind === 'drill'}
     {#if 'forbidden' in data.reveal}
       <p class="text-subtle">This pull request is part of someone else's review drill. The result goes only to them.</p>
+    {:else if data.reveal.sealed && data.mode === 'queue'}
+      <!-- A drill dealt into the review queue stays silent until it is decided. -->
     {:else if data.reveal.sealed}
       {@const n = Object.values(data.reveal.decided).filter(Boolean).length}
       <p class="font-semibold">Part of your review drill: {n} of 3 done</p>

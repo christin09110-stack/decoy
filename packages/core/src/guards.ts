@@ -33,7 +33,7 @@ export const within_size = (item: Pick<library_item, 'files'>): boolean => sourc
 
 /** Rule 5: a drill PR may only ever target a drill base branch, never the repo's default branch. */
 export const is_safe_target = (destination: string, default_branch: string): boolean =>
-  destination.startsWith('drill/base-') && destination !== default_branch;
+  (destination.startsWith('drill/base-') || /^trunk-[a-z2-9]{6}[abc]$/.test(destination)) && destination !== default_branch;
 
 /** The tray map stays sealed until every tray has a decision from that reviewer. */
 export const may_unseal = (decisions: readonly string[]): boolean => decisions.length === 3 && decisions.every((d) => d !== 'none');
