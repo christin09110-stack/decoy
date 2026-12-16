@@ -1,9 +1,10 @@
 // Forge entry points for Decoy for Bitbucket. Thin: read the context, build the deps, call the services.
 
-import api, { assumeTrustedRoute } from '@forge/api';
+import api, { assumeTrustedRoute, fetch } from '@forge/api';
 import { kvs } from '@forge/kvs';
 import Resolver from '@forge/resolver';
-import { createHash, randomBytes } from 'crypto';
+import { createHash, createHmac, randomBytes } from 'crypto';
+import type { sitting } from '@decoy/core';
 import { bb_api } from './bb_rest';
 import type { send_fn } from './bb_rest';
 import { current_batch, load_step, start_sitting, view_of } from './drill';
@@ -55,12 +56,24 @@ const salt = async (): Promise<string> => {
 const hash_id = async (account_id: string): Promise<string> =>
   createHash('sha256').update(`${await salt()}:${account_id}`).digest('hex').slice(0, 24);
 
-const deps: drill_deps = {
+/** Team counts (anonymous sittings) to the Jira app's webtrigger, signed with the shared secret. Off unless both
+ * DECOY_JIRA_SYNC_URL and DECOY_HMAC are set. */
+const sync = async (sittings: readonly sitting[]) => {
+  const url = process.env.DECOY_JIRA_SYNC_URL;
+  const secret = process.env.DECOY_HMAC;
+  if (!url || !secret) return;
+  const body = JSON.stringify({ sittings: sittings.map((x) => ({ ...x, batch_id: createHash('sha256').update(x.batch_id).digest('hex').slice(0, 12) })) });
+  const sig = 'sha256=' + createHmac('sha256', secret).update(body).digest('hex');
+  await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Decoy-Signature': sig }, body });
+};
+
+const deps: drill_deps & { sync: typeof sync } = {
   store,
   bb,
   now: () => new Date().toISOString(),
   rand: () => randomBytes(4).readUInt32BE(0) / 4294967296,
   hash_id,
+  sync,
 };
 
 type ctx = {
@@ -167,7 +180,7 @@ export const on_event = async (event: bb_event) => {
   const repo_uuid = event.repository?.uuid ?? '';
   const pr_id = event.pullrequest?.id ?? 0;
   if (event.eventType === 'avi:bitbucket:updated:pullrequest-reviewer-status' && event.actor?.accountId) {
-    await settle_from_event({ store, bb, now: deps.now, hash_id }, repo_uuid, pr_id, event.actor.accountId);
+    await settle_from_event({ store, bb, now: deps.now, hash_id, sync }, repo_uuid, pr_id, event.actor.accountId);
   }
   if (event.eventType === 'avi:bitbucket:fulfilled:pullrequest') {
     await on_fulfilled({ store, bb }, repo_uuid, pr_id);

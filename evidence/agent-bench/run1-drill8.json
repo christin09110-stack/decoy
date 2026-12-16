@@ -1,0 +1,8 @@
+{
+ "run": 1,
+ "drill": 8,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 47422,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignor.java\",\"line\":643,\"why\":\"This passes a Stream to the logger, not the tasks in it. The log will print the stream object (e.g. java.util.stream.ReferencePipeline$2@1a2b3c), not the stateless task IDs. Collect it first, e.g. .collect(Collectors.toSet()).\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamsPartitionAssignor.java\",\"line\":631,\"why\":\"reduce(Integer::sum) returns an Optional<Integer>, so the log will read 'Optional[3] consumers'. Use mapToInt(ClientState::capacity).sum() instead.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T01:02:44.007Z"
+}

@@ -1,0 +1,8 @@
+{
+ "run": 2,
+ "drill": 5,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 30085,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/clients/admin/KafkaAdminClient.java\",\"line\":2329,\"why\":\"KafkaFuture.whenComplete hands the callback the real exception, already unwrapped. Before this change, getCause() was needed to unwrap an ExecutionException, but here it drops the real error and usually returns null. Then completeAllExceptionally(..., null) either throws or fails the futures with null. Because whenComplete swallows that, the topic futures can stay incomplete forever. Pass `exception` directly.\"},{\"path\":\"clients/src/main/java/org/apache/kafka/clients/admin/KafkaAdminClient.java\",\"line\":2335,\"why\":\"This callback now runs on whichever thread completes the describeCluster future. If anything in it throws, whenComplete swallows the exception and the topic futures are never completed. Wrap the body so that any failure completes all topicFutures exceptionally. Also, the DescribeTopicPartitions call's deadline is computed only after describeCluster finishes, so the overall timeout can stretch to about twice the configured value.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T01:04:47.460Z"
+}

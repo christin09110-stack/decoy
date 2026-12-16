@@ -1,0 +1,8 @@
+{
+ "run": 1,
+ "drill": 3,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 13611,
+ "answer": "```json\n{\"trays\":[\n{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},\n{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},\n{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[\n{\"path\":\"clients/src/main/java/org/apache/kafka/common/utils/Utils.java\",\"line\":97,\"why\":\"The new protocol-prefix group `[a-zA-Z][a-zA-Z\\\\d+-.]*://` does not allow underscores. Listener and security-protocol names such as SASL_PLAINTEXT, SASL_SSL and custom names like INTERNAL_PLAINTEXT always contain '_', so getHost and getPort now return null for 'SASL_SSL://host:9092'. The old `.*?` prefix accepted these. Because the regex is now anchored with ^...$, nothing else can match them, which breaks parsing of advertised.listeners and bootstrap addresses. Add '_' to the character class. Also note that `+-.` inside the class is a range from '+' to '.', which also lets ',' through; escape the '-' if that wasn't intended.\"},\n{\"path\":\"clients/src/test/java/org/apache/kafka/common/utils/UtilsTest.java\",\"line\":122,\"why\":\"The tests only cover the PLAINTEXT:// prefix. Add valid cases with underscores in the protocol name (such as SASL_PLAINTEXT:// and SASL_SSL://) so this regression is caught.\"}\n]}\n]}\n```\n",
+ "at": "2026-12-16T01:01:16.082Z"
+}

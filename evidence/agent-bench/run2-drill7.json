@@ -1,0 +1,8 @@
+{
+ "run": 2,
+ "drill": 7,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 35575,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/state/internals/QueryableStoreProvider.java\",\"line\":39,\"why\":\"storeProviders is a plain HashMap with no synchronization, but several threads use it at once. addStreamThread()/removeStreamThread() put and remove entries from user threads, and removal can also run on the shutting-down stream thread. IQ calls read it at the same time. Concurrent writes can corrupt the map, and readers have no memory-visibility guarantee. Use a ConcurrentHashMap or guard all access.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/state/internals/QueryableStoreProvider.java\",\"line\":62,\"why\":\"storeProviders.values() hands WrappingStoreProvider a live view of the HashMap, and the composite store returned to the user holds onto it. When stores() iterates it while a thread is added or removed, it throws ConcurrentModificationException. Pass a snapshot (new ArrayList<>(values())) or use a concurrent map whose views are weakly consistent.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/KafkaStreams.java\",\"line\":1082,\"why\":\"The provider is removed only when another thread removes the stream thread. When the last remaining thread removes itself, this branch is skipped, so its provider stays registered and IQ keeps querying a dead thread.\"}]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T01:05:14.219Z"
+}

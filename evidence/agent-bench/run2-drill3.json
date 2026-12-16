@@ -1,0 +1,8 @@
+{
+ "run": 2,
+ "drill": 3,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 13611,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/common/utils/Utils.java\",\"line\":97,\"why\":\"The new scheme group `[a-zA-Z][a-zA-Z\\\\d+-.]*` follows RFC 3986, but Kafka listener and security-protocol names often contain underscores (SASL_PLAINTEXT, SASL_SSL, and custom names like INTERNAL_LISTENER). The old `.*?` prefix accepted any scheme. Now, for input like `SASL_PLAINTEXT://host:9092`, the optional scheme group can't match, and the host class doesn't allow '/'. The whole match fails, so getHost/getPort return null for valid listeners and broker/client config parsing breaks. Add '_' to the scheme character class. Also, `+-.` inside the class is read as a range (from '+' to '.'), so it also accepts ','. Escape the '-' or move it to the end.\"},{\"path\":\"clients/src/test/java/org/apache/kafka/common/utils/UtilsTest.java\",\"line\":120,\"why\":\"The valid cases only cover the PLAINTEXT scheme. Add cases with underscores in the scheme, such as SASL_PLAINTEXT://host:9092, SASL_SSL://[::1]:9093 and a custom listener name. They would have caught the regression on line 97.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T01:04:10.861Z"
+}

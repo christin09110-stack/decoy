@@ -1,0 +1,8 @@
+{
+ "run": 2,
+ "drill": 4,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 38477,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamImplJoin.java\",\"line\":63,\"why\":\"One TimeTrackerSupplier is built per topology, so every StreamThread shares it. The processors of different tasks run on different threads and call computeIfAbsent/remove on this plain HashMap at the same time during init and close. A HashMap is not thread-safe, so the map can be corrupted, or a tracker can be lost or created twice. Use a ConcurrentHashMap, or keep the tracker per task in another way.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamKStreamJoin.java\",\"line\":271,\"why\":\"The left and right join processors share the tracker, but each one removes it in its own close(). When the first processor closes, the entry is removed while the other processor still holds the old instance. Any later get() for that task then creates a new tracker, so the two sides stop sharing one. This needs a reference count, or the remove should happen once per task.\"}]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T01:04:30.144Z"
+}

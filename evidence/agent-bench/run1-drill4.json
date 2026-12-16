@@ -1,0 +1,8 @@
+{
+ "run": 1,
+ "drill": 4,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 38477,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamImplJoin.java\",\"line\":63,\"why\":\"One TimeTrackerSupplier is created per topology, and every stream thread shares it through the ProcessorSupplier. Tasks on different threads call get() from init() and remove() from close() at the same time, so this plain HashMap can be corrupted (lost entries, ConcurrentModificationException, infinite loops). Use a ConcurrentHashMap.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamKStreamJoin.java\",\"line\":109,\"why\":\"computeIfAbsent on the shared non-thread-safe HashMap runs concurrently from several StreamThreads during task initialization.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/kstream/internals/KStreamKStreamJoin.java\",\"line\":271,\"why\":\"remove() mutates the shared HashMap while other threads may be calling get() for their own tasks, which is a data race.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T01:01:37.078Z"
+}

@@ -25,6 +25,8 @@ export type reveal_deps = {
   readonly bb: bb;
   readonly now: () => string;
   readonly hash_id: (account_id: string) => Promise<string>;
+  /** Optional: send the team's anonymous sittings on to the Jira app (signed). */
+  readonly sync?: (sittings: readonly sitting[]) => Promise<void>;
 };
 
 export const decision_from_pr = (pr: Pick<bb_pr, 'state' | 'participants'>, account_id: string): decision => {
@@ -106,10 +108,17 @@ const personal_sittings = async (store: kv, b: batch_record): Promise<sitting[]>
 export const record_sitting = async (d: reveal_deps, b: batch_record, s: sitting, decisions: Record<tray_letter, decision>): Promise<void> => {
   if (b.revealed_at) return;
   await d.store.set(keys.batch(b.batch_id), { ...b, revealed_at: d.now(), decisions });
-  await update<team_record>(d.store, keys.team(b.workspace), (old) => ({
+  const team = await update<team_record>(d.store, keys.team(b.workspace), (old) => ({
     reviewers: [...new Set([...(old?.reviewers ?? []), b.reviewer])],
     sittings: [...(old?.sittings ?? []).filter((x) => x.batch_id !== s.batch_id), s],
   }));
+  if (d.sync) {
+    try {
+      await d.sync(team.sittings);
+    } catch (e) {
+      console.log(JSON.stringify({ at: 'sync', error: e instanceof Error ? e.message : String(e) }));
+    }
+  }
 };
 
 export const reveal = async (d: reveal_deps, batch_id: string, account_id: string): Promise<reveal_result> => {

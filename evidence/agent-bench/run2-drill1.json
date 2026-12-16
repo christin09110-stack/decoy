@@ -1,0 +1,8 @@
+{
+ "run": 2,
+ "drill": 1,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 16976,
+ "answer": "{\"trays\":[{\"tray\":\"A\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":899,\"why\":\"There is a stray trailing single quote at the end of the error message (`controller'`). This is a nit.\"}]},{\"tray\":\"C\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":850,\"why\":\"The message says 'migration to ZK', but the migration goes from ZK to KRaft. The check also blocks every broker that relies on the default broker.id.generation.enable=true without setting an explicit broker.id. Those brokers have a generated id stored in meta.properties, and the check rejects them even though the stored id could be used. Please confirm that operators can still migrate, or document the upgrade step.\"},{\"path\":\"core/src/main/scala/kafka/server/KafkaConfig.scala\",\"line\":969,\"why\":\"This repeats the check at line 849 with a different, garbled message ('broker broker.id.generation.enable ... migration to ZK'). Only one of the two messages can be the one users see, and the two checks will drift apart. Please keep a single check with a correct message.\"},{\"path\":\"core/src/main/scala/kafka/server/KafkaServer.scala\",\"line\":263,\"why\":\"This removes the explanation for why nodeId has to be synced with the generated brokerId. That assignment is still needed for the migration path, so please keep the comment.\"}]}]}\n",
+ "at": "2026-12-16T01:03:42.166Z"
+}

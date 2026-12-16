@@ -1,0 +1,8 @@
+{
+ "run": 1,
+ "drill": 6,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 12320,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java\",\"line\":1170,\"why\":\"commitNeeded() is a cheap flag check that callers make for tasks in any state, including RESTORING, SUSPENDED and CLOSED, and during rebalances. It now calls mainConsumer.position() on partitions that may no longer be assigned. When that happens, position() throws IllegalStateException, which is not caught here, and the code can also hit the TimeoutException branch that is rethrown as IllegalStateException. Either way the stream thread crashes. Only check the position for RUNNING tasks whose partitions are still assigned.\"},{\"path\":\"streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java\",\"line\":1177,\"why\":\"This line changes the committed-offset state (consumedOffsets) inside a method that looks like a read-only query. The method then has side effects that depend on when and how often callers invoke it, and it can race with how prepareCommit/postCommit read consumedOffsets.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T01:02:10.948Z"
+}

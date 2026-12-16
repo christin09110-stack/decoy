@@ -1,0 +1,8 @@
+{
+ "run": 1,
+ "drill": 5,
+ "model": "claude (Claude Code CLI default)",
+ "prompt_chars": 30085,
+ "answer": "```json\n{\"trays\":[{\"tray\":\"A\",\"decision\":\"request_changes\",\"comments\":[{\"path\":\"clients/src/main/java/org/apache/kafka/clients/consumer/internals/CommitRequestManager.java\",\"line\":1193,\"why\":\"This removes failAndRemoveExpiredFetchRequests(), so unsent offset fetches that have passed their deadline are no longer failed and removed before sending. Now that every retriable error is retried, expired requests get sent again anyway, as the updated test shows by polling and answering a request after the timeout. If the coordinator is unknown and nothing is sent, nothing expires these futures, so they can hang until something else times them out. Keep the expiry check before sending.\"},{\"path\":\"clients/src/main/java/org/apache/kafka/clients/consumer/internals/CommitRequestManager.java\",\"line\":1001,\"why\":\"This now retries every retriable error until the timeout, including errors like UNKNOWN_TOPIC_OR_PARTITION. Because expired fetches are no longer removed (see line 1193), a request can keep being retried after its deadline. Make sure expiry is still enforced on this path.\"},{\"path\":\"clients/src/test/java/org/apache/kafka/clients/consumer/internals/CommitRequestManagerTest.java\",\"line\":681,\"why\":\"The test now expects the request to be sent after it has expired and only fails it once a response comes back. That locks in the regression; an expired request should fail without being sent.\"}]},{\"tray\":\"B\",\"decision\":\"approve\",\"comments\":[]},{\"tray\":\"C\",\"decision\":\"approve\",\"comments\":[]}]}\n```\n",
+ "at": "2026-12-16T01:01:58.682Z"
+}
