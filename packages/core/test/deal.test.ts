@@ -9,7 +9,7 @@ describe('third_of', () => {
   it.each([
     [1, 3, 'first'], [2, 3, 'middle'], [3, 3, 'last'],
     [1, 1, 'first'], [1, 6, 'first'], [2, 6, 'first'], [3, 6, 'middle'], [4, 6, 'middle'], [5, 6, 'last'], [6, 6, 'last'],
-    [1, 2, 'first'], [2, 2, 'last'], [3, 4, 'last'], [2, 4, 'middle'],
+    [1, 2, 'first'], [2, 2, 'last'], [3, 4, 'middle'], [4, 4, 'last'], [2, 4, 'middle'],
     [1, 0, 'first'],
   ] as const)('position %i of %i is %s', (p, n, t) => expect(third_of(p, n)).toBe(t));
 });
