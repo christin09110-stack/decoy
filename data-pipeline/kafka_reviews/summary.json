@@ -1,0 +1,30 @@
+{
+ "selected": 120,
+ "pr_fetched": 120,
+ "primary_le150": {
+  "merged": 41,
+  "missed_of_merged": 25,
+  "approved": 39,
+  "missed_of_approved": 23,
+  "pct_missed_of_approved": 59.0,
+  "wilson95_approved": [
+   43.4,
+   72.9
+  ],
+  "approved_zero_inline_nonauthor": 5,
+  "approved_zero_inline_in_broken_files": 12
+ },
+ "all_sizes": {
+  "merged": 120,
+  "missed_of_merged": 75,
+  "approved": 109,
+  "missed_of_approved": 67,
+  "pct_missed_of_approved": 61.5,
+  "wilson95_approved": [
+   52.1,
+   70.1
+  ],
+  "approved_zero_inline_nonauthor": 7,
+  "approved_zero_inline_in_broken_files": 21
+ }
+}

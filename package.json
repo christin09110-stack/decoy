@@ -1,0 +1,12 @@
+{
+  "name": "decoy",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@10.9.0",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "library": "python3 data-pipeline/scripts/build_drill_library.py",
+    "measure": "pnpm --filter @decoy/core run measure"
+  }
+}

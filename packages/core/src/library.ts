@@ -1,0 +1,30 @@
+import { gunzipSync } from 'zlib';
+import drill_set_json from '../library/drill_set.json';
+import type { drill_set, library_item } from './types';
+
+export const DRILL_SET = drill_set_json as unknown as drill_set;
+
+export const item_by_id = (id: string): library_item => {
+  const item = DRILL_SET.items.find((i) => i.item_id === id);
+  if (!item) throw new Error(`no library item ${id}`);
+  return item;
+};
+
+export type snapshot = { readonly base: Readonly<Record<string, string>>; readonly head: Readonly<Record<string, string | null>> };
+
+let cache: Record<string, snapshot> | null = null;
+
+/** File contents for one item, from the gzip blob. Loaded lazily: only the drill loader needs it. */
+export const snapshot_of = (id: string): snapshot => {
+  if (!cache) {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const { snapshots_b64 } = require('../library/snapshots.b64') as { snapshots_b64: string };
+    cache = JSON.parse(gunzipSync(Buffer.from(snapshots_b64, 'base64')).toString('utf8')) as Record<string, snapshot>;
+  }
+  const s = cache[id];
+  if (!s) throw new Error(`no snapshot for ${id}`);
+  return s;
+};
+
+/** Diff file order for an item: the order Bitbucket lists them (by path). */
+export const file_order = (item: Pick<library_item, 'files'>): string[] => item.files.map((f) => f.path);
