@@ -28,3 +28,27 @@ export const snapshot_of = (id: string): snapshot => {
 
 /** Diff file order for an item: the order Bitbucket lists them (by path). */
 export const file_order = (item: Pick<library_item, 'files'>): string[] => item.files.map((f) => f.path);
+
+import kafka_history_json from '../library/kafka_history.json';
+
+export type kafka_history_row = {
+  readonly key: string;
+  readonly summary: string;
+  readonly bug_created: string;
+  readonly introduced_by_pr: number;
+  readonly introduced_subject: string;
+  readonly introduced_on: string;
+  readonly fixed_by_pr: number | null;
+  readonly fixed_on: string;
+  readonly approvals: number;
+  readonly lines_that_broke: number;
+  readonly comment_near_lines: boolean;
+};
+
+export const KAFKA_HISTORY = (kafka_history_json as { rows: kafka_history_row[] }).rows;
+
+/** The field text for one bug: what review did on the change that introduced it. */
+export const slipped_text = (r: kafka_history_row): string =>
+  r.comment_near_lines
+    ? `Commented, shipped anyway: PR #${r.introduced_by_pr}, ${r.approvals} approval${r.approvals === 1 ? '' : 's'}, a review comment within 3 lines of the ${r.lines_that_broke} line${r.lines_that_broke === 1 ? '' : 's'} that broke`
+    : `Missed: PR #${r.introduced_by_pr}, ${r.approvals} approval${r.approvals === 1 ? '' : 's'}, no comment on the ${r.lines_that_broke} line${r.lines_that_broke === 1 ? '' : 's'} that broke`;

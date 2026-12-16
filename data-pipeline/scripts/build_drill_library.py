@@ -188,6 +188,30 @@ def main():
                 for p, txt in sorted(snapshots[iid][side].items()):
                     h = hashlib.sha256(txt.encode()).hexdigest() if txt is not None else "deleted"
                     fh.write(f"{iid}\t{side}\t{p}\t{h}\n")
+    # The measured history: the 39 approved primary-set changes, for the Jira app's "Slipped past review" field.
+    issues = {i["key"]: i["fields"] for i in json.load(open(os.path.join(ROOT, "data-pipeline", "kafka_reviews", "jira", "primary_issues.json")))["issues"]}
+    history = []
+    for r in scored.values():
+        if not (r.get("primary") and r.get("approved")):
+            continue
+        f = issues[r["key"]]
+        fpr = re.search(r"\(#(\d+)\)\s*$", r["F_subject"])
+        history.append({
+            "key": r["key"],
+            "summary": f["summary"],
+            "bug_created": f["created"][:10],
+            "introduced_by_pr": r["pr"],
+            "introduced_subject": r["B_subject"],
+            "introduced_on": r["B_date"][:10],
+            "fixed_by_pr": int(fpr.group(1)) if fpr else None,
+            "fixed_on": r["F_date"][:10],
+            "approvals": len(r["approvers"]),
+            "lines_that_broke": len(r["broken"]),
+            "comment_near_lines": bool(anchors[r["pr"]]["reanchored_hit"]),
+        })
+    history.sort(key=lambda h: h["fixed_on"])
+    json.dump({"source": "research PREREG + full re-anchor (data-pipeline/handcheck)", "rows": history}, open(os.path.join(OUT, "kafka_history.json"), "w"), indent=1)
+    print(f"history={len(history)} missed={sum(not h['comment_near_lines'] for h in history)}")
     print(f"items={len(items)} batches={len(batches)} raw={len(raw)} b64={len(b64)}")
 
 
