@@ -27,5 +27,5 @@ Every figure used in the drill room, the Jira page, the README, the write-up and
 | Unasked drills: at most one batch per reviewer per fortnight | 14 days | `packages/core/src/guards.ts` (`FORTNIGHT_MS`) |
 | Setting up a drill | about a minute (about 60 s in the production browser pass; 28 s in an earlier development run) | `STATUS.md` |
 | Unit and service tests | 1,121 (core 1,081, Bitbucket app 33, Jira app 7) | `pnpm test` |
-| Browser tests | 59 (50 Bitbucket screens, 9 Jira page) at 375, 768, 1280, 1440 px, light and dark; axe with no serious or critical findings | `packages/*/e2e` |
+| Browser tests | 64 (54 Bitbucket screens, 10 Jira page) at 375, 768, 1280, 1440 px, light and dark; axe with no serious or critical findings | `packages/*/e2e` |
 | Engine coverage | 100% statements, branches, functions, lines | `packages/core/jest.config.js` gate |
