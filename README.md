@@ -22,7 +22,7 @@ minute).
    the decoy, the diff with the later-fixed lines lit, your comment markers, the Kafka bug and fix, days until it was
    found, your hits and false alarms, and where in the file order the bug sat.
 6. Optional fourth minute: install **Decoy for Jira** on your Jira site. Its page loads the 39 measured Kafka bugs as
-   work items with a **Slipped past review** field (`labels = missed` lists the 21), and the Rovo agent **Drill coach**
+   work items with a **Slipped past review** field (`"Slipped past review.Outcome" = missed` finds the 21), and the Rovo agent **Drill coach**
    explains any of them. Coding agents sit the same drills through the app's MCP server.
 
 Drills never ship: every drill pull request targets a `drill/base-*` branch in a sandbox repository. On Bitbucket

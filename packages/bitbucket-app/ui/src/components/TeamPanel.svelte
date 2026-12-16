@@ -25,4 +25,10 @@
     <Gauges title="You" gauges={team.you} decoys={team.you.decoys} note={!team.team} />
   {/if}
   {#if !team.team}<PositionStrip positions={team.you.positions} />{/if}
+  {#if team.agents}
+    <p class="mt-8 max-w-measure text-small text-muted">
+      <span class="eyebrow mr-2">Agents</span>{team.agents.agent} sat every drill {team.agents.runs} times, told as you are that one tray in three
+      was later fixed: it caught {team.agents.hits} of {team.agents.sittings} decoys and flagged {team.agents.false_alarms} of {team.agents.controls} clean changes.
+    </p>
+  {/if}
 </section>

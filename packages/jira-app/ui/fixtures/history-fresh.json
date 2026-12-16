@@ -570,6 +570,15 @@
   "humans": null,
   "loaded": null,
   "mcp_url": "https://mcp.atlassian.com/forge/63ecb295-43fe-45b1-abea-a20051616ba9",
-  "drills": 9
+  "drills": 9,
+  "bench": {
+   "agent": "Claude Code",
+   "sittings": 27,
+   "hits": 22,
+   "false_alarms": 2,
+   "controls": 54,
+   "runs": 3,
+   "drills": 9
+  }
  }
 }

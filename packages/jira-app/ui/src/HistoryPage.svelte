@@ -10,6 +10,7 @@
     humans: { decoys: number; hits: gauge; false_alarms: gauge } | null;
     loaded: { project: string; at: string } | null;
     mcp_url: string;
+    bench: { agent: string; sittings: number; hits: number; false_alarms: number; controls: number; runs: number; drills: number };
     drills: number;
   };
 
@@ -56,7 +57,7 @@
     <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
       <button class="btn-primary" onclick={load} disabled={busy}>{busy ? 'Loading the bugs…' : data.loaded ? 'Load again' : 'Load the Kafka bugs'}</button>
       <p class="text-small text-muted">
-        {#if data.loaded}In project {data.loaded.project}. Try <code class="font-mono">"Slipped past review" ~ "Missed"</code>.{:else}Creates project KRH with {data.history.length} work items. About 20 seconds.{/if}
+        {#if data.loaded}In project {data.loaded.project}. Try <code class="font-mono">"Slipped past review.Outcome" = missed</code>.{:else}Creates project KRH with {data.history.length} work items. About 20 seconds.{/if}
       </p>
     </div>
     {#if error}<p class="mt-4 max-w-measure border-l-2 border-threat pl-3 text-small" role="alert">{error}</p>{/if}
@@ -71,6 +72,7 @@
             {#if data.humans}<td class="pr-4">{data.humans.decoys}</td><td class="pr-4">{data.humans.hits.label}</td><td>{data.humans.false_alarms.label}</td>
             {:else}<td colspan="3" class="text-small text-muted">Appears once the Bitbucket app sends its team counts.</td>{/if}
           </tr>
+          <tr class="border-t border-rule"><td class="py-2 pr-4">{data.bench.agent} <span class="text-small text-muted">(every drill, {data.bench.runs} runs)</span></td><td class="pr-4">{data.bench.sittings}</td><td class="pr-4">{data.bench.hits} of {data.bench.sittings}</td><td>{data.bench.false_alarms} of {data.bench.controls}</td></tr>
           {#each data.agents.agents as a (a.agent)}
             <tr class="border-t border-rule"><td class="py-2 pr-4 font-mono text-small">{a.agent}</td><td class="pr-4">{a.decoys}</td><td class="pr-4">{a.hits.label}</td><td>{a.false_alarms.label}</td></tr>
           {/each}

@@ -5,10 +5,10 @@ import api, { assumeTrustedRoute } from '@forge/api';
 import { kvs } from '@forge/kvs';
 import Resolver from '@forge/resolver';
 import { randomBytes } from 'crypto';
-import { deal, DRILL_SET, gauges, KAFKA_HISTORY, slipped_text, tally } from '@decoy/core';
+import { AGENT_BENCH, deal, DRILL_SET, gauges, KAFKA_HISTORY, slipped_text, tally } from '@decoy/core';
 import type { sitting } from '@decoy/core';
 import { load_history } from './history';
-import type { jira_send } from './history';
+import type { field_value, jira_send } from './history';
 import { agent_counts, list_drills, reveal, sit_drill, submit_review } from './sittings';
 import type { deps, kv } from './sittings';
 
@@ -38,7 +38,7 @@ const jira = (as: 'app' | { user: string }): jira_send => async (method, path, b
   return { status: res.status, body: parsed };
 };
 
-const set_field = async (field: string, updates: { issueIds: number[]; value: string }[]) => {
+const set_field = async (field: string, updates: { issueIds: number[]; value: field_value }[]) => {
   for (let i = 0; i < updates.length; i += 50) {
     const r = await jira('app')('POST', '/rest/api/3/app/field/value', {
       updates: updates.slice(i, i + 50).map((u) => ({ customField: field, issueIds: u.issueIds, value: u.value })),
@@ -62,6 +62,7 @@ const page = async () => ({
   humans: await human_counts(),
   loaded: (await store.get<{ project: string; at: string }>('history-loaded')) ?? null,
   mcp_url: MCP_URL,
+  bench: AGENT_BENCH,
   drills: DRILL_SET.batches.length,
 });
 

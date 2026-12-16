@@ -62,6 +62,15 @@
      "sat": 0
     }
    }
+  },
+  "agents": {
+   "agent": "Claude Code",
+   "sittings": 27,
+   "hits": 22,
+   "false_alarms": 2,
+   "controls": 54,
+   "runs": 3,
+   "drills": 9
   }
  }
 }

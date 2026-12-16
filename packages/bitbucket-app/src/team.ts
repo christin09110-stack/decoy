@@ -1,6 +1,6 @@
 // Team panel data. Counts only; no names; a lead sees team counts only when the team has three or more reviewers.
 
-import { deal, EMPTY_POSITIONS, gauges, hand_for, MIN_TEAM, tally, team_gate, unplayed } from '@decoy/core';
+import { AGENT_BENCH, deal, EMPTY_POSITIONS, gauges, hand_for, MIN_TEAM, tally, team_gate, unplayed } from '@decoy/core';
 import type { comment_position, hand, position_counts } from '@decoy/core';
 import type { bb } from './bb_rest';
 import { keys } from './store';
@@ -12,6 +12,7 @@ export type team_view = {
   readonly team: (ReturnType<typeof gauges> & { decoys: number; positions: position_counts }) | null;
   readonly hidden_reason: string | null;
   readonly you: ReturnType<typeof gauges> & { decoys: number; positions: position_counts };
+  readonly agents: typeof AGENT_BENCH;
 };
 
 export const team_view = async (store: kv, ws: string, reviewer: string): Promise<team_view> => {
@@ -26,6 +27,7 @@ export const team_view = async (store: kv, ws: string, reviewer: string): Promis
     team: gate.visible ? { ...gauges(all), decoys: all.decoys, positions: all.positions } : null,
     hidden_reason: gate.visible ? null : gate.reason,
     you: { ...gauges(own), decoys: own.decoys, positions: own.positions },
+    agents: AGENT_BENCH,
   };
 };
 

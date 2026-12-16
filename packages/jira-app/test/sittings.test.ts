@@ -72,11 +72,11 @@ describe('Kafka history loader', () => {
   };
   it('creates the project, 39 bugs and fills the field on each', async () => {
     const { send, calls } = fake();
-    const set: { issueIds: number[]; value: string }[] = [];
+    const set: { issueIds: number[]; value: { outcome: string } }[] = [];
     const r = await load_history(send, 'acc', async (_f, u) => void set.push(...u));
     expect(r).toEqual({ project: 'KRH', created: 39, already: 0, field: 'customfield_1' });
     expect(calls.filter((c) => c.includes('issue/bulk'))).toHaveLength(2);
     expect(set).toHaveLength(39);
-    expect(set.filter((u) => u.value.startsWith('Missed'))).toHaveLength(21);
+    expect(set.filter((u) => u.value.outcome === 'missed')).toHaveLength(21);
   });
 });

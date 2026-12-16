@@ -9,8 +9,23 @@ modules:
     - key: slipped-past-review
       name: Slipped past review
       description: What code review did on the lines a later bug fix changed, from Decoy's measurement.
-      type: string
+      type: object
       readOnly: true
+      formatter:
+        expression: "`${value.outcome}: ${value.detail}`"
+      schema:
+        properties:
+          outcome:
+            type: string
+            searchAlias: Outcome
+          pr:
+            type: number
+            searchAlias: PR
+          approvals:
+            type: number
+            searchAlias: Approvals
+          detail:
+            type: string
   rovo:agent:
     - key: drill-coach
       name: Drill coach

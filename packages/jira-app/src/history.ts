@@ -74,7 +74,16 @@ export const issue_type_for = async (send: jira_send, project_id: string): Promi
 export type load_result = { project: string; created: number; already: number; field: string | null };
 
 /** Create (or find) the 39 issues and set the field on each. Safe to run twice: existing ones are found by label. */
-export const load_history = async (send: jira_send, lead: string, set_field: (field: string, updates: { issueIds: number[]; value: string }[]) => Promise<void>): Promise<load_result> => {
+export type field_value = { outcome: 'missed' | 'commented'; pr: number; approvals: number; detail: string };
+
+export const field_value_of = (r: kafka_history_row): field_value => ({
+  outcome: r.comment_near_lines ? 'commented' : 'missed',
+  pr: r.introduced_by_pr,
+  approvals: r.approvals,
+  detail: slipped_text(r).replace(/^(Missed|Commented, shipped anyway): /, ''),
+});
+
+export const load_history = async (send: jira_send, lead: string, set_field: (field: string, updates: { issueIds: number[]; value: field_value }[]) => Promise<void>): Promise<load_result> => {
   const project = await ensure_project(send, lead);
   const type_id = await issue_type_for(send, project.id);
   const existing = ok(
@@ -101,7 +110,7 @@ export const load_history = async (send: jira_send, lead: string, set_field: (fi
   }
   const field = await find_field(send);
   if (field) {
-    await set_field(field, KAFKA_HISTORY.flatMap((r) => (have.has(r.key) ? [{ issueIds: [have.get(r.key) as number], value: slipped_text(r) }] : [])));
+    await set_field(field, KAFKA_HISTORY.flatMap((r) => (have.has(r.key) ? [{ issueIds: [have.get(r.key) as number], value: field_value_of(r) }] : [])));
   }
   return { project: project.key, created: missing.length, already: KAFKA_HISTORY.length - missing.length, field };
 };
