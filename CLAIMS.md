@@ -15,11 +15,14 @@ Every figure used in the drill room, the Jira page, the README, the write-up and
 | First drill: KAFKA-17543, found 4 days later | 4 days | `packages/core/library/drill_set.json` (d17192) |
 | KAFKA-15429 found 946 days later | 946 days | `drill_set.json` (d9984) |
 | Claude Code, every drill three times, run locally with `claude -p` on the exact tray text the MCP `sit-drill` tool returns, scored by the same engine (not yet over MCP) | caught 22 of 27 decoys (Wilson 95% 63.3–91.8), flagged 2 of 54 clean changes (1.0–12.5), same result in all 3 runs on 7 of 9 drills. Kafka's history is public; the agent saw only the tray text, with no keys, PR numbers or dates | `evidence/agent-bench/summary.json`; `pnpm --filter @decoy/core run agent-bench -- --cached` |
+| Kafka's reviewers on the 11 decoys | approved all 11; a comment within three lines of the bug on 5; a comment about the bug on 3 (one reader's call) | `packages/core/library/drill_set.json` (`kafka_review`), `packages/core/test/library.test.ts` |
+| Claude Code, no hint (not told one of three had a bug), 9 drills, one run | caught 6 of 9; requested changes on the buggy pull request in 7 of 9; 4 of 18 clean pull requests flagged | `evidence/agent-bench/controls/summary.json`; `pnpm --filter @decoy/core run agent-controls -- --cached` |
+| Claude Code, no hint, six sets of three clean changes | flagged 7 of 18 clean pull requests; at least one flag in all 6 sets | same |
 | Hit window | ±3 lines, same as the measurement | `packages/core/src/score.ts` (`WINDOW`), `PREREG.md` |
-| Team counts shown only from 3 reviewers | 3 | `packages/core/src/guards.ts` (`MIN_TEAM`) |
+| Team totals appear only from 3 finishers (a team feature; not shown in the judge path) | 3 | `packages/core/src/guards.ts` (`MIN_TEAM`) |
 | Rates instead of counts only from 10 decoys | 10 | `packages/core/src/rates.ts` (`RATE_AFTER`) |
 | Unasked drills: at most one batch per reviewer per fortnight | 14 days | `packages/core/src/guards.ts` (`FORTNIGHT_MS`) |
-| Setting up a drill | 4 steps, about 30 s (28 s measured on workspace decoy-drills) | `STATUS.md` |
-| Unit and service tests | 1,114 (core 1,075, Bitbucket app 32, Jira app 7) | `pnpm test` |
-| Browser tests | 58 (49 Bitbucket screens, 9 Jira page) at 375, 768, 1280, 1440 px, light and dark; axe with no serious or critical findings | `packages/*/e2e` |
+| Setting up a drill | about a minute (about 60 s in the production browser pass; 28 s in an earlier development run) | `STATUS.md` |
+| Unit and service tests | 1,121 (core 1,081, Bitbucket app 33, Jira app 7) | `pnpm test` |
+| Browser tests | 59 (50 Bitbucket screens, 9 Jira page) at 375, 768, 1280, 1440 px, light and dark; axe with no serious or critical findings | `packages/*/e2e` |
 | Engine coverage | 100% statements, branches, functions, lines | `packages/core/jest.config.js` gate |

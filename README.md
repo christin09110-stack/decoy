@@ -1,28 +1,30 @@
 # Decoy
 
-Airport baggage screeners are tested by projecting a threat image into a real bag in the live queue, then telling the
-screener at once whether they saw it. Decoy does that for code review. It takes a change from Apache Kafka's history
+Airport baggage screeners are tested by projecting a threat image into a real bag, then telling the screener at once
+whether they saw it. Decoy does that for code review. It takes a change from Apache Kafka's history
 that later needed a bug fix and deals it into Bitbucket as one of three pull requests, next to two real changes that
 never needed one. When you have decided all three, it shows which one it was, the lines the real fix later changed,
-the Kafka Jira key, and how many days the bug went unnoticed. You get hits and false alarms, never one score, and only
-you see yours. The reason: **Apache Kafka reviewers approved 21 of 39 small changes that later needed a bug fix without
-a comment within three lines of the code that broke** (measured here; `pnpm measure` re-scores it).
+the Kafka Jira key, and how many days the bug went unnoticed, next to what Kafka's own reviewers did on that same change
+and what Claude Code did. Kafka's reviewers approved all 11 bugs in the library and commented on the bug in only 3.
+Across 39 small Kafka changes that later needed a fix, **21 were approved without a review comment within three lines
+of the code that broke** (measured here; `pnpm measure` re-scores it).
 
 ## Judge path (about three minutes)
 
 You need a Bitbucket Cloud workspace on any plan. No workspace? Create a free one at bitbucket.org first (about a
 minute).
 
-1. Install **Decoy** into the workspace (install link in the submission).
-2. Open any repository and choose **Decoy** in its sidebar.
-3. Press **Sit a 10-minute review drill**. Decoy creates a private repository `kafka-sandbox`, commits the real Kafka
-   files and opens three pull requests, each targeting its own `drill/base-*` branch. A progress bar shows each step;
-   it takes about 30 seconds.
+1. Install **Decoy** into the workspace (install link at the top of the submission).
+2. Open **Decoy** from the workspace's Apps menu (or from any repository's sidebar).
+3. Press **Sit a review drill**. Decoy creates a private repository `kafka-sandbox`, commits the real Kafka files and
+   opens three pull requests, each targeting its own `drill/base-*` branch. A progress bar shows each step; it takes
+   about a minute, and the pull requests appear as they're ready.
 4. Review the three pull requests in Bitbucket as you normally would: comment on lines, then **Approve** or
    **Request changes**.
-5. Back in Decoy, press **Show my result** (or open the Decoy panel on any of the three pull requests). You see
-   "You caught it" or "You missed it", the diff with the lines the fix later changed lit up, your comment markers, the
-   Kafka bug and its fix, and how many days it went unnoticed.
+5. Back in Decoy the result appears on its own once all three are decided (it also shows in the Decoy panel on each of
+   the three pull requests). You see "You caught it" or "You missed it", then the same change through three reviews
+   (you, Kafka's real reviewers, Claude Code), how many days the bug went unnoticed, and the diff with the lines the
+   fix later changed marked.
 
 Optional, in Jira: install **Decoy for Jira**, open its page from Apps and press **Add the 39 bugs to Jira**. Project
 KRH gets one work item per measured bug, each with a **Slipped past review** field;
@@ -34,15 +36,17 @@ with `list-drills`, `sit-drill`, `submit-review`, `reveal`, `team-counts` and `d
 it on in admin.atlassian.com: the site → Connected apps → Decoy for Jira → Tools → "Expose tools to MCP-compatible
 apps". Then, for example, `claude mcp add --transport http decoy <that URL>` and approve the consent once.
 
-### Practice drills and blind drills
-- **Practice** (the judge path): you ask for a drill, so you know one of the three is the decoy. Each pull request
-  says it's part of your drill. The three are blind to each other: same author, same branch naming, no labels.
-- **Blind, in the review queue:** with "Send drills to everyone's review queue" on, a daily job gives each member one
-  drill every two weeks, with them as reviewer. Those pull requests carry only the change's own title and
-  description, and with a volunteer drill author they open in a teammate's name, so nothing marks them as drills.
+### Practice drills, and drills in the review queue
+- **Practice** (the judge path): you ask for a drill, so you know one of the three had the bug, but not which. The
+  three look alike: same author, same branch naming, each with the change's own title and description.
+- **In the review queue** (a team setting): a daily job gives each member one drill every two weeks, with them as
+  reviewer. These carry the change's own title and description, ordinary branch names (a feature branch into a
+  `trunk-…` base), show no Decoy panel until decided, and open in a volunteer teammate's name. This mode is built and
+  tested in code; it has not yet been captured running in a live team queue.
 
-Drills never ship: every drill pull request targets a `drill/base-*` branch in the sandbox repository. On Bitbucket
-Premium the merge check "Drills never merge" blocks them as a second layer.
+Drills never ship: every drill pull request targets a base branch Decoy created in the sandbox repository
+(`drill/base-*`, or `trunk-*` for queue drills). On Bitbucket Premium, where custom merge checks are enforced, the
+check "Drills never merge" blocks them as a second layer.
 
 ## Architecture
 
@@ -56,7 +60,7 @@ Premium the merge check "Drills never merge" blocks them as a second layer.
   ┌────────────────────────────────────┴──────────┐        ┌──────────────────┴─────────────────────────────┐
   │ Drill room (repository sidebar page)           │        │ Kafka review history (global page)             │
   │ Result panel on each drill pull request         │        │ "Slipped past review" custom field + JQL      │
-  │ "Start reading at" card (Dealer)                │        │ Rovo agent "Drill coach" + 7 actions           │
+  │ "Start with this file" card (Dealer)           │        │ Rovo agent "Drill coach" + 7 actions           │
   │ Review drills (workspace page)                  │        │ rovo:mcp: list-drills, sit-drill,              │
   │ merge check · reviewer-status + merged triggers │        │   submit-review, reveal, team-counts,          │
   │ daily dealing job · Forge storage               │        │   deal-files · Forge storage                   │
@@ -86,9 +90,9 @@ egress), and both are eligible for Runs on Atlassian.
 
 ## The rules Decoy keeps
 1. Your results go only to you. There is no admin view of a person and no export with names.
-2. Team totals appear only once three people have finished a drill.
+2. Team totals are a team feature: they appear only once three people have finished a drill.
 3. Drills sent to the queue are capped at one per person every two weeks; each change is under 150 lines of
-   non-test source; a drill takes about ten minutes.
+   non-test source.
 4. Drills never ship (sandbox repository, `drill/base-*` targets).
 5. Decoy stores where comments sit, never what they say. Account ids are stored only as salted hashes next to results.
 
@@ -102,7 +106,8 @@ pnpm measure            # re-scores the 120 Kafka PRs with the app's engine from
                         # GitHub reviews; prints 23 of 39 (pre-registered), 21 of 39 (every row re-anchored), MATCH
 python3 data-pipeline/kafka_reviews/scripts/score_reviews.py   # fetches the reviews from GitHub again (needs gh)
 pnpm test               # engine, library integrity, Kafka parity, services on an in-memory Bitbucket and Jira
-pnpm --filter @decoy/core run agent-bench -- --cached   # re-scores the stored Claude Code sittings
+pnpm --filter @decoy/core run agent-bench -- --cached     # re-scores the stored Claude Code sittings
+pnpm --filter @decoy/core run agent-controls -- --cached  # the no-hint and all-clean control runs
 pnpm library            # rebuilds the drill library from data-pipeline/raw/kafka.git (clone apache/kafka there)
 ```
 
