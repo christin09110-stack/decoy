@@ -8,7 +8,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "jest",
-    "measure": "ts-node --transpile-only scripts/measure.ts"
+    "measure": "ts-node --transpile-only scripts/measure.ts",
+    "agent-bench": "ts-node --transpile-only scripts/agent_bench.ts"
   },
   "devDependencies": {
     "@types/jest": "^29.5.12",
