@@ -2,7 +2,7 @@
   import { copy, KAFKA_VIEW } from '../lib/source';
   import type { source_view } from '../lib/source';
 
-  let { onpick = null, source = KAFKA_VIEW }: { onpick?: ((drill: number) => void) | null; source?: source_view } = $props();
+  let { onpick = null, source = KAFKA_VIEW, drills = 9 }: { onpick?: ((drill: number) => void) | null; source?: source_view; drills?: number } = $props();
   const text = $derived(copy(source));
 </script>
 
@@ -20,7 +20,7 @@
   {#if onpick}
     <div class="mt-4 flex flex-wrap items-center gap-2">
       <span class="text-subtle">Sit a particular drill:</span>
-      {#each [1, 2, 3, 4, 5, 6, 7, 8, 9] as n (n)}<button class="btn-subtle h-7 px-2" aria-label="Sit drill {n}" onclick={() => onpick?.(n)}>{n}</button>{/each}
+      {#each Array.from({ length: drills }, (_, i) => i + 1) as n (n)}<button class="btn-subtle h-7 px-2" aria-label="Sit drill {n}" onclick={() => onpick?.(n)}>{n}</button>{/each}
     </div>
   {/if}
 </details>

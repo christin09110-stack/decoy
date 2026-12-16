@@ -1,6 +1,7 @@
-import { branch_names, item_by_id, QUEUE_BASE } from '@decoy/core';
+import { branch_names, QUEUE_BASE } from '@decoy/core';
 import type { tray_letter } from '@decoy/core';
 import type { bb } from './bb_rest';
+import { library_of_batch } from './drill';
 import { keys, update } from './store';
 import type { batch_record, kv } from './store';
 
@@ -13,7 +14,7 @@ export const on_fulfilled = async (d: { store: kv; bb: bb }, repo_uuid: string, 
     ...(old as batch_record),
     decisions: { ...(old?.decisions ?? {}), [link.tray]: 'merged' },
   }));
-  const names = branch_names(b.token, link.tray, b.mode ?? 'practice', item_by_id(b.tray_map[link.tray]).title);
+  const names = branch_names(b.token, link.tray, b.mode ?? 'practice', library_of_batch(b).item(b.tray_map[link.tray]).title);
   await d.bb.delete_branch(b.workspace, b.repo_slug, names.head);
   await d.bb.delete_branch(b.workspace, b.repo_slug, names.base);
   return true;

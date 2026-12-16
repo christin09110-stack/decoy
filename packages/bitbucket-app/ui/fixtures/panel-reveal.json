@@ -24,7 +24,7 @@
      "tray": "B",
      "kind": "decoy",
      "item_id": "d17192",
-     "decision": "approved",
+     "decision": "changes_requested",
      "verdict": "caught",
      "near_lines": [
       970
@@ -52,6 +52,7 @@
     }
    ],
    "decoy": {
+    "library": "kafka",
     "key": "KAFKA-17543",
     "key_url": "https://issues.apache.org/jira/browse/KAFKA-17543",
     "pr": 17192,
@@ -646,7 +647,7 @@
      "inline_comments": 5
     },
     "agent": {
-     "caught": 3,
+     "caught": 2,
      "runs": 3
     }
    },

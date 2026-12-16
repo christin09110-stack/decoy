@@ -10,6 +10,10 @@ Across 39 small Kafka changes that later needed a fix, **21 were approved withou
 of the code that broke** (measured here; `pnpm measure` re-scores it). The same pre-registered measurement on Apache
 Flink gives 14 of 20, and on Apache Spark 83 of 130 (automatic rule; `data-pipeline/other_repos/RESULT.md`).
 
+The drill page offers two libraries: Apache Kafka (9 drills, the default) and Apache Commons Lang (27 drills, built
+from Lang's history by the same rule with `pnpm decoy-library`). **Send me a surprise drill** deals one drill into your
+own review queue, unmarked, so you meet it the way a team member would.
+
 ## Install
 
 - **[Install Decoy for Bitbucket](https://developer.atlassian.com/console/install/99d041c2-0f5b-4c8a-ad7c-3d2bfbfdb01a?signature=AYABeBSHxUDqyUnGZ6gvBSkMylgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBXvhySDfH8jC%2FpTF4tsVNMgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDBqHadU20gFnUD4MuQIBEIA7teDBVLw6AeLERg5J8XQHp4iGvdqH5iBTCjB63zm%2BR2P%2B3jNWemDRk0VeP%2FxvyrP0ra2YVAck%2BS3dfu4AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG4PEm743FYT%2FvJb768n6UGAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMxug%2B9lViOu%2Fiej%2F0AgEQgDv2%2Fj1K4A8Wr5SO0o7GVKsAdBB1gSYBNiDjvqgy7jw%2FqTEJUJSVMnpMUpmtbUva3onWt2FIwD6dIU7fMAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAfieI8Hji1ebWKJzIkWjUzkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxl3CU76jh63NcVxHsCARCAO0HkJ3Bu0m1X2teBXVRn7n%2Fladu8UHOlkrBSlNgIYHy3tfjyJGsmilpu5Kc1KtBcQnAbDwOFIMyIMo3IAgAAAAAMAAAQAAAAAAAAAAAAAAAAAGiAlRvHu4BynRHpErTZM33%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLTSiSy3%2Br3UY19P7t6XeCzYcnsNP1sZ34ASXSCXZLXpwPwz0SURT%2Bqk4yBAR2%2Fc6F1eY9K7DbTTbmvswla26ftZgs%3D&product=bitbucket)** (the drill; any Bitbucket Cloud workspace, a free one works)
@@ -24,15 +28,21 @@ minute).
 
 1. Install **Decoy** into the workspace (install link at the top of the submission).
 2. Open **Decoy** from the workspace's Apps menu (or from any repository's sidebar).
-3. Press **Sit a review drill**. Decoy creates a private repository `kafka-sandbox`, commits the real Kafka files and
-   opens three pull requests, each targeting its own `drill/base-*` branch. A progress bar shows each step; it takes
-   about a minute, and the pull requests appear as they're ready.
+3. Under **Drills from**, keep **Apache Kafka · 9 drills** or pick **Apache Commons Lang · 27 drills**, then press
+   **Sit a review drill**. Decoy creates a private repository (`kafka-sandbox`, or `commons-lang-sandbox` for Lang),
+   commits the real files and opens three pull requests, each targeting its own `drill/base-*` branch. A progress bar
+   shows each step; it takes about a minute, and the pull requests appear as they're ready.
 4. Review the three pull requests in Bitbucket as you normally would: comment on lines, then **Approve** or
    **Request changes**.
 5. Back in Decoy the result appears on its own once all three are decided (it also shows in the Decoy panel on each of
    the three pull requests). You see "You caught it" or "You missed it", then the same change through three reviews
    (you, Kafka's real reviewers, Claude Code), how many days the bug went unnoticed, and the diff with the lines the
-   fix later changed marked.
+   fix later changed marked. A Lang drill shows your review and the bug's lifetime, with links to its LANG issue and
+   the apache/commons-lang commits.
+6. Press **Send me a surprise drill** on the same page. Decoy deals one drill into your own review queue, with you as
+   reviewer, the changes' own titles and descriptions, ordinary branch names and no Decoy panel. It will show up in
+   your pull requests like any other review; review it normally. Once all three are decided, the drill page and the
+   panel on each pull request show the result, scored the same way. One at a time per person.
 
 Optional, in Jira: install **Decoy for Jira**, open its page from Apps and press **Add the 39 bugs to Jira**. Project
 KRH gets one work item per measured bug, each with a **Slipped past review** field;
@@ -50,8 +60,9 @@ sitting against the production app, Claude Code catching drill 1 over MCP, is in
   three look alike: same author, same branch naming, each with the change's own title and description.
 - **In the review queue** (a team setting): a daily job gives each member one drill every two weeks, with them as
   reviewer. These carry the change's own title and description, ordinary branch names (a feature branch into a
-  `trunk-…` base), show no Decoy panel until decided, and open in a volunteer teammate's name. This mode is built and
-  covered by service tests; the video shows practice mode.
+  `trunk-…` base), show no Decoy panel until decided, and open in a volunteer teammate's name (in the app's name when
+  nobody has volunteered). **Send me a surprise drill** deals one of these to you at once, by the daily job's own code
+  (`deal_blind` in `packages/bitbucket-app/src/dealing.ts`), so one person can sit a blind drill too.
 
 Drills never ship: every drill pull request targets a base branch Decoy created in the sandbox repository
 (`drill/base-*`, or `trunk-*` for queue drills). On Bitbucket Premium, where custom merge checks are enforced, the
@@ -62,6 +73,7 @@ check "Drills never merge" blocks them as a second layer.
 ```
                        ┌──────────────────────────── packages/core ─────────────────────────────┐
   apache/kafka git ──► │ drill library (11 decoys, 19 controls, frozen rule)  score · deal · batch │ ◄── pnpm measure
+  commons-lang git ──► │ second library (27 drills, pnpm decoy-library)                            │
   GitHub reviews   ──► │ Kafka history (39 approved changes)   guards · rates · diff · agent       │     (MATCH)
                        └───────────────▲──────────────────────────────────────▲──────────────────┘
                                        │                                      │
@@ -72,11 +84,11 @@ check "Drills never merge" blocks them as a second layer.
   │ "Start with this file" card (Dealer)           │        │ Rovo agent "Drill coach" + 7 actions           │
   │ Review drills (workspace page)                  │        │ rovo:mcp: list-drills, sit-drill,              │
   │ merge check · reviewer-status + merged triggers │        │   submit-review, reveal, team-counts,          │
-  │ daily dealing job · Forge storage               │        │   deal-files · Forge storage                   │
+  │ daily dealing job · surprise drill · storage    │        │   deal-files · Forge storage                   │
   └─────────────────────────────────────────────────┘        └────────────────────────────────────────────────┘
           │ as the app, or as the volunteer drill author
           ▼
-  Bitbucket: kafka-sandbox repository, drill/base-* branches, three pull requests per drill
+  Bitbucket: kafka-sandbox / commons-lang-sandbox repositories, drill/base-* branches, three pull requests per drill
 ```
 
 One engine behind every surface: the result panel, the team totals, the Rovo actions and the MCP tools all call
@@ -129,7 +141,9 @@ the author, as Kafka's rule does; `--bug-keys` takes a Jira export so only Bug i
 the row comparing you with Kafka's reviewers.
 
 `examples/commons-lang/` is a run on Apache Commons Lang: 284 fix commits since 2013, 45 bug-introducing changes found
-by strict SZZ, 27 drills. Run with `--profile kafka` on the Kafka clone, the command reproduces Kafka's decoys and
+by strict SZZ, 27 drills. The default build ships it as the second library (`packages/core/libraries/commons-lang`,
+added with `node packages/core/scripts/bundle_library.js`, which checks every snapshot against `MANIFEST.txt` and
+re-packs them with brotli: 33.1 MB of files in 0.73 MB). A `DECOY_LIBRARY` build ships the team's library alone. Run with `--profile kafka` on the Kafka clone, the command reproduces Kafka's decoys and
 controls byte for byte (`python3 data-pipeline/scripts/kafka_parity.py <out>`).
 
 ## Reproducing the results
@@ -144,6 +158,7 @@ pnpm --filter @decoy/core run agent-bench -- --cached     # re-scores the stored
 pnpm --filter @decoy/core run agent-controls -- --cached  # the no-hint and all-clean control runs
 pnpm library            # rebuilds the drill library from data-pipeline/raw/kafka.git (clone apache/kafka there)
 python3 data-pipeline/scripts/test_repo_library.py         # the library rule and pnpm decoy-library on a known history
+(cd packages/bitbucket-app && node ../../scripts/forge-dry-bundle.js)  # the Forge function archive, bundled locally
 ```
 
 - The selection rule: `data-pipeline/kafka_reviews/PREREG.md`. The
@@ -156,5 +171,5 @@ python3 data-pipeline/scripts/test_repo_library.py         # the library rule an
   checks them.
 - Every figure in the submission is listed with its source file in `CLAIMS.md`.
 
-Drill content is from the Apache Kafka project under the Apache License 2.0 (`packages/core/library/NOTICE`). Decoy's
-own code is MIT.
+Drill content is from the Apache Kafka and Apache Commons Lang projects under the Apache License 2.0
+(`packages/core/library/NOTICE`, `packages/core/libraries/commons-lang/NOTICE`). Decoy's own code is MIT.

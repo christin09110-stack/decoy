@@ -2,7 +2,6 @@
 // and (once) record the sitting. The tray map leaves the server only when all three trays are decided.
 
 import {
-  AGENT_BENCH,
   bug_position,
   change_link,
   decision_of,
@@ -10,8 +9,6 @@ import {
   fix_link,
   gauges,
   issue_link,
-  item_by_id,
-  LIBRARY_SOURCE,
   lit_hunks,
   may_read_results,
   may_unseal,
@@ -24,6 +21,7 @@ import {
 } from '@decoy/core';
 import type { comment_position, decision, parsed_file, sitting, tray_letter, tray_result } from '@decoy/core';
 import type { bb, bb_comment, bb_pr } from './bb_rest';
+import { library_of_batch } from './drill';
 import { keys, update } from './store';
 import type { batch_record, kv, team_record } from './store';
 
@@ -96,7 +94,9 @@ export type open_reveal = {
     readonly lit: readonly parsed_file[];
     readonly fix_diff: readonly parsed_file[];
     readonly your_lines: readonly comment_position[];
-    /** How the change's own reviewers treated it (Kafka's library); null for a team library. */
+    /** Which library the drill came from, and how to word it. */
+    readonly library: string;
+    /** How the change's own reviewers treated it (Kafka's library); null for any other library. */
     readonly kafka_review: { approvers: number; inline_comments: number; comment_near_broken_lines: boolean; comment_about_the_bug?: string | null } | null;
     readonly agent: { caught: number; runs: number } | null;
   };
@@ -134,14 +134,15 @@ export const reveal = async (d: reveal_deps, batch_id: string, account_id: strin
       decisions,
     };
   }
+  const lib = library_of_batch(b);
   const score = score_batch(
     readings.map((r) => {
-      const item = item_by_id(b.tray_map[r.tray]);
+      const item = lib.item(b.tray_map[r.tray]);
       return { tray: r.tray, kind: item.kind, item_id: item.item_id, files: file_order(item), broken: item.broken ?? [], decision: r.decision, comments: r.comments };
     }),
   );
   const decoy_tray = TRAY_LETTERS.find((t) => b.tray_map[t] === b.decoy) as tray_letter;
-  const decoy = item_by_id(b.decoy);
+  const decoy = lib.item(b.decoy);
   const broken = decoy.broken ?? [];
   const pos = bug_position(file_order(decoy), broken);
   const decoy_reading = readings.find((r) => r.tray === decoy_tray) as tray_reading;
@@ -154,6 +155,7 @@ export const reveal = async (d: reveal_deps, batch_id: string, account_id: strin
     bug_third: pos.third,
     sat_by: 'human',
     finished_at: d.now(),
+    library: lib.id,
   };
   await record_sitting(d, b, s, decisions);
   const mine = await personal_sittings(d.store, b);
@@ -163,18 +165,19 @@ export const reveal = async (d: reveal_deps, batch_id: string, account_id: strin
     sealed: false,
     decoy_tray,
     trays: score.trays.map((t) => {
-      const item = item_by_id(t.item_id);
+      const item = lib.item(t.item_id);
       return { ...t, title: item.title, url: readings.find((r) => r.tray === t.tray)?.url ?? '', lines: source_lines(item), files: item.files.length };
     }),
     decoy: {
+      library: lib.id,
       key: decoy.key ?? '',
-      key_url: issue_link(LIBRARY_SOURCE, decoy.key),
+      key_url: issue_link(lib.source, decoy.key),
       pr: decoy.pr,
-      pr_url: change_link(LIBRARY_SOURCE, decoy),
+      pr_url: change_link(lib.source, decoy),
       original_subject: decoy.original_subject,
       merged_on: decoy.date.slice(0, 10),
       fix_pr: fix.pr,
-      fix_url: fix_link(LIBRARY_SOURCE, fix),
+      fix_url: fix_link(lib.source, fix),
       fix_subject: fix.subject,
       fixed_on: fix.date.slice(0, 10),
       days_to_fix: decoy.days_to_fix ?? 0,
@@ -184,8 +187,10 @@ export const reveal = async (d: reveal_deps, batch_id: string, account_id: strin
       lit: lit_hunks(parse_diff(decoy.diff), broken),
       fix_diff: parse_diff(fix.diff),
       your_lines: decoy_reading.comments.filter((c) => broken_paths.has(c.path)),
-      kafka_review: LIBRARY_SOURCE.kind === 'kafka' ? (decoy.kafka_review ?? { approvers: 0, inline_comments: 0, comment_near_broken_lines: false }) : null,
-      agent: LIBRARY_SOURCE.kind === 'kafka' ? (AGENT_BENCH.per_decoy[decoy.key ?? ''] ?? null) : null,
+      // Kafka's own review of the change, from its public GitHub reviews; other libraries have no review record.
+      kafka_review: lib.source.kind === 'kafka' ? (decoy.kafka_review ?? { approvers: 0, inline_comments: 0, comment_near_broken_lines: false }) : null,
+      // Claude Code's sittings of this decoy, only where the library has an agent bench (Kafka's).
+      agent: lib.agent(decoy.key),
     },
     position: { ...pos, your_files: score.trays.find((t) => t.tray === decoy_tray)?.commented_files ?? [] },
     you: { ...gauges(tally(mine)), sittings: mine.length },

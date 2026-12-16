@@ -29,6 +29,8 @@ export type batch_record = {
   readonly reviewer_uuid?: string;
   readonly created_at: string;
   readonly mode?: 'practice' | 'queue';
+  /** Which bundled library the drill came from; absent on batches dealt before there was a choice (Kafka). */
+  readonly library?: string;
   readonly revealed_at?: string;
   readonly decisions?: Partial<Record<tray_letter, decision>>;
 };
@@ -49,7 +51,8 @@ export const safe = (s: string): string => s.replace(/[^a-zA-Z0-9:._#-]/g, '');
 
 export const keys = {
   salt: () => 'salt',
-  repo: (ws: string) => `repo:${safe(ws)}`,
+  /** The sandbox repository for a library. The primary (Kafka) keeps the key it always had. */
+  repo: (ws: string, library?: string) => (library ? `repo:${safe(ws)}:${safe(library)}` : `repo:${safe(ws)}`),
   batch: (id: string) => `batch:${safe(id)}`,
   pr: (repo_uuid: string, pr_id: number) => `pr:${safe(repo_uuid)}:${pr_id}`,
   reviewer_batches: (ws: string, reviewer: string) => `reviewer:${safe(ws)}:${safe(reviewer)}`,
@@ -57,6 +60,7 @@ export const keys = {
   sync: () => 'jira-sync',
   last_dealt: (ws: string, reviewer: string) => `dealt:${safe(ws)}:${safe(reviewer)}`,
   author: (ws: string) => `author:${safe(ws)}`,
+  surprise: (ws: string, reviewer: string) => `surprise:${safe(ws)}:${safe(reviewer)}`,
 } as const;
 
 export const LOAD_STEPS = 11;

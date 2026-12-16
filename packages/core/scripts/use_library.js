@@ -1,6 +1,7 @@
 // Build step after `tsc`: choose the drill library the apps bundle.
 //   pnpm build                          -> Kafka's library (packages/core/library), as always
-//   DECOY_LIBRARY=<dir> pnpm build      -> the library `pnpm decoy-library` wrote to <dir>
+//   DECOY_LIBRARY=<dir> pnpm build      -> the library `pnpm decoy-library` wrote to <dir>, alone: the extra
+//                                          libraries of the default build (libraries/bundled.json) are left out
 // The Forge bundles load the library from dist/library, so only dist is rewritten; sources and tests keep Kafka's.
 'use strict';
 const { createHash } = require('crypto');
@@ -40,6 +41,19 @@ const read_library = (dir) => {
   return { json, b64: m[1], ds };
 };
 
+/** A team build carries only the team's library: no extras listed, and their data emptied from dist. */
+const drop_extras = (dist_root = path.join(CORE, 'dist')) => {
+  const libs = path.join(dist_root, 'libraries');
+  if (!fs.existsSync(path.join(libs, 'bundled.json'))) return;
+  const { extras } = JSON.parse(fs.readFileSync(path.join(libs, 'bundled.json'), 'utf8'));
+  for (const id of extras) {
+    const dir = path.join(libs, id);
+    fs.writeFileSync(path.join(dir, 'drill_set.json'), JSON.stringify({ source: '', kafka_head: '', rule: '', items: [], batches: [] }));
+    fs.writeFileSync(path.join(dir, 'snapshots.br64.js'), `"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.snapshots_br64 = '';\n`);
+  }
+  fs.writeFileSync(path.join(libs, 'bundled.json'), JSON.stringify({ extras: [] }));
+};
+
 const install = (lib, dist = DIST) => {
   fs.mkdirSync(dist, { recursive: true });
   fs.writeFileSync(path.join(dist, 'drill_set.json'), lib.json);
@@ -55,11 +69,12 @@ const main = () => {
   const dir = find_dir(given);
   const lib = read_library(dir);
   install(lib);
+  drop_extras();
   const name = lib.ds.library?.name ?? 'Apache Kafka';
   console.log(`@decoy/core: bundled the ${name} library (${lib.ds.batches.length} drills) from ${dir}`);
 };
 
-module.exports = { read_library, install, find_dir };
+module.exports = { read_library, install, find_dir, drop_extras };
 if (require.main === module) {
   try {
     main();

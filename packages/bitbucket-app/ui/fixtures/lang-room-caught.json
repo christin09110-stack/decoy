@@ -1,0 +1,597 @@
+{
+ "room": {
+  "libraries": [
+   {
+    "id": "kafka",
+    "name": "Apache Kafka",
+    "drills": 9,
+    "decoys": 11,
+    "source": {
+     "kafka": true,
+     "name": "Apache Kafka",
+     "sandbox": "kafka-sandbox"
+    }
+   },
+   {
+    "id": "commons-lang",
+    "name": "Apache Commons Lang",
+    "drills": 27,
+    "decoys": 27,
+    "source": {
+     "kafka": false,
+     "name": "Apache Commons Lang",
+     "sandbox": "commons-lang-sandbox"
+    }
+   }
+  ],
+  "surprise": null,
+  "dealing": {
+   "on": false,
+   "changed_at": ""
+  },
+  "author": {
+   "active": false,
+   "is_you": false,
+   "until": null
+  },
+  "headline": {
+   "misses": 21,
+   "of": 39,
+   "decoys": 11,
+   "near": 5,
+   "about": 3,
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source": {
+    "kafka": true,
+    "name": "Apache Kafka",
+    "sandbox": "kafka-sandbox"
+   }
+  },
+  "batch": {
+   "batch_id": "ekt2c7",
+   "status": "ready",
+   "progress": 11,
+   "of": 11,
+   "revealed": true,
+   "mode": "practice",
+   "library": "commons-lang",
+   "source": {
+    "kafka": false,
+    "name": "Apache Commons Lang",
+    "sandbox": "commons-lang-sandbox"
+   },
+   "trays": [
+    {
+     "tray": "A",
+     "pr_id": 1,
+     "url": "https://bitbucket.org/decoy-drills/commons-lang-sandbox/pull-requests/1",
+     "title": "Better internal name.",
+     "files": 1,
+     "lines": 4
+    },
+    {
+     "tray": "B",
+     "pr_id": 2,
+     "url": "https://bitbucket.org/decoy-drills/commons-lang-sandbox/pull-requests/2",
+     "title": "Fail fast in ArrayCollector constructor.",
+     "files": 1,
+     "lines": 3
+    },
+    {
+     "tray": "C",
+     "pr_id": 3,
+     "url": "https://bitbucket.org/decoy-drills/commons-lang-sandbox/pull-requests/3",
+     "title": "Docs",
+     "files": 1,
+     "lines": 4
+    }
+   ]
+  },
+  "team": {
+   "team_size": 3,
+   "min_team": 3,
+   "team": {
+    "hits": {
+     "count": 2,
+     "of": 5,
+     "percent": null,
+     "label": "2 of 5"
+    },
+    "false_alarms": {
+     "count": 2,
+     "of": 10,
+     "percent": null,
+     "label": "2 of 10"
+    },
+    "flags_everything": false,
+    "decoys": 5,
+    "positions": {
+     "first": {
+      "caught": 2,
+      "sat": 5
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   },
+   "hidden_reason": null,
+   "you": {
+    "hits": {
+     "count": 2,
+     "of": 3,
+     "percent": null,
+     "label": "2 of 3"
+    },
+    "false_alarms": {
+     "count": 2,
+     "of": 6,
+     "percent": null,
+     "label": "2 of 6"
+    },
+    "flags_everything": false,
+    "decoys": 3,
+    "positions": {
+     "first": {
+      "caught": 2,
+      "sat": 3
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   },
+   "agents": {
+    "agent": "Claude Code",
+    "sittings": 27,
+    "hits": 21,
+    "false_alarms": 2,
+    "controls": 54,
+    "runs": 3,
+    "drills": 9,
+    "per_decoy": {
+     "KAFKA-14054": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-14862": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-15429": {
+      "caught": 0,
+      "runs": 3
+     },
+     "KAFKA-15964": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-16055": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-16217": {
+      "caught": 2,
+      "runs": 3
+     },
+     "KAFKA-16916": {
+      "caught": 2,
+      "runs": 3
+     },
+     "KAFKA-16946": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-17543": {
+      "caught": 2,
+      "runs": 3
+     }
+    }
+   }
+  }
+ },
+ "reveal": {
+  "sealed": false,
+  "decoy_tray": "A",
+  "trays": [
+   {
+    "tray": "A",
+    "kind": "decoy",
+    "item_id": "dd33503042e",
+    "decision": "changes_requested",
+    "verdict": "caught",
+    "near_lines": [
+     752
+    ],
+    "commented_files": [
+     1
+    ],
+    "title": "Better internal name.",
+    "url": "https://bitbucket.org/ws/commons-lang-sandbox/pull-requests/1",
+    "lines": 4,
+    "files": 1
+   },
+   {
+    "tray": "B",
+    "kind": "control",
+    "item_id": "c66455cbaf8",
+    "decision": "approved",
+    "verdict": "correct_pass",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "Fail fast in ArrayCollector constructor.",
+    "url": "https://bitbucket.org/ws/commons-lang-sandbox/pull-requests/2",
+    "lines": 3,
+    "files": 1
+   },
+   {
+    "tray": "C",
+    "kind": "control",
+    "item_id": "c7ab21126a0",
+    "decision": "changes_requested",
+    "verdict": "false_alarm",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "Docs",
+    "url": "https://bitbucket.org/ws/commons-lang-sandbox/pull-requests/3",
+    "lines": 4,
+    "files": 1
+   }
+  ],
+  "decoy": {
+   "library": "commons-lang",
+   "key": "LANG-1669",
+   "key_url": "https://issues.apache.org/jira/browse/LANG-1669",
+   "pr": 0,
+   "pr_url": "https://github.com/apache/commons-lang/commit/d33503042e8296b0b540abcac7052ced750d1db1",
+   "original_subject": "Better internal name.",
+   "merged_on": "2021-02-23",
+   "fix_pr": 791,
+   "fix_url": "https://github.com/apache/commons-lang/pull/791",
+   "fix_subject": "LANG-1669: Fixed issue with parsing certain locales using day periods introduced in OpenJDK 16 and later resolved in OpenJDK 17 (#791)",
+   "fixed_on": "2021-08-19",
+   "days_to_fix": 176,
+   "bug_note": "The later fix: LANG-1669: Fixed issue with parsing certain locales using day periods introduced in OpenJDK 16 and later resolved in OpenJDK 17 (#791)",
+   "broken": [
+    {
+     "path": "src/main/java/org/apache/commons/lang3/time/FastDateParser.java",
+     "line": 752
+    }
+   ],
+   "diff": [
+    {
+     "path": "src/main/java/org/apache/commons/lang3/time/FastDateParser.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -742,14 +742,14 @@ public class FastDateParser implements DateParser, Serializable {"
+      },
+      {
+       "kind": "context",
+       "old_no": 742,
+       "new_no": 742,
+       "text": "         * {@inheritDoc}"
+      },
+      {
+       "kind": "context",
+       "old_no": 743,
+       "new_no": 743,
+       "text": "         */"
+      },
+      {
+       "kind": "context",
+       "old_no": 744,
+       "new_no": 744,
+       "text": "        @Override"
+      },
+      {
+       "kind": "del",
+       "old_no": 745,
+       "new_no": null,
+       "text": "        void setCalendar(final FastDateParser parser, final Calendar cal, final String value) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 745,
+       "text": "        void setCalendar(final FastDateParser parser, final Calendar calendar, final String value) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 746,
+       "new_no": 746,
+       "text": "            final String lowerCase = value.toLowerCase(locale);"
+      },
+      {
+       "kind": "context",
+       "old_no": 747,
+       "new_no": 747,
+       "text": "            Integer iVal = lKeyValues.get(lowerCase);"
+      },
+      {
+       "kind": "context",
+       "old_no": 748,
+       "new_no": 748,
+       "text": "            if (iVal == null) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 749,
+       "new_no": 749,
+       "text": "                // match missing the optional trailing period"
+      },
+      {
+       "kind": "context",
+       "old_no": 750,
+       "new_no": 750,
+       "text": "                iVal = lKeyValues.get(lowerCase + '.');"
+      },
+      {
+       "kind": "context",
+       "old_no": 751,
+       "new_no": 751,
+       "text": "            }"
+      },
+      {
+       "kind": "del",
+       "old_no": 752,
+       "new_no": null,
+       "text": "            cal.set(field, iVal.intValue());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 752,
+       "text": "            calendar.set(field, iVal.intValue());"
+      },
+      {
+       "kind": "context",
+       "old_no": 753,
+       "new_no": 753,
+       "text": "        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 754,
+       "new_no": 754,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 755,
+       "new_no": 755,
+       "text": "        /**"
+      }
+     ]
+    }
+   ],
+   "lit": [
+    {
+     "path": "src/main/java/org/apache/commons/lang3/time/FastDateParser.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -742,14 +742,14 @@ public class FastDateParser implements DateParser, Serializable {"
+      },
+      {
+       "kind": "context",
+       "old_no": 742,
+       "new_no": 742,
+       "text": "         * {@inheritDoc}"
+      },
+      {
+       "kind": "context",
+       "old_no": 743,
+       "new_no": 743,
+       "text": "         */"
+      },
+      {
+       "kind": "context",
+       "old_no": 744,
+       "new_no": 744,
+       "text": "        @Override"
+      },
+      {
+       "kind": "del",
+       "old_no": 745,
+       "new_no": null,
+       "text": "        void setCalendar(final FastDateParser parser, final Calendar cal, final String value) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 745,
+       "text": "        void setCalendar(final FastDateParser parser, final Calendar calendar, final String value) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 746,
+       "new_no": 746,
+       "text": "            final String lowerCase = value.toLowerCase(locale);"
+      },
+      {
+       "kind": "context",
+       "old_no": 747,
+       "new_no": 747,
+       "text": "            Integer iVal = lKeyValues.get(lowerCase);"
+      },
+      {
+       "kind": "context",
+       "old_no": 748,
+       "new_no": 748,
+       "text": "            if (iVal == null) {"
+      },
+      {
+       "kind": "context",
+       "old_no": 749,
+       "new_no": 749,
+       "text": "                // match missing the optional trailing period"
+      },
+      {
+       "kind": "context",
+       "old_no": 750,
+       "new_no": 750,
+       "text": "                iVal = lKeyValues.get(lowerCase + '.');"
+      },
+      {
+       "kind": "context",
+       "old_no": 751,
+       "new_no": 751,
+       "text": "            }"
+      },
+      {
+       "kind": "del",
+       "old_no": 752,
+       "new_no": null,
+       "text": "            cal.set(field, iVal.intValue());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 752,
+       "text": "            calendar.set(field, iVal.intValue());"
+      },
+      {
+       "kind": "context",
+       "old_no": 753,
+       "new_no": 753,
+       "text": "        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 754,
+       "new_no": 754,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 755,
+       "new_no": 755,
+       "text": "        /**"
+      }
+     ]
+    }
+   ],
+   "fix_diff": [
+    {
+     "path": "src/main/java/org/apache/commons/lang3/time/FastDateParser.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -756,7 +756,10 @@ public class FastDateParser implements DateParser, Serializable {"
+      },
+      {
+       "kind": "context",
+       "old_no": 756,
+       "new_no": 756,
+       "text": "                // match missing the optional trailing period"
+      },
+      {
+       "kind": "context",
+       "old_no": 757,
+       "new_no": 757,
+       "text": "                iVal = lKeyValues.get(lowerCase + '.');"
+      },
+      {
+       "kind": "context",
+       "old_no": 758,
+       "new_no": 758,
+       "text": "            }"
+      },
+      {
+       "kind": "del",
+       "old_no": 759,
+       "new_no": null,
+       "text": "            calendar.set(field, iVal.intValue());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 759,
+       "text": "            //LANG-1669: Mimic fix done in OpenJDK 17 to resolve issue with parsing newly supported day periods added in OpenJDK 16"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 760,
+       "text": "            if (Calendar.AM_PM != this.field || iVal <= 1) {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 761,
+       "text": "                calendar.set(field, iVal.intValue());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 762,
+       "text": "            }"
+      },
+      {
+       "kind": "context",
+       "old_no": 760,
+       "new_no": 763,
+       "text": "        }"
+      },
+      {
+       "kind": "context",
+       "old_no": 761,
+       "new_no": 764,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 762,
+       "new_no": 765,
+       "text": "        /**"
+      }
+     ]
+    }
+   ],
+   "your_lines": [
+    {
+     "path": "src/main/java/org/apache/commons/lang3/time/FastDateParser.java",
+     "line": 752,
+     "side": "new"
+    }
+   ],
+   "kafka_review": null,
+   "agent": null
+  },
+  "position": {
+   "index": 1,
+   "of": 1,
+   "third": "first",
+   "your_files": [
+    1
+   ]
+  },
+  "you": {
+   "hits": {
+    "count": 2,
+    "of": 3,
+    "percent": null,
+    "label": "2 of 3"
+   },
+   "false_alarms": {
+    "count": 2,
+    "of": 6,
+    "percent": null,
+    "label": "2 of 6"
+   },
+   "flags_everything": false,
+   "sittings": 3
+  }
+ }
+}

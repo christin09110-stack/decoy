@@ -6,7 +6,8 @@ import Resolver from '@forge/resolver';
 import { createHash, randomBytes } from 'crypto';
 import { bb_api } from './bb_rest';
 import type { send_fn } from './bb_rest';
-import { active_author, current_batch, load_step, start_sitting, toggle_author, view_of } from './drill';
+import { library_choices } from '@decoy/core/dist/src/libraries';
+import { active_author, current_batch, library_of_batch, load_step, repo_key, start_sitting, toggle_author, view_of } from './drill';
 import type { drill_deps } from './drill';
 import { HEADLINE } from './headline';
 import { reveal, settle_from_event } from './reveal';
@@ -16,6 +17,7 @@ import { card_view, team_view } from './team';
 import { merge_verdict, on_fulfilled } from './events';
 import { run_harness } from './harness';
 import { deal_round, dealing_of, members_via, set_dealing } from './dealing';
+import { send_surprise, surprise_check, surprise_of, surprise_step, surprise_view_of } from './surprise';
 
 const store: kv = {
   get: async <t>(k: string) => (await kvs.get(k)) as t | undefined,
@@ -113,15 +115,19 @@ const room = async (c: ctx) => {
   const ws = workspace_of(c);
   const me = caller(c);
   const reviewer = await hash_id(me);
-  // Independent reads, in parallel: the first paint waits on the slowest one, not the sum.
-  const [repo, b, author, dealing, team] = await Promise.all([
-    store.get<repo_record>(keys.repo(ws)),
-    current_batch(store, ws, reviewer),
+  // Independent reads, in parallel: the first paint waits on the slowest one, not the sum. The page shows practice
+  // drills; a drill dealt to the review queue stays out of it (the surprise drill shows only how far it is).
+  const [b, author, dealing, team, surprise] = await Promise.all([
+    current_batch(store, ws, reviewer, 'practice'),
     active_author(deps, ws),
     dealing_of(store, ws),
     team_view(store, ws, reviewer),
+    surprise_of(store, ws, reviewer),
   ]);
+  const repo = b ? await store.get<repo_record>(repo_key(ws, library_of_batch(b))) : undefined;
   return {
+    libraries: library_choices(),
+    surprise: surprise_view_of(surprise),
     dealing,
     author: { active: Boolean(author), is_you: author?.account_id === me, until: author ? new Date(Date.parse(author.since) + 14 * 86_400_000).toISOString().slice(0, 10) : null },
     headline: HEADLINE,
@@ -145,18 +151,41 @@ let warm_calls = 0;
 
 resolver.define('room', timed('room', async ({ context }) => room(context as ctx)));
 
+const library_in = (payload: unknown): string | undefined => {
+  const l = (payload as { library?: unknown } | undefined)?.library;
+  return typeof l === 'string' && l ? l : undefined;
+};
+
 resolver.define('sit', timed('sit', async ({ payload, context }) => {
   const c = context as ctx;
   const drill = Number((payload as { drill?: number } | undefined)?.drill) || undefined;
-  await start_sitting(deps, workspace_of(c), caller(c), 'practice', drill);
+  await start_sitting(deps, workspace_of(c), caller(c), 'practice', drill, library_in(payload));
   return room(c);
 }));
 
 resolver.define('load', timed('load', async ({ context }) => {
   const c = context as ctx;
   const ws = workspace_of(c);
-  const b = await current_batch(store, ws, await hash_id(caller(c)));
+  const b = await current_batch(store, ws, await hash_id(caller(c)), 'practice');
   if (b && b.status === 'loading') await load_step(deps, b.batch_id, caller(c));
+  return room(c);
+}));
+
+resolver.define('surprise', timed('surprise', async ({ payload, context }) => {
+  const c = context as ctx;
+  await send_surprise(deps, workspace_of(c), caller(c), library_in(payload));
+  return room(c);
+}));
+
+resolver.define('surprise_step', timed('surprise_step', async ({ context }) => {
+  const c = context as ctx;
+  await surprise_step(deps, workspace_of(c), caller(c));
+  return room(c);
+}));
+
+resolver.define('surprise_check', timed('surprise_check', async ({ context }) => {
+  const c = context as ctx;
+  await surprise_check(deps, workspace_of(c), caller(c));
   return room(c);
 }));
 
@@ -185,11 +214,8 @@ resolver.define('panel', timed('panel', async ({ context }) => {
   const pr_id = pr_id_of(c);
   const link = await store.get<{ batch_id: string; tray: string }>(keys.pr(repo_uuid, pr_id));
   if (link) {
-    const [b, r, repo] = await Promise.all([
-      store.get<batch_record>(keys.batch(link.batch_id)),
-      reveal(deps, link.batch_id, caller(c)),
-      store.get<repo_record>(keys.repo(ws)),
-    ]);
+    const [b, r] = await Promise.all([store.get<batch_record>(keys.batch(link.batch_id)), reveal(deps, link.batch_id, caller(c))]);
+    const repo = b ? await store.get<repo_record>(repo_key(ws, library_of_batch(b))) : undefined;
     const mine = b && 'sealed' in r;
     return { kind: 'drill', tray: link.tray, batch_id: link.batch_id, reveal: r, ready: b?.status === 'ready', mode: b?.mode ?? 'practice', batch: mine && b ? view_of(b, repo?.html ?? '') : null };
   }

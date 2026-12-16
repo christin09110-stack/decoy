@@ -5,7 +5,7 @@
   import Baseline from './Baseline.svelte';
   import LitDiff from './LitDiff.svelte';
 
-  let { reveal, compact = false }: { reveal: open_reveal; compact?: boolean } = $props();
+  let { reveal, compact = false, heading_id = 'result-h' }: { reveal: open_reveal; compact?: boolean; heading_id?: string } = $props();
   let show_fix = $state(false);
   const d = $derived(reveal.decoy);
   const bug = $derived(reveal.trays.find((t) => t.tray === reveal.decoy_tray));
@@ -20,11 +20,11 @@
   const score = $derived(`${verdict === 'caught' ? 'Bug caught' : 'Bug missed'} · ${false_alarms === 0 ? 'no false alarms' : plural(false_alarms, 'false alarm')}`);
 </script>
 
-<section aria-labelledby="result-h">
+<section aria-labelledby={heading_id}>
   <div class="flex items-start gap-3">
     <Icon name={look.icon} class="mt-1 h-7 w-7 {look.cls}" />
     <div class="min-w-0">
-      <h2 id="result-h" class="{compact ? 'text-lg' : 'text-2xl'} font-semibold">{headline}</h2>
+      <h2 id={heading_id} class="{compact ? 'text-lg' : 'text-2xl'} font-semibold">{headline}</h2>
       <p class="mt-1 font-semibold text-subtle">{score}</p>
       <p class="mt-2 max-w-copy">
         {#if pr_no}Pull request #{pr_no}{:else}{bug?.title}{/if} had the bug.

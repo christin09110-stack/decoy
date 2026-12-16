@@ -53,6 +53,8 @@ export type library_source = {
   readonly issue_url: string | null;
   readonly pr_url: string | null;
   readonly commit_url: string | null;
+  /** Licence notice for the sandbox repository (an extra library in the default build carries its project's). */
+  readonly notice?: string;
 };
 
 export type drill_set = {
@@ -96,4 +98,6 @@ export type sitting = {
   readonly bug_third: third;
   readonly sat_by: 'human' | 'agent';
   readonly finished_at: string;
+  /** Which library the drill came from (Bitbucket app); absent on sittings recorded before there was a choice. */
+  readonly library?: string;
 };

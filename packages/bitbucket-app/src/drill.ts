@@ -3,24 +3,28 @@
 
 import {
   assign_trays,
-  batch_order,
   branch_names,
-  DRILL_SET,
   is_safe_target,
-  item_by_id,
   LIBRARY_SOURCE,
   make_token,
   source_lines,
   next_batch,
-  snapshot_of,
   TRAY_LETTERS,
 } from '@decoy/core';
-import type { library_item, library_source, tray_letter } from '@decoy/core';
+import type { library_item, library_source, source_view, tray_letter } from '@decoy/core';
+import { library_of, PRIMARY_ID } from '@decoy/core/dist/src/libraries';
+import type { bundled_library } from '@decoy/core/dist/src/libraries';
 import type { bb } from './bb_rest';
 import { keys, LOAD_STEPS, update } from './store';
 import type { author_record, batch_record, kv, repo_record } from './store';
 
 export const DRILL_REPO = LIBRARY_SOURCE.sandbox_repo;
+
+/** The library a batch was dealt from (Kafka for batches dealt before there was a choice). */
+export const library_of_batch = (b: Pick<batch_record, 'library'>): bundled_library => library_of(b.library);
+
+/** Each library has its own sandbox repository; the primary one keeps the record key it always had. */
+export const repo_key = (ws: string, lib: Pick<bundled_library, 'id'>): string => keys.repo(ws, lib.id === PRIMARY_ID ? undefined : lib.id);
 
 export type drill_deps = {
   readonly store: kv;
@@ -75,7 +79,7 @@ export const sandbox_files = (src: library_source): { 'README.md': string; NOTIC
     ? { 'README.md': KAFKA_README, NOTICE: KAFKA_NOTICE }
     : {
         'README.md': `# ${src.sandbox_repo}\n\nFiles from the ${src.name} repository, used for code review practice. Pull requests\nhere target their own base branches and are never merged into anything that ships.\n`,
-        NOTICE: `Files on drill branches are unmodified files from the ${src.name} git history, under that repository's own licence.\n`,
+        NOTICE: src.notice ?? `Files on drill branches are unmodified files from the ${src.name} git history, under that repository's own licence.\n`,
       };
 
 export const sandbox_description = (src: library_source): string => `${src.kind === 'kafka' ? 'Apache Kafka' : src.name} files for review practice.`;
@@ -101,10 +105,15 @@ export type batch_view = {
   readonly error?: string;
   readonly revealed: boolean;
   readonly mode: drill_mode;
+  /** Which library, and how to word it (sandbox repository name, whose changes). */
+  readonly library: string;
+  readonly source: source_view;
   readonly trays: readonly { tray: tray_letter; pr_id?: number; url?: string; title: string; files: number; lines: number }[];
 };
 
-export const view_of = (b: batch_record, repo_html: string): batch_view => ({
+export const view_of = (b: batch_record, repo_html: string): batch_view => {
+  const lib = library_of_batch(b);
+  return {
   batch_id: b.batch_id,
   status: b.status,
   progress: b.progress,
@@ -112,8 +121,10 @@ export const view_of = (b: batch_record, repo_html: string): batch_view => ({
   ...(b.error ? { error: b.error } : {}),
   revealed: Boolean(b.revealed_at),
   mode: b.mode ?? 'practice',
+  library: lib.id,
+  source: lib.view,
   trays: TRAY_LETTERS.map((t) => {
-    const item = item_by_id(b.tray_map[t]);
+    const item = lib.item(b.tray_map[t]);
     const pr_id = b.prs[t];
     return {
       tray: t,
@@ -123,7 +134,8 @@ export const view_of = (b: batch_record, repo_html: string): batch_view => ({
       lines: source_lines(item),
     };
   }),
-});
+  };
+};
 
 export const sat_decoys = async (store: kv, ws: string, reviewer: string): Promise<string[]> => {
   const ids = (await store.get<string[]>(keys.reviewer_batches(ws, reviewer))) ?? [];
@@ -131,36 +143,46 @@ export const sat_decoys = async (store: kv, ws: string, reviewer: string): Promi
   return batches.flatMap((b) => (b && b.status !== 'failed' ? [b.decoy] : []));
 };
 
-export const current_batch = async (store: kv, ws: string, reviewer: string): Promise<batch_record | undefined> => {
+/** The reviewer's latest batch; with `mode`, the latest of that kind (the drill page shows practice drills only). */
+export const current_batch = async (store: kv, ws: string, reviewer: string, mode?: drill_mode): Promise<batch_record | undefined> => {
   const ids = (await store.get<string[]>(keys.reviewer_batches(ws, reviewer))) ?? [];
-  const last = ids[ids.length - 1];
-  return last ? store.get<batch_record>(keys.batch(last)) : undefined;
+  if (!mode) {
+    const last = ids[ids.length - 1];
+    return last ? store.get<batch_record>(keys.batch(last)) : undefined;
+  }
+  for (let i = ids.length - 1; i >= 0; i--) {
+    const b = await store.get<batch_record>(keys.batch(ids[i] as string));
+    if (b && (b.mode ?? 'practice') === mode) return b;
+  }
+  return undefined;
 };
 
-/** Start a sitting. If one is already loading, return it rather than dealing a second. */
 /**
- * Start a sitting. `drill` (1-9, the library order) lets a person choose which drill to sit; without it they get the
- * next one they haven't sat.
+ * Start a sitting. If one of the same kind is already loading, return it rather than dealing a second. `drill`
+ * (1 to the library's drill count, in the library's order) lets a person choose which drill to sit; without it they
+ * get the next one they haven't sat. `library` picks the bundled library (Kafka when absent or unknown).
  */
-export const start_sitting = async (d: drill_deps, ws: string, account_id: string, mode: drill_mode = 'practice', drill?: number): Promise<batch_record> => {
+export const start_sitting = async (d: drill_deps, ws: string, account_id: string, mode: drill_mode = 'practice', drill?: number, library?: string): Promise<batch_record> => {
   const reviewer = await d.hash_id(account_id);
   const author = await active_author(d, ws);
   if (author?.account_id === account_id) {
     throw new Error('You are the drill author this fortnight, so you sit no drills until your turn ends. Stand down to sit one.');
   }
-  const current = await current_batch(d.store, ws, reviewer);
+  const current = await current_batch(d.store, ws, reviewer, mode);
   if (current && current.status === 'loading') return current;
-  const order = batch_order(DRILL_SET.batches, DRILL_SET.items);
+  const lib = library_of(library);
+  const order = lib.order;
   const chosen = drill && Number.isInteger(drill) && drill >= 1 && drill <= order.length ? order[drill - 1] : undefined;
-  const pick = chosen ?? next_batch(DRILL_SET.batches, DRILL_SET.items, await sat_decoys(d.store, ws, reviewer));
+  const pick = chosen ?? next_batch(lib.set.batches, lib.set.items, await sat_decoys(d.store, ws, reviewer));
   if (!pick) throw new Error('The drill library is empty.');
   const token = make_token(d.rand);
   const record: batch_record = {
     batch_id: token,
     token,
     workspace: ws,
-    repo_slug: DRILL_REPO,
+    repo_slug: lib.source.sandbox_repo,
     mode,
+    library: lib.id,
     repo_uuid: '',
     decoy: pick.decoy,
     tray_map: assign_trays(pick, token),
@@ -175,18 +197,20 @@ export const start_sitting = async (d: drill_deps, ws: string, account_id: strin
   return record;
 };
 
-/** Find or create the sandbox repo, with README, NOTICE and LICENSE on main. */
-export const ensure_repo = async (d: Pick<drill_deps, 'bb' | 'store'>, ws: string): Promise<repo_record> => {
-  const known = await d.store.get<repo_record>(keys.repo(ws));
-  const live = await d.bb.get_repo(ws, DRILL_REPO);
+/** Find or create a library's sandbox repo, with README and NOTICE on main. */
+export const ensure_repo = async (d: Pick<drill_deps, 'bb' | 'store'>, ws: string, lib: bundled_library = library_of(undefined)): Promise<repo_record> => {
+  const slug = lib.source.sandbox_repo;
+  const key = repo_key(ws, lib);
+  const known = await d.store.get<repo_record>(key);
+  const live = await d.bb.get_repo(ws, slug);
   if (known && live && live.uuid === known.uuid) return known;
-  const repo = live ?? (await d.bb.create_repo(ws, DRILL_REPO, sandbox_description(LIBRARY_SOURCE)));
-  const main = await d.bb.branch_head(ws, DRILL_REPO, 'main');
+  const repo = live ?? (await d.bb.create_repo(ws, slug, sandbox_description(lib.source)));
+  const main = await d.bb.branch_head(ws, slug, 'main');
   if (!main) {
-    await d.bb.commit(ws, DRILL_REPO, { branch: 'main', message: 'Add README and NOTICE', files: sandbox_files(LIBRARY_SOURCE) });
+    await d.bb.commit(ws, slug, { branch: 'main', message: 'Add README and NOTICE', files: sandbox_files(lib.source) });
   }
-  const rec: repo_record = { workspace: ws, slug: repo.slug, uuid: repo.uuid, html: repo.links?.html?.href ?? `https://bitbucket.org/${ws}/${DRILL_REPO}` };
-  await d.store.set(keys.repo(ws), rec);
+  const rec: repo_record = { workspace: ws, slug: repo.slug, uuid: repo.uuid, html: repo.links?.html?.href ?? `https://bitbucket.org/${ws}/${slug}` };
+  await d.store.set(key, rec);
   return rec;
 };
 
@@ -196,8 +220,9 @@ const step = (d: Pick<drill_deps, 'store'>, id: string, patch: Partial<batch_rec
 /** Put one tray up: base branch with the parent's files, head branch with the change, PR head → base. */
 const load_tray = async (d0: drill_deps, repo: repo_record, b: batch_record, tray: tray_letter, main: string, reviewer_uuids: readonly string[], as_author?: bb) => {
   const d = as_author ? { ...d0, bb: as_author } : d0;
-  const item = item_by_id(b.tray_map[tray]);
-  const snap = snapshot_of(item.item_id);
+  const lib = library_of_batch(b);
+  const item = lib.item(b.tray_map[tray]);
+  const snap = lib.snapshot(item.item_id);
   const names = branch_names(b.token, tray, b.mode ?? 'practice', item.title);
   const ws = b.workspace;
   if (!is_safe_target(names.base, 'main')) throw new Error(`refusing unsafe target ${names.base}`);
@@ -234,16 +259,19 @@ export const load_step = async (d: drill_deps, batch_id: string, account_id: str
   if (b0.claimed_at && Date.parse(d.now()) - Date.parse(b0.claimed_at) < 40_000) return b0;
   const b = await step(d, batch_id, { claimed_at: d.now() });
   try {
+    const lib = library_of_batch(b);
     if (b.progress < 2) {
-      const repo = await ensure_repo(d, b.workspace);
+      const repo = await ensure_repo(d, b.workspace, lib);
       const uuid = await d.bb.user_uuid(account_id);
       return await step(d, batch_id, { repo_uuid: repo.uuid, repo_slug: repo.slug, reviewer_uuid: uuid ?? '', progress: 2, claimed_at: '' });
     }
-    const repo = (await d.store.get<repo_record>(keys.repo(b.workspace))) as repo_record;
+    const repo = (await d.store.get<repo_record>(repo_key(b.workspace, lib))) as repo_record;
     const main = await d.bb.branch_head(b.workspace, repo.slug, 'main');
     if (!main) throw new Error('the drill repo has no main branch');
     const tray = TRAY_LETTERS.find((t) => !b.prs[t]);
     if (!tray) return await step(d, batch_id, { status: 'ready', progress: LOAD_STEPS, claimed_at: '' });
+    // Opened in the volunteer drill author's name when there is one. With no volunteer (a single-person workspace,
+    // say) the app opens them, as the installed app, which is the same for practice and queue drills.
     const author = await active_author(d, b.workspace);
     const as_author = author && author.account_id !== account_id && d.bb_as ? d.bb_as(author.account_id) : undefined;
     const pr_id = await load_tray(d, repo, b, tray, main, b.reviewer_uuid ? [b.reviewer_uuid] : [], as_author);

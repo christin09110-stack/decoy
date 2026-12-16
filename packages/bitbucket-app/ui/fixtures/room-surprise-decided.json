@@ -1,0 +1,783 @@
+{
+ "room": {
+  "libraries": [
+   {
+    "id": "kafka",
+    "name": "Apache Kafka",
+    "drills": 9,
+    "decoys": 11,
+    "source": {
+     "kafka": true,
+     "name": "Apache Kafka",
+     "sandbox": "kafka-sandbox"
+    }
+   },
+   {
+    "id": "commons-lang",
+    "name": "Apache Commons Lang",
+    "drills": 27,
+    "decoys": 27,
+    "source": {
+     "kafka": false,
+     "name": "Apache Commons Lang",
+     "sandbox": "commons-lang-sandbox"
+    }
+   }
+  ],
+  "surprise": {
+   "status": "decided",
+   "progress": 11,
+   "of": 11,
+   "batch_id": "uwy8w7",
+   "source": {
+    "kafka": true,
+    "name": "Apache Kafka",
+    "sandbox": "kafka-sandbox"
+   }
+  },
+  "dealing": {
+   "on": false,
+   "changed_at": ""
+  },
+  "author": {
+   "active": false,
+   "is_you": false,
+   "until": null
+  },
+  "headline": {
+   "misses": 21,
+   "of": 39,
+   "decoys": 11,
+   "near": 5,
+   "about": 3,
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source": {
+    "kafka": true,
+    "name": "Apache Kafka",
+    "sandbox": "kafka-sandbox"
+   }
+  },
+  "batch": null,
+  "team": {
+   "team_size": 3,
+   "min_team": 3,
+   "team": {
+    "hits": {
+     "count": 2,
+     "of": 6,
+     "percent": null,
+     "label": "2 of 6"
+    },
+    "false_alarms": {
+     "count": 2,
+     "of": 12,
+     "percent": null,
+     "label": "2 of 12"
+    },
+    "flags_everything": false,
+    "decoys": 6,
+    "positions": {
+     "first": {
+      "caught": 2,
+      "sat": 6
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   },
+   "hidden_reason": null,
+   "you": {
+    "hits": {
+     "count": 2,
+     "of": 4,
+     "percent": null,
+     "label": "2 of 4"
+    },
+    "false_alarms": {
+     "count": 2,
+     "of": 8,
+     "percent": null,
+     "label": "2 of 8"
+    },
+    "flags_everything": false,
+    "decoys": 4,
+    "positions": {
+     "first": {
+      "caught": 2,
+      "sat": 4
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   },
+   "agents": {
+    "agent": "Claude Code",
+    "sittings": 27,
+    "hits": 21,
+    "false_alarms": 2,
+    "controls": 54,
+    "runs": 3,
+    "drills": 9,
+    "per_decoy": {
+     "KAFKA-14054": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-14862": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-15429": {
+      "caught": 0,
+      "runs": 3
+     },
+     "KAFKA-15964": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-16055": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-16217": {
+      "caught": 2,
+      "runs": 3
+     },
+     "KAFKA-16916": {
+      "caught": 2,
+      "runs": 3
+     },
+     "KAFKA-16946": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-17543": {
+      "caught": 2,
+      "runs": 3
+     }
+    }
+   }
+  }
+ },
+ "reveal": {
+  "sealed": false,
+  "decoy_tray": "A",
+  "trays": [
+   {
+    "tray": "A",
+    "kind": "decoy",
+    "item_id": "d16048",
+    "decision": "approved",
+    "verdict": "missed",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "Utils.getHost and Utils.getPort do not catch a lot of invalid host and ports.",
+    "url": "https://bitbucket.org/ws/kafka-sandbox/pull-requests/13",
+    "lines": 4,
+    "files": 2
+   },
+   {
+    "tray": "B",
+    "kind": "control",
+    "item_id": "c16769",
+    "decision": "approved",
+    "verdict": "correct_pass",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "Rethrow caught exception instead of wrapping into LoginException",
+    "url": "https://bitbucket.org/ws/kafka-sandbox/pull-requests/14",
+    "lines": 5,
+    "files": 2
+   },
+   {
+    "tray": "C",
+    "kind": "control",
+    "item_id": "c15383",
+    "decision": "approved",
+    "verdict": "correct_pass",
+    "near_lines": [],
+    "commented_files": [],
+    "title": "Fix PlaintextConsumerTest. testMaxPollIntervalMsDelayInRevocation",
+    "url": "https://bitbucket.org/ws/kafka-sandbox/pull-requests/15",
+    "lines": 4,
+    "files": 3
+   }
+  ],
+  "decoy": {
+   "library": "kafka",
+   "key": "KAFKA-16946",
+   "key_url": "https://issues.apache.org/jira/browse/KAFKA-16946",
+   "pr": 16048,
+   "pr_url": "https://github.com/apache/kafka/pull/16048",
+   "original_subject": "KAFKA-16824: Utils.getHost and Utils.getPort do not catch a lot of invalid host and ports. (#16048)",
+   "merged_on": "2024-05-31",
+   "fix_pr": 16319,
+   "fix_url": "https://github.com/apache/kafka/pull/16319",
+   "fix_subject": "KAFKA-16946: Utils.getHost/getPort cannot parse SASL_PLAINTEXT://host:port (#16319)",
+   "fixed_on": "2024-06-14",
+   "days_to_fix": 14,
+   "bug_note": "The new HOST_PORT_PATTERN only allows letters, digits, '+', '-' and '.' before ://, so listener names with an underscore, like SASL_PLAINTEXT://host:9092, stopped parsing. The fix widens that character class.",
+   "broken": [
+    {
+     "path": "clients/src/main/java/org/apache/kafka/common/utils/Utils.java",
+     "line": 97
+    }
+   ],
+   "diff": [
+    {
+     "path": "clients/src/main/java/org/apache/kafka/common/utils/Utils.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -92,9 +92,9 @@ public final class Utils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 92,
+       "new_no": 92,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 93,
+       "new_no": 93,
+       "text": "    private Utils() {}"
+      },
+      {
+       "kind": "context",
+       "old_no": 94,
+       "new_no": 94,
+       "text": ""
+      },
+      {
+       "kind": "del",
+       "old_no": 95,
+       "new_no": null,
+       "text": "    // This matches URIs of formats: host:port and protocol:\\\\host:port"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 95,
+       "text": "    // This matches URIs of formats: host:port and protocol://host:port"
+      },
+      {
+       "kind": "context",
+       "old_no": 96,
+       "new_no": 96,
+       "text": "    // IPv6 is supported with [ip] pattern"
+      },
+      {
+       "kind": "del",
+       "old_no": 97,
+       "new_no": null,
+       "text": "    private static final Pattern HOST_PORT_PATTERN = Pattern.compile(\".*?\\\\[?([0-9a-zA-Z\\\\-%._:]*)\\\\]?:([0-9]+)\");"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 97,
+       "text": "    private static final Pattern HOST_PORT_PATTERN = Pattern.compile(\"^(?:[a-zA-Z][a-zA-Z\\\\d+-.]*://)?\\\\[?([0-9a-zA-Z\\\\-._%:]+)\\\\]?:([0-9]+)$\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 98,
+       "new_no": 98,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 99,
+       "new_no": 99,
+       "text": "    private static final Pattern VALID_HOST_CHARACTERS = Pattern.compile(\"([0-9a-zA-Z\\\\-%._:]*)\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 100,
+       "new_no": 100,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "path": "clients/src/test/java/org/apache/kafka/common/utils/UtilsTest.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -108,6 +108,7 @@ public class UtilsTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 108,
+       "new_no": 108,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 109,
+       "new_no": 109,
+       "text": "    @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 110,
+       "new_no": 110,
+       "text": "    public void testGetHost() {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 111,
+       "text": "        // valid"
+      },
+      {
+       "kind": "context",
+       "old_no": 111,
+       "new_no": 112,
+       "text": "        assertEquals(\"127.0.0.1\", getHost(\"127.0.0.1:8000\"));"
+      },
+      {
+       "kind": "context",
+       "old_no": 112,
+       "new_no": 113,
+       "text": "        assertEquals(\"mydomain.com\", getHost(\"PLAINTEXT://mydomain.com:8080\"));"
+      },
+      {
+       "kind": "context",
+       "old_no": 113,
+       "new_no": 114,
+       "text": "        assertEquals(\"MyDomain.com\", getHost(\"PLAINTEXT://MyDomain.com:8080\"));"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -116,6 +117,20 @@ public class UtilsTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 116,
+       "new_no": 117,
+       "text": "        assertEquals(\"2001:db8:85a3:8d3:1319:8a2e:370:7348\", getHost(\"PLAINTEXT://[2001:db8:85a3:8d3:1319:8a2e:370:7348]:5678\"));"
+      },
+      {
+       "kind": "context",
+       "old_no": 117,
+       "new_no": 118,
+       "text": "        assertEquals(\"2001:DB8:85A3:8D3:1319:8A2E:370:7348\", getHost(\"PLAINTEXT://[2001:DB8:85A3:8D3:1319:8A2E:370:7348]:5678\"));"
+      },
+      {
+       "kind": "context",
+       "old_no": 118,
+       "new_no": 119,
+       "text": "        assertEquals(\"fe80::b1da:69ca:57f7:63d8%3\", getHost(\"PLAINTEXT://[fe80::b1da:69ca:57f7:63d8%3]:5678\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 120,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 121,
+       "text": "        // invalid"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 122,
+       "text": "        assertNull(getHost(\"PLAINTEXT://mydo)main.com:8080\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 123,
+       "text": "        assertNull(getHost(\"PLAINTEXT://mydo(main.com:8080\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 124,
+       "text": "        assertNull(getHost(\"PLAINTEXT://mydo()main.com:8080\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 125,
+       "text": "        assertNull(getHost(\"PLAINTEXT://mydo(main).com:8080\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 126,
+       "text": "        assertNull(getHost(\"ho)st:9092\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 127,
+       "text": "        assertNull(getHost(\"ho(st:9092\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 128,
+       "text": "        assertNull(getHost(\"ho()st:9092\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 129,
+       "text": "        assertNull(getHost(\"ho(st):9092\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 130,
+       "text": "        assertNull(getHost(\"PLAINTEXT://[2001:db)8:85a3:8d3:1319:8a2e:370:7348]:5678\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 131,
+       "text": "        assertNull(getHost(\"PLAINTEXT://[2001:db(8:85a3:8d3:1319:8a2e:370:7348]:5678\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 132,
+       "text": "        assertNull(getHost(\"PLAINTEXT://[2001:db()8:85a3:8d3:1319:8a2e:370:7348]:5678\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 133,
+       "text": "        assertNull(getHost(\"PLAINTEXT://[2001:db(8:85a3:)8d3:1319:8a2e:370:7348]:5678\"));"
+      },
+      {
+       "kind": "context",
+       "old_no": 119,
+       "new_no": 134,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 120,
+       "new_no": 135,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 121,
+       "new_no": 136,
+       "text": "    @Test"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -130,6 +145,7 @@ public class UtilsTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 130,
+       "new_no": 145,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 131,
+       "new_no": 146,
+       "text": "    @Test"
+      },
+      {
+       "kind": "context",
+       "old_no": 132,
+       "new_no": 147,
+       "text": "    public void testGetPort() {"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 148,
+       "text": "        // valid"
+      },
+      {
+       "kind": "context",
+       "old_no": 133,
+       "new_no": 149,
+       "text": "        assertEquals(8000, getPort(\"127.0.0.1:8000\").intValue());"
+      },
+      {
+       "kind": "context",
+       "old_no": 134,
+       "new_no": 150,
+       "text": "        assertEquals(8080, getPort(\"mydomain.com:8080\").intValue());"
+      },
+      {
+       "kind": "context",
+       "old_no": 135,
+       "new_no": 151,
+       "text": "        assertEquals(8080, getPort(\"MyDomain.com:8080\").intValue());"
+      },
+      {
+       "kind": "hunk",
+       "header": "@@ -137,6 +153,12 @@ public class UtilsTest {"
+      },
+      {
+       "kind": "context",
+       "old_no": 137,
+       "new_no": 153,
+       "text": "        assertEquals(5678, getPort(\"[2001:db8:85a3:8d3:1319:8a2e:370:7348]:5678\").intValue());"
+      },
+      {
+       "kind": "context",
+       "old_no": 138,
+       "new_no": 154,
+       "text": "        assertEquals(5678, getPort(\"[2001:DB8:85A3:8D3:1319:8A2E:370:7348]:5678\").intValue());"
+      },
+      {
+       "kind": "context",
+       "old_no": 139,
+       "new_no": 155,
+       "text": "        assertEquals(5678, getPort(\"[fe80::b1da:69ca:57f7:63d8%3]:5678\").intValue());"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 156,
+       "text": ""
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 157,
+       "text": "        // invalid"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 158,
+       "text": "        assertNull(getPort(\"host:-92\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 159,
+       "text": "        assertNull(getPort(\"host:-9-2\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 160,
+       "text": "        assertNull(getPort(\"host:92-\"));"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 161,
+       "text": "        assertNull(getPort(\"host:9-2\"));"
+      },
+      {
+       "kind": "context",
+       "old_no": 140,
+       "new_no": 162,
+       "text": "    }"
+      },
+      {
+       "kind": "context",
+       "old_no": 141,
+       "new_no": 163,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 142,
+       "new_no": 164,
+       "text": "    @Test"
+      }
+     ]
+    }
+   ],
+   "lit": [
+    {
+     "path": "clients/src/main/java/org/apache/kafka/common/utils/Utils.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -92,9 +92,9 @@ public final class Utils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 92,
+       "new_no": 92,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 93,
+       "new_no": 93,
+       "text": "    private Utils() {}"
+      },
+      {
+       "kind": "context",
+       "old_no": 94,
+       "new_no": 94,
+       "text": ""
+      },
+      {
+       "kind": "del",
+       "old_no": 95,
+       "new_no": null,
+       "text": "    // This matches URIs of formats: host:port and protocol:\\\\host:port"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 95,
+       "text": "    // This matches URIs of formats: host:port and protocol://host:port"
+      },
+      {
+       "kind": "context",
+       "old_no": 96,
+       "new_no": 96,
+       "text": "    // IPv6 is supported with [ip] pattern"
+      },
+      {
+       "kind": "del",
+       "old_no": 97,
+       "new_no": null,
+       "text": "    private static final Pattern HOST_PORT_PATTERN = Pattern.compile(\".*?\\\\[?([0-9a-zA-Z\\\\-%._:]*)\\\\]?:([0-9]+)\");"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 97,
+       "text": "    private static final Pattern HOST_PORT_PATTERN = Pattern.compile(\"^(?:[a-zA-Z][a-zA-Z\\\\d+-.]*://)?\\\\[?([0-9a-zA-Z\\\\-._%:]+)\\\\]?:([0-9]+)$\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 98,
+       "new_no": 98,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 99,
+       "new_no": 99,
+       "text": "    private static final Pattern VALID_HOST_CHARACTERS = Pattern.compile(\"([0-9a-zA-Z\\\\-%._:]*)\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 100,
+       "new_no": 100,
+       "text": ""
+      }
+     ]
+    }
+   ],
+   "fix_diff": [
+    {
+     "path": "clients/src/main/java/org/apache/kafka/common/utils/Utils.java",
+     "rows": [
+      {
+       "kind": "hunk",
+       "header": "@@ -95,7 +95,7 @@ public final class Utils {"
+      },
+      {
+       "kind": "context",
+       "old_no": 95,
+       "new_no": 95,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 96,
+       "new_no": 96,
+       "text": "    // This matches URIs of formats: host:port and protocol://host:port"
+      },
+      {
+       "kind": "context",
+       "old_no": 97,
+       "new_no": 97,
+       "text": "    // IPv6 is supported with [ip] pattern"
+      },
+      {
+       "kind": "del",
+       "old_no": 98,
+       "new_no": null,
+       "text": "    private static final Pattern HOST_PORT_PATTERN = Pattern.compile(\"^(?:[a-zA-Z][a-zA-Z\\\\d+-.]*://)?\\\\[?([0-9a-zA-Z\\\\-._%:]+)\\\\]?:([0-9]+)$\");"
+      },
+      {
+       "kind": "add",
+       "old_no": null,
+       "new_no": 98,
+       "text": "    private static final Pattern HOST_PORT_PATTERN = Pattern.compile(\"^(?:[0-9a-zA-Z\\\\-%._]*://)?\\\\[?([0-9a-zA-Z\\\\-%._:]*)]?:([0-9]+)\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 99,
+       "new_no": 99,
+       "text": ""
+      },
+      {
+       "kind": "context",
+       "old_no": 100,
+       "new_no": 100,
+       "text": "    private static final Pattern VALID_HOST_CHARACTERS = Pattern.compile(\"([0-9a-zA-Z\\\\-%._:]*)\");"
+      },
+      {
+       "kind": "context",
+       "old_no": 101,
+       "new_no": 101,
+       "text": ""
+      }
+     ]
+    }
+   ],
+   "your_lines": [],
+   "kafka_review": {
+    "approvers": 1,
+    "comment_about_the_bug": "No",
+    "comment_near_broken_lines": true,
+    "inline_comments": 1
+   },
+   "agent": {
+    "caught": 3,
+    "runs": 3
+   }
+  },
+  "position": {
+   "index": 1,
+   "of": 2,
+   "third": "first",
+   "your_files": []
+  },
+  "you": {
+   "hits": {
+    "count": 2,
+    "of": 4,
+    "percent": null,
+    "label": "2 of 4"
+   },
+   "false_alarms": {
+    "count": 2,
+    "of": 8,
+    "percent": null,
+    "label": "2 of 8"
+   },
+   "flags_everything": false,
+   "sittings": 4
+  }
+ }
+}

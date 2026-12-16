@@ -21,6 +21,7 @@ export const source_of = (ds: Pick<drill_set, 'library'>): library_source =>
         issue_url: ds.library.issue_url ?? null,
         pr_url: ds.library.pr_url ?? null,
         commit_url: ds.library.commit_url ?? null,
+        ...(ds.library.notice ? { notice: ds.library.notice } : {}),
       }
     : KAFKA_SOURCE;
 

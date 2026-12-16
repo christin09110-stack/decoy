@@ -66,7 +66,7 @@
   "agents": {
    "agent": "Claude Code",
    "sittings": 27,
-   "hits": 22,
+   "hits": 21,
    "false_alarms": 2,
    "controls": 54,
    "runs": 3,
@@ -105,13 +105,38 @@
      "runs": 3
     },
     "KAFKA-17543": {
-     "caught": 3,
+     "caught": 2,
      "runs": 3
     }
    }
   }
  },
  "room": {
+  "libraries": [
+   {
+    "id": "kafka",
+    "name": "Apache Kafka",
+    "drills": 9,
+    "decoys": 11,
+    "source": {
+     "kafka": true,
+     "name": "Apache Kafka",
+     "sandbox": "kafka-sandbox"
+    }
+   },
+   {
+    "id": "commons-lang",
+    "name": "Apache Commons Lang",
+    "drills": 27,
+    "decoys": 27,
+    "source": {
+     "kafka": false,
+     "name": "Apache Commons Lang",
+     "sandbox": "commons-lang-sandbox"
+    }
+   }
+  ],
+  "surprise": null,
   "dealing": {
    "on": false,
    "changed_at": ""
@@ -127,7 +152,12 @@
    "decoys": 11,
    "near": 5,
    "about": 3,
-   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke."
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source": {
+    "kafka": true,
+    "name": "Apache Kafka",
+    "sandbox": "kafka-sandbox"
+   }
   },
   "batch": null,
   "team": {
@@ -197,7 +227,7 @@
    "agents": {
     "agent": "Claude Code",
     "sittings": 27,
-    "hits": 22,
+    "hits": 21,
     "false_alarms": 2,
     "controls": 54,
     "runs": 3,
@@ -236,7 +266,7 @@
       "runs": 3
      },
      "KAFKA-17543": {
-      "caught": 3,
+      "caught": 2,
       "runs": 3
      }
     }

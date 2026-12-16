@@ -20,3 +20,13 @@ DECOY_LIBRARY=examples/commons-lang pnpm build
 ```
 
 A later HEAD can change the controls (check 4 blames at HEAD) and add newer fixes.
+
+The default build carries this library next to Kafka's (all 27 drills): `packages/core/libraries/commons-lang` is this
+output, added with
+
+```bash
+node packages/core/scripts/bundle_library.js <out dir> commons-lang commons-lang-sandbox packages/core/libraries/commons-lang/NOTICE
+```
+
+which checks every snapshot against `MANIFEST.txt`, sets the sandbox repository and licence notice in the drill set's
+`library` block, and re-packs the snapshots with brotli (6.46 MB gzip+base64 to 0.73 MB).

@@ -24,6 +24,12 @@
    "of": 11,
    "revealed": false,
    "mode": "practice",
+   "library": "kafka",
+   "source": {
+    "kafka": true,
+    "name": "Apache Kafka",
+    "sandbox": "kafka-sandbox"
+   },
    "trays": [
     {
      "tray": "A",

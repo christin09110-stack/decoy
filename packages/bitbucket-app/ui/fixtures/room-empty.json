@@ -1,5 +1,30 @@
 {
  "room": {
+  "libraries": [
+   {
+    "id": "kafka",
+    "name": "Apache Kafka",
+    "drills": 9,
+    "decoys": 11,
+    "source": {
+     "kafka": true,
+     "name": "Apache Kafka",
+     "sandbox": "kafka-sandbox"
+    }
+   },
+   {
+    "id": "commons-lang",
+    "name": "Apache Commons Lang",
+    "drills": 27,
+    "decoys": 27,
+    "source": {
+     "kafka": false,
+     "name": "Apache Commons Lang",
+     "sandbox": "commons-lang-sandbox"
+    }
+   }
+  ],
+  "surprise": null,
   "dealing": {
    "on": false,
    "changed_at": ""
@@ -15,7 +40,12 @@
    "decoys": 11,
    "near": 5,
    "about": 3,
-   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke."
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source": {
+    "kafka": true,
+    "name": "Apache Kafka",
+    "sandbox": "kafka-sandbox"
+   }
   },
   "batch": null,
   "team": {
@@ -56,7 +86,7 @@
    "agents": {
     "agent": "Claude Code",
     "sittings": 27,
-    "hits": 22,
+    "hits": 21,
     "false_alarms": 2,
     "controls": 54,
     "runs": 3,
@@ -95,12 +125,184 @@
       "runs": 3
      },
      "KAFKA-17543": {
-      "caught": 3,
+      "caught": 2,
       "runs": 3
      }
     }
    }
   }
  },
- "sit": null
+ "sit": null,
+ "surprise": {
+  "libraries": [
+   {
+    "id": "kafka",
+    "name": "Apache Kafka",
+    "drills": 9,
+    "decoys": 11,
+    "source": {
+     "kafka": true,
+     "name": "Apache Kafka",
+     "sandbox": "kafka-sandbox"
+    }
+   },
+   {
+    "id": "commons-lang",
+    "name": "Apache Commons Lang",
+    "drills": 27,
+    "decoys": 27,
+    "source": {
+     "kafka": false,
+     "name": "Apache Commons Lang",
+     "sandbox": "commons-lang-sandbox"
+    }
+   }
+  ],
+  "surprise": {
+   "status": "loading",
+   "progress": 0,
+   "of": 11,
+   "batch_id": "uwy8w7",
+   "source": {
+    "kafka": true,
+    "name": "Apache Kafka",
+    "sandbox": "kafka-sandbox"
+   }
+  },
+  "dealing": {
+   "on": false,
+   "changed_at": ""
+  },
+  "author": {
+   "active": false,
+   "is_you": false,
+   "until": null
+  },
+  "headline": {
+   "misses": 21,
+   "of": 39,
+   "decoys": 11,
+   "near": 5,
+   "about": 3,
+   "text": "Apache Kafka reviewers approved 21 of 39 changes that later needed a bug fix without a comment on the lines that broke.",
+   "source": {
+    "kafka": true,
+    "name": "Apache Kafka",
+    "sandbox": "kafka-sandbox"
+   }
+  },
+  "batch": null,
+  "team": {
+   "team_size": 3,
+   "min_team": 3,
+   "team": {
+    "hits": {
+     "count": 2,
+     "of": 5,
+     "percent": null,
+     "label": "2 of 5"
+    },
+    "false_alarms": {
+     "count": 2,
+     "of": 10,
+     "percent": null,
+     "label": "2 of 10"
+    },
+    "flags_everything": false,
+    "decoys": 5,
+    "positions": {
+     "first": {
+      "caught": 2,
+      "sat": 5
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   },
+   "hidden_reason": null,
+   "you": {
+    "hits": {
+     "count": 2,
+     "of": 3,
+     "percent": null,
+     "label": "2 of 3"
+    },
+    "false_alarms": {
+     "count": 2,
+     "of": 6,
+     "percent": null,
+     "label": "2 of 6"
+    },
+    "flags_everything": false,
+    "decoys": 3,
+    "positions": {
+     "first": {
+      "caught": 2,
+      "sat": 3
+     },
+     "middle": {
+      "caught": 0,
+      "sat": 0
+     },
+     "last": {
+      "caught": 0,
+      "sat": 0
+     }
+    }
+   },
+   "agents": {
+    "agent": "Claude Code",
+    "sittings": 27,
+    "hits": 21,
+    "false_alarms": 2,
+    "controls": 54,
+    "runs": 3,
+    "drills": 9,
+    "per_decoy": {
+     "KAFKA-14054": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-14862": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-15429": {
+      "caught": 0,
+      "runs": 3
+     },
+     "KAFKA-15964": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-16055": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-16217": {
+      "caught": 2,
+      "runs": 3
+     },
+     "KAFKA-16916": {
+      "caught": 2,
+      "runs": 3
+     },
+     "KAFKA-16946": {
+      "caught": 3,
+      "runs": 3
+     },
+     "KAFKA-17543": {
+      "caught": 2,
+      "runs": 3
+     }
+    }
+   }
+  }
+ }
 }

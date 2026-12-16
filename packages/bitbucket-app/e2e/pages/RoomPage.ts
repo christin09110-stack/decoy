@@ -14,4 +14,8 @@ export class RoomPage extends ConsolePage {
   how_it_works() { return this.page.getByText('How it works'); }
   settings() { return this.page.getByRole('heading', { name: 'Team settings' }); }
   next_button() { return this.page.getByRole('link', { name: 'Review next' }); }
+  library_choice() { return this.page.getByRole('group', { name: 'Drills from' }); }
+  library(name: RegExp | string) { return this.page.getByRole('radio', { name }); }
+  surprise_button() { return this.page.getByRole('button', { name: /Send me (a|another) surprise drill/ }); }
+  surprise_section() { return this.page.getByRole('region', { name: 'Surprise drill' }); }
 }

@@ -2,9 +2,11 @@
   import { onDestroy, onMount } from 'svelte';
   import { api, fixture_name } from '../lib/api';
   import { recall, remember } from '../lib/cache';
-  import type { reveal_result, room_data } from '../lib/api';
+  import type { open_reveal, reveal_result, room_data } from '../lib/api';
   import { copy, source_or_kafka } from '../lib/source';
   import HowItWorks from './HowItWorks.svelte';
+  import LibraryPicker from './LibraryPicker.svelte';
+  import Surprise from './Surprise.svelte';
   import PrList from './PrList.svelte';
   import Result from './Result.svelte';
   import SectionMessage from './SectionMessage.svelte';
@@ -27,7 +29,14 @@
   const open = $derived(result && 'sealed' in result && !result.sealed ? result : null);
   const sealed = $derived(result && 'sealed' in result && result.sealed ? result : null);
   const decided = $derived(sealed ? Object.values(sealed.decided).filter(Boolean).length : 0);
-  const source = $derived(source_or_kafka(data?.headline.source));
+  // Which library: the one picked here, else the current drill's, else the first (Kafka). The page words itself from
+  // the drill in progress while there is one, and from the picked library when you're about to start one.
+  const libraries = $derived(data?.libraries ?? []);
+  let picked = $state<string | null>(null);
+  const chosen = $derived(libraries.find((l) => l.id === (picked ?? batch?.library)) ?? libraries[0] ?? null);
+  const fallback = $derived(source_or_kafka(data?.headline.source));
+  const pick_source = $derived(chosen?.source ?? fallback);
+  const source = $derived(loading || (ready && !open) ? (batch?.source ?? fallback) : pick_source);
   const text = $derived(copy(source));
   const step_text = $derived(!batch ? '' : batch.progress < 2 ? text.creating : `Opening pull request ${Math.min(3, Math.floor((batch.progress - 2) / 3) + 1)} of 3…`);
   const decided_now = $derived(sealed ? decided : 0);
@@ -62,7 +71,7 @@
     busy = true;
     result = null;
     try {
-      data = await api.sit(drill);
+      data = await api.sit(drill, chosen?.id);
       error = null;
       if (data.batch?.status === 'loading') timer = setTimeout(() => poll(true), 0);
     } catch (e) {
@@ -85,6 +94,47 @@
     }
   };
 
+  // The surprise drill: sent from here, set up a step per call while the page is open (like a practice drill), and
+  // scored when all three are decided (by the reviewer-status trigger, or the check when the page regains focus).
+  let s_busy = $state(false);
+  let s_result = $state<{ id: string; reveal: open_reveal } | null>(null);
+  let s_checked = '';
+  let s_fetching = '';
+  const quietly = async (fn: () => Promise<room_data>) => {
+    try {
+      data = await fn();
+      error = null;
+    } catch (e) {
+      error = e instanceof Error ? e.message : String(e);
+    }
+  };
+  const send_surprise = async () => {
+    s_busy = true;
+    await quietly(() => api.surprise(chosen?.id));
+    s_busy = false;
+  };
+  const surprise_check = () => quietly(() => api.surprise_check());
+  $effect(() => {
+    const s = data?.surprise;
+    if (!s) return;
+    if (s.status === 'loading' && !fixture_name) {
+      const t = setTimeout(() => void quietly(() => api.surprise_step()), 300);
+      return () => clearTimeout(t);
+    }
+    if (s.status === 'ready' && !fixture_name && s_checked !== s.batch_id) {
+      s_checked = s.batch_id;
+      void surprise_check();
+    }
+    if (s.status === 'decided' && s_result?.id !== s.batch_id && s_fetching !== s.batch_id) {
+      const id = s.batch_id;
+      s_fetching = id;
+      void api.reveal(id).then((r) => {
+        if (r && 'sealed' in r && !r.sealed) s_result = { id, reveal: r };
+      });
+    }
+  });
+  const surprise_result = $derived(data?.surprise && s_result?.id === data.surprise.batch_id ? s_result.reveal : null);
+
   // Bitbucket can't tell the page when you approve, so while the result is waiting, look again every 6 s for 90 s
   // after the page loads or regains focus.
   let watch_until = 0;
@@ -98,6 +148,7 @@
     }, 6000);
   };
   const on_focus = () => {
+    if (data?.surprise?.status === 'ready' && !fixture_name) void surprise_check();
     if (ready && !open) {
       void check();
       watch_until = Date.now() + 90_000;
@@ -157,8 +208,9 @@
           {#if source.kafka}
             <p class="mt-3 text-md">Kafka's own reviewers approved all <strong>{data.headline.decoys}</strong> of these bugs; only <strong>{data.headline.about}</strong> got a comment on the bug.</p>
           {:else}
-            <p class="mt-3 text-md">All <strong>{data.headline.decoys}</strong> of these bugs were reviewed, merged into {source.name} and fixed later.</p>
+            <p class="mt-3 text-md">All <strong>{chosen?.decoys ?? data.headline.decoys}</strong> of these bugs were merged into {source.name} and fixed later.</p>
           {/if}
+          {#if libraries.length > 1 && chosen}<LibraryPicker {libraries} value={chosen.id} onpick={(id) => (picked = id)} />{/if}
           <div class="mt-5">
             <button class="btn-primary h-10 px-4 text-md" onclick={() => sit()} disabled={busy}>{busy ? 'Setting up…' : 'Sit a review drill'}</button>
           </div>
@@ -173,7 +225,8 @@
           </SectionMessage>
         </div>
       {/if}
-      <HowItWorks onpick={(n) => sit(n)} {source} />
+      {#if libraries.length > 0}<Surprise surprise={data.surprise ?? null} result={surprise_result} busy={s_busy} onsend={send_surprise} />{/if}
+      <HowItWorks onpick={(n) => sit(n)} source={pick_source} drills={chosen?.drills ?? 9} />
     {:else if loading}
       <h1 class="{workspace ? 'mt-10 text-xl' : 'text-2xl'} font-semibold">Setting up your drill</h1>
       <p class="mt-2 text-subtle">{step_text} This takes about a minute. If it stops moving for two minutes, reload the page and it picks up where it left off.</p>
@@ -185,8 +238,10 @@
       <div class={workspace ? 'mt-10' : ''}><Result reveal={open} /></div>
       <h3 class="mt-8 font-semibold">The three pull requests</h3>
       <div class="mt-2"><PrList {batch} opened={open} /></div>
+      {#if libraries.length > 1 && chosen}<LibraryPicker {libraries} value={chosen.id} onpick={(id) => (picked = id)} />{/if}
       <div class="mt-6"><button class="btn-primary" onclick={() => sit()} disabled={busy}>{busy ? 'Setting up…' : 'Sit another drill'}</button></div>
-      {#if !workspace}<HowItWorks onpick={(n) => sit(n)} {source} />{/if}
+      {#if !workspace && libraries.length > 0}<Surprise surprise={data.surprise ?? null} result={surprise_result} busy={s_busy} onsend={send_surprise} />{/if}
+      {#if !workspace}<HowItWorks onpick={(n) => sit(n)} source={pick_source} drills={chosen?.drills ?? 9} />{/if}
     {:else if !result}
       <div class="{workspace ? 'mt-10' : ''} space-y-3" aria-busy="true" aria-label="Loading your drill">
         <div class="skeleton h-7 w-2/3"></div>
