@@ -1,0 +1,821 @@
+{
+ "flink": {
+  "measured": true,
+  "selected": 89,
+  "with_review_data": 89,
+  "primary_selected": 20,
+  "primary_approved": 20,
+  "primary_no_comment_near": 14,
+  "primary_text": "14 of 20 (70.0%, Wilson 95% 48.1–85.5)",
+  "all_approved": 78,
+  "all_no_comment_near": 57,
+  "all_text": "57 of 78 (73.1%, Wilson 95% 62.3–81.7)",
+  "primary_no_inline_comment_at_all": 6,
+  "rows": [
+   {
+    "pr": 14205,
+    "key": "FLINK-30308",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 0
+   },
+   {
+    "pr": 19001,
+    "key": "FLINK-30586",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 8
+   },
+   {
+    "pr": 19788,
+    "key": "FLINK-29231",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 0
+   },
+   {
+    "pr": 21502,
+    "key": "FLINK-30677",
+    "primary": false,
+    "merged": true,
+    "approved": false,
+    "hit": true,
+    "inline": 18
+   },
+   {
+    "pr": 21576,
+    "key": "FLINK-30623",
+    "primary": true,
+    "merged": true,
+    "approved": true,
+    "hit": true,
+    "inline": 2
+   },
+   {
+    "pr": 13729,
+    "key": "FLINK-30679",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 26
+   },
+   {
+    "pr": 16984,
+    "key": "FLINK-29558",
+    "primary": false,
+    "merged": false,
+    "approved": false,
+    "hit": false,
+    "inline": 12
+   },
+   {
+    "pr": 19227,
+    "key": "FLINK-30803",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 0
+   },
+   {
+    "pr": 21787,
+    "key": "FLINK-30889",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 7
+   },
+   {
+    "pr": 21626,
+    "key": "FLINK-30875",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 1
+   },
+   {
+    "pr": 13577,
+    "key": "FLINK-30841",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 58
+   },
+   {
+    "pr": 21799,
+    "key": "FLINK-30006",
+    "primary": true,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 0
+   },
+   {
+    "pr": 21393,
+    "key": "FLINK-30927",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 23
+   },
+   {
+    "pr": 21772,
+    "key": "FLINK-30901",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 19
+   },
+   {
+    "pr": 20435,
+    "key": "FLINK-31099",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 5
+   },
+   {
+    "pr": 21672,
+    "key": "FLINK-31055",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 44
+   },
+   {
+    "pr": 21586,
+    "key": "FLINK-30971",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 59
+   },
+   {
+    "pr": 21717,
+    "key": "FLINK-31142",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 22
+   },
+   {
+    "pr": 19623,
+    "key": "FLINK-31237",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 5
+   },
+   {
+    "pr": 16777,
+    "key": "FLINK-31272",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 3
+   },
+   {
+    "pr": 12841,
+    "key": "FLINK-31286",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 26
+   },
+   {
+    "pr": 18685,
+    "key": "FLINK-31182",
+    "primary": false,
+    "merged": true,
+    "approved": false,
+    "hit": false,
+    "inline": 1
+   },
+   {
+    "pr": 7982,
+    "key": "FLINK-31279",
+    "primary": false,
+    "merged": false,
+    "approved": false,
+    "hit": false,
+    "inline": 1
+   },
+   {
+    "pr": 19543,
+    "key": "FLINK-31166",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 8
+   },
+   {
+    "pr": 21743,
+    "key": "FLINK-31144",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 6
+   },
+   {
+    "pr": 20432,
+    "key": "FLINK-31273",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 6
+   },
+   {
+    "pr": 21588,
+    "key": "FLINK-31628",
+    "primary": true,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 2
+   },
+   {
+    "pr": 19953,
+    "key": "FLINK-31818",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 0
+   },
+   {
+    "pr": 18479,
+    "key": "FLINK-31884",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 43
+   },
+   {
+    "pr": 21676,
+    "key": "FLINK-31882",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 27
+   },
+   {
+    "pr": 22330,
+    "key": "FLINK-32094",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 50
+   },
+   {
+    "pr": 21986,
+    "key": "FLINK-31974",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 2
+   },
+   {
+    "pr": 17874,
+    "key": "FLINK-30751",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 21
+   },
+   {
+    "pr": 22483,
+    "key": "FLINK-32337",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 1
+   },
+   {
+    "pr": 13401,
+    "key": "FLINK-27415",
+    "primary": false,
+    "merged": false,
+    "approved": false,
+    "hit": false,
+    "inline": 17
+   },
+   {
+    "pr": 8543,
+    "key": "FLINK-32592",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 2
+   },
+   {
+    "pr": 14905,
+    "key": "FLINK-32578",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 29
+   },
+   {
+    "pr": 22352,
+    "key": "FLINK-32640",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 40
+   },
+   {
+    "pr": 20072,
+    "key": "FLINK-32876",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 18
+   },
+   {
+    "pr": 18027,
+    "key": "FLINK-32296",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 9
+   },
+   {
+    "pr": 8029,
+    "key": "FLINK-32824",
+    "primary": false,
+    "merged": false,
+    "approved": false,
+    "hit": false,
+    "inline": 8
+   },
+   {
+    "pr": 23035,
+    "key": "FLINK-32952",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 14
+   },
+   {
+    "pr": 23255,
+    "key": "FLINK-33088",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 37
+   },
+   {
+    "pr": 20479,
+    "key": "FLINK-33093",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 2
+   },
+   {
+    "pr": 15199,
+    "key": "FLINK-33323",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 49
+   },
+   {
+    "pr": 7899,
+    "key": "FLINK-33060",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 5
+   },
+   {
+    "pr": 7903,
+    "key": "FLINK-33213",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 5
+   },
+   {
+    "pr": 15253,
+    "key": "FLINK-33478",
+    "primary": false,
+    "merged": false,
+    "approved": false,
+    "hit": false,
+    "inline": 5
+   },
+   {
+    "pr": 22782,
+    "key": "FLINK-33529",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 0
+   },
+   {
+    "pr": 20359,
+    "key": "FLINK-27876",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 49
+   },
+   {
+    "pr": 20733,
+    "key": "FLINK-31650",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 6
+   },
+   {
+    "pr": 14329,
+    "key": "FLINK-26694",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 5
+   },
+   {
+    "pr": 17023,
+    "key": "FLINK-34051",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 1
+   },
+   {
+    "pr": 18489,
+    "key": "FLINK-33694",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 8
+   },
+   {
+    "pr": 23760,
+    "key": "FLINK-33928",
+    "primary": true,
+    "merged": true,
+    "approved": true,
+    "hit": true,
+    "inline": 4
+   },
+   {
+    "pr": 21636,
+    "key": "FLINK-34063",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 0
+   },
+   {
+    "pr": 22931,
+    "key": "FLINK-34149",
+    "primary": false,
+    "merged": true,
+    "approved": false,
+    "hit": false,
+    "inline": 57
+   },
+   {
+    "pr": 21419,
+    "key": "FLINK-34132",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 8
+   },
+   {
+    "pr": 23505,
+    "key": "FLINK-34323",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 35
+   },
+   {
+    "pr": 24161,
+    "key": "FLINK-34353",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 4
+   },
+   {
+    "pr": 14729,
+    "key": "FLINK-34496",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 9
+   },
+   {
+    "pr": 15599,
+    "key": "FLINK-34498",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 64
+   },
+   {
+    "pr": 17180,
+    "key": "FLINK-34616",
+    "primary": false,
+    "merged": false,
+    "approved": false,
+    "hit": false,
+    "inline": 17
+   },
+   {
+    "pr": 22939,
+    "key": "FLINK-34745",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": true,
+    "inline": 92
+   },
+   {
+    "pr": 23884,
+    "key": "FLINK-35021",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 17
+   },
+   {
+    "pr": 23919,
+    "key": "FLINK-35089",
+    "primary": true,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 2
+   },
+   {
+    "pr": 13909,
+    "key": "FLINK-35097",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 19
+   },
+   {
+    "pr": 20236,
+    "key": "FLINK-31223",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 37
+   },
+   {
+    "pr": 21489,
+    "key": "FLINK-34379",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 22
+   },
+   {
+    "pr": 24159,
+    "key": "FLINK-35184",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 4
+   },
+   {
+    "pr": 24065,
+    "key": "FLINK-35358",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 26
+   },
+   {
+    "pr": 20299,
+    "key": "FLINK-35522",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 1
+   },
+   {
+    "pr": 21508,
+    "key": "FLINK-35531",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 25
+   },
+   {
+    "pr": 11925,
+    "key": "FLINK-33936",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 23
+   },
+   {
+    "pr": 20377,
+    "key": "FLINK-35656",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 6
+   },
+   {
+    "pr": 18304,
+    "key": "FLINK-35641",
+    "primary": false,
+    "merged": true,
+    "approved": false,
+    "hit": false,
+    "inline": 2
+   },
+   {
+    "pr": 19983,
+    "key": "FLINK-35796",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 32
+   },
+   {
+    "pr": 23001,
+    "key": "FLINK-35816",
+    "primary": true,
+    "merged": true,
+    "approved": true,
+    "hit": true,
+    "inline": 3
+   },
+   {
+    "pr": 22197,
+    "key": "FLINK-36000",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 13
+   },
+   {
+    "pr": 18349,
+    "key": "FLINK-36026",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": true,
+    "inline": 51
+   },
+   {
+    "pr": 17878,
+    "key": "FLINK-36358",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 20
+   },
+   {
+    "pr": 8051,
+    "key": "FLINK-36361",
+    "primary": false,
+    "merged": false,
+    "approved": false,
+    "hit": false,
+    "inline": 13
+   },
+   {
+    "pr": 17768,
+    "key": "FLINK-30899",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 18
+   },
+   {
+    "pr": 12037,
+    "key": "FLINK-36568",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 16
+   },
+   {
+    "pr": 24991,
+    "key": "FLINK-36709",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": true,
+    "inline": 22
+   },
+   {
+    "pr": 25227,
+    "key": "FLINK-36845",
+    "primary": false,
+    "merged": false,
+    "approved": true,
+    "hit": false,
+    "inline": 3
+   },
+   {
+    "pr": 24987,
+    "key": "FLINK-36861",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": true,
+    "inline": 9
+   },
+   {
+    "pr": 23811,
+    "key": "FLINK-36896",
+    "primary": false,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 21
+   },
+   {
+    "pr": 17569,
+    "key": "FLINK-35241",
+    "primary": true,
+    "merged": true,
+    "approved": true,
+    "hit": false,
+    "inline": 2
+   }
+  ]
+ },
+ "spark": {
+  "measured": false
+ }
+}
