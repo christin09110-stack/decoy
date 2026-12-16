@@ -99,8 +99,15 @@ export const tool_explain_bug = async (p: action_payload) => {
   const row = KAFKA_HISTORY.find((r) => r.key === key);
   const decoy = DRILL_SET.items.find((i) => i.key === key && i.kind === 'decoy');
   if (!row && !decoy) return { error: `${key || 'That key'} is not one of the 39 measured Kafka bugs.`, measured_keys: KAFKA_HISTORY.map((r) => r.key) };
+  const commented = KAFKA_HISTORY.filter((r) => r.comment_near_lines).length;
+  const bucket = !row
+    ? null
+    : row.comment_near_lines
+      ? `One of the ${commented} of ${KAFKA_HISTORY.length} approved changes where a reviewer did leave a comment within three lines of the code that later broke (any comment counts, typo nits included), and it shipped anyway.`
+      : `One of the ${KAFKA_HISTORY.length - commented} of ${KAFKA_HISTORY.length} approved changes with no review comment within three lines of the code that later broke.`;
   return {
     key,
+    bucket,
     review: row ? slipped_text(row) : null,
     summary: row?.summary ?? null,
     introduced_by: row ? `https://github.com/apache/kafka/pull/${row.introduced_by_pr}` : null,

@@ -58,11 +58,19 @@ export const ensure_project = async (send: jira_send, lead_account_id: string): 
   return { id: String(made.id), key: made.key };
 };
 
-export const find_field = async (send: jira_send): Promise<string | null> => {
-  const fields = ok(await send('GET', '/rest/api/3/field'), 'fields') as { id: string; name: string; schema?: { custom?: string } }[];
-  const f = fields.find((x) => x.name === FIELD_NAME && (x.schema?.custom ?? '').includes('ari:cloud:ecosystem::extension'));
-  return f?.id ?? fields.find((x) => x.name === FIELD_NAME)?.id ?? null;
+/**
+ * Every field that could be ours: same name, defined by a Forge app. A site can hold more than one (one per
+ * environment the app was ever installed from), and only the installation that owns a field may write it, so the
+ * loader tries them in turn. Production-owned fields come first.
+ */
+export const find_fields = async (send: jira_send): Promise<string[]> => {
+  const fields = ok(await send('GET', '/rest/api/3/field'), 'fields') as { id: string; key?: string; name: string; schema?: { custom?: string } }[];
+  const ours = fields.filter((x) => x.name === FIELD_NAME && (x.schema?.custom ?? '').includes('ari:cloud:ecosystem::extension'));
+  const rank = (k?: string) => (k?.includes('__DEVELOPMENT__') || k?.includes('__STAGING__') ? 1 : 0);
+  return [...ours].sort((a, b) => rank(a.key) - rank(b.key)).map((x) => x.id);
 };
+
+export const NOT_OWNER = /403|Only the app that owns this field/;
 
 export const issue_type_for = async (send: jira_send, project_id: string): Promise<string> => {
   const types = ok(await send('GET', `/rest/api/3/issuetype/project?projectId=${project_id}`), 'issue types') as { id: string; name: string; subtask?: boolean }[];
@@ -71,7 +79,7 @@ export const issue_type_for = async (send: jira_send, project_id: string): Promi
   return pick.id;
 };
 
-export type load_result = { project: string; created: number; already: number; field: string | null };
+export type load_result = { project: string; created: number; already: number; field: string | null; skipped_fields: string[] };
 
 /** Create (or find) the 39 issues and set the field on each. Safe to run twice: existing ones are found by label. */
 export type field_value = { outcome: 'missed' | 'commented'; pr: number; approvals: number; detail: string };
@@ -108,9 +116,19 @@ export const load_history = async (send: jira_send, lead: string, set_field: (fi
     ) as { issues: { id: string }[] };
     made.issues.forEach((m, j) => have.set((chunk[j] as kafka_history_row).key, Number(m.id)));
   }
-  const field = await find_field(send);
-  if (field) {
-    await set_field(field, KAFKA_HISTORY.flatMap((r) => (have.has(r.key) ? [{ issueIds: [have.get(r.key) as number], value: field_value_of(r) }] : [])));
+  const updates = KAFKA_HISTORY.flatMap((r) => (have.has(r.key) ? [{ issueIds: [have.get(r.key) as number], value: field_value_of(r) }] : []));
+  const skipped: string[] = [];
+  let field: string | null = null;
+  for (const candidate of await find_fields(send)) {
+    try {
+      await set_field(candidate, updates);
+      field = candidate;
+      break;
+    } catch (e) {
+      if (!NOT_OWNER.test(e instanceof Error ? e.message : String(e))) throw e;
+      skipped.push(candidate);
+    }
   }
-  return { project: project.key, created: missing.length, already: KAFKA_HISTORY.length - missing.length, field };
+  if (!field) throw new Error('Decoy could not find its own "Slipped past review" field on this site. Reinstall the app and try again.');
+  return { project: project.key, created: missing.length, already: KAFKA_HISTORY.length - missing.length, field, skipped_fields: skipped };
 };

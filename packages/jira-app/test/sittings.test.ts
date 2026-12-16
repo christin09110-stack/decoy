@@ -74,9 +74,33 @@ describe('Kafka history loader', () => {
     const { send, calls } = fake();
     const set: { issueIds: number[]; value: { outcome: string } }[] = [];
     const r = await load_history(send, 'acc', async (_f, u) => void set.push(...u));
-    expect(r).toEqual({ project: 'KRH', created: 39, already: 0, field: 'customfield_1' });
+    expect(r).toEqual({ project: 'KRH', created: 39, already: 0, field: 'customfield_1', skipped_fields: [] });
     expect(calls.filter((c) => c.includes('issue/bulk'))).toHaveLength(2);
     expect(set).toHaveLength(39);
     expect(set.filter((u) => u.value.outcome === 'missed')).toHaveLength(21);
+  });
+
+  it('skips a same-named field owned by another environment and writes its own', async () => {
+    const base = fake().send;
+    const send: jira_send = async (m, p, b) =>
+      p === '/rest/api/3/field'
+        ? { status: 200, body: [
+            { id: 'customfield_dev', key: 'x__DEVELOPMENT__slipped-past-review', name: 'Slipped past review', schema: { custom: 'ari:cloud:ecosystem::extension/x' } },
+            { id: 'customfield_prod', key: 'x__slipped-past-review', name: 'Slipped past review', schema: { custom: 'ari:cloud:ecosystem::extension/x' } },
+          ] }
+        : base(m, p, b);
+    const tried: string[] = [];
+    const r = await load_history(send, 'acc', async (f) => {
+      tried.push(f);
+      if (f === 'customfield_prod') throw new Error('Setting answered 403: Only the app that owns this field can access this resource.');
+    });
+    expect(tried).toEqual(['customfield_prod', 'customfield_dev']);
+    expect(r.field).toBe('customfield_dev');
+    expect(r.skipped_fields).toEqual(['customfield_prod']);
+  });
+  it('fails plainly when no field is ours', async () => {
+    const base = fake().send;
+    const send: jira_send = async (m, p, b) => (p === '/rest/api/3/field' ? { status: 200, body: [] } : base(m, p, b));
+    await expect(load_history(send, 'acc', async () => undefined)).rejects.toThrow('could not find its own');
   });
 });

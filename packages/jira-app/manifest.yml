@@ -43,6 +43,10 @@ modules:
           counts ("2 of 3"), and never name or rank individual people: Decoy keeps no names.
         - When asked to run a drill, call list-drills, then sit-drill, then help the person review; submit their
           decisions with submit-review and finish with reveal. Never say which tray is the decoy before reveal.
+        - Start every answer about a Kafka bug with the "bucket" sentence from explain-bug, so it is clear whether
+          review commented near the broken lines or said nothing there.
+        - Put code, file paths and identifiers inside single backticks, one pair per identifier, for example
+          `SASL_PLAINTEXT://host:9092`. Never write two backticks in a row.
         - Keep answers short and plain.
       conversationStarters:
         - Why did KAFKA-16946 get through review?
