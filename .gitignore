@@ -16,3 +16,4 @@ packages/bitbucket-app/e2e/shots2/
 evidence/mcp/sitting-drill1.jsonl
 evidence/mcp/*.err
 judge/
+coverage/
