@@ -51,15 +51,6 @@ importers:
 
   packages/bitbucket-app/ui:
     dependencies:
-      '@fontsource-variable/archivo':
-        specifier: ^5.1.0
-        version: 5.3.1
-      '@fontsource/ibm-plex-mono':
-        specifier: ^5.1.0
-        version: 5.3.2
-      '@fontsource/ibm-plex-sans':
-        specifier: ^5.1.0
-        version: 5.3.1
       '@forge/bridge':
         specifier: ^5.6.0
         version: 5.17.0(react@18.3.1)
@@ -143,15 +134,6 @@ importers:
 
   packages/jira-app/ui:
     dependencies:
-      '@fontsource-variable/archivo':
-        specifier: ^5.1.0
-        version: 5.3.1
-      '@fontsource/ibm-plex-mono':
-        specifier: ^5.1.0
-        version: 5.3.2
-      '@fontsource/ibm-plex-sans':
-        specifier: ^5.1.0
-        version: 5.3.1
       '@forge/bridge':
         specifier: ^5.6.0
         version: 5.17.0(react@18.3.1)
@@ -545,15 +527,6 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
-
-  '@fontsource-variable/archivo@5.3.1':
-    resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
-
-  '@fontsource/ibm-plex-mono@5.3.2':
-    resolution: {integrity: sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==}
-
-  '@fontsource/ibm-plex-sans@5.3.1':
-    resolution: {integrity: sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA==}
 
   '@forge/api@6.4.3':
     resolution: {integrity: sha512-xwmJ+SWBur5LcxJ3dnN7Is4OidO4VV7lzPWkBhW73DtPQ8OLnMQqhi1W4dcQVeKwxDNoyVeoCDH+zdNg+3ZVrw==}
@@ -2799,12 +2772,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.25.12':
     optional: true
-
-  '@fontsource-variable/archivo@5.3.1': {}
-
-  '@fontsource/ibm-plex-mono@5.3.2': {}
-
-  '@fontsource/ibm-plex-sans@5.3.1': {}
 
   '@forge/api@6.4.3':
     dependencies:
