@@ -20,7 +20,32 @@
       busy = false;
     }
   };
-  onMount(load);
+  // Re-check every 6 s for 90 s while this drill is waiting (and again whenever the tab regains focus), so the result
+  // appears on its own after the third approval.
+  let until = 0;
+  let t: ReturnType<typeof setTimeout> | undefined;
+  const waiting = () => data?.kind === 'drill' && 'sealed' in data.reveal && data.reveal.sealed === true;
+  const watch = () => {
+    clearTimeout(t);
+    if (!waiting() || Date.now() > until) return;
+    t = setTimeout(async () => {
+      await load();
+      watch();
+    }, 6000);
+  };
+  const start = () => {
+    until = Date.now() + 90_000;
+    watch();
+  };
+  onMount(() => {
+    void load().then(start);
+    const f = () => void load().then(start);
+    window.addEventListener('focus', f);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('focus', f);
+    };
+  });
 </script>
 
 <div class="py-2">
@@ -35,7 +60,7 @@
       {@const n = Object.values(data.reveal.decided).filter(Boolean).length}
       <SectionMessage title="This pull request is part of your review drill">
         <p>Review it as you normally would. Your result appears here once all three drill pull requests are approved or have changes requested ({n} of 3 so far).</p>
-        <button class="btn-default mt-3" onclick={load} disabled={busy}>{busy ? 'Checking…' : 'Check again'}</button>
+        <button class="btn-default mt-3" onclick={() => load().then(start)} disabled={busy}>{busy ? 'Checking…' : 'Check again'}</button>
       </SectionMessage>
     {:else}
       <Result reveal={data.reveal} compact={true} />

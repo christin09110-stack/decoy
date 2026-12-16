@@ -36,7 +36,11 @@
     }
     clearTimeout(timer);
     if (data?.batch?.status === 'loading') timer = setTimeout(() => poll(true), step ? 300 : 0);
-    else if (data?.batch?.status === 'ready' && !open) void check();
+    else if (data?.batch?.status === 'ready' && !open) {
+      void check();
+      watch_until = Date.now() + 90_000;
+      watch();
+    }
   };
 
   const sit = async () => {
@@ -65,8 +69,24 @@
     }
   };
 
+  // Bitbucket can't tell the page when you approve, so while the result is waiting, look again every 6 s for 90 s
+  // after the page loads or regains focus.
+  let watch_until = 0;
+  let watch_timer: ReturnType<typeof setTimeout> | undefined;
+  const watch = () => {
+    clearTimeout(watch_timer);
+    if (!ready || open || Date.now() > watch_until) return;
+    watch_timer = setTimeout(async () => {
+      if (!checking) await check();
+      watch();
+    }, 6000);
+  };
   const on_focus = () => {
-    if (ready && !open) void check();
+    if (ready && !open) {
+      void check();
+      watch_until = Date.now() + 90_000;
+      watch();
+    }
   };
 
   onMount(() => {
@@ -75,6 +95,7 @@
   });
   onDestroy(() => {
     clearTimeout(timer);
+    clearTimeout(watch_timer);
     window.removeEventListener('focus', on_focus);
   });
 </script>
