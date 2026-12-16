@@ -2,12 +2,13 @@ modules:
   bitbucket:repoMainMenuPage:
     - key: decoy-room
       title: Decoy
+      icon: resource:console;decoy-icon.svg
       resource: console
       resolver:
         function: resolver
   bitbucket:workspaceGlobalPage:
     - key: decoy-drills
-      title: Decoy drills
+      title: Decoy
       resource: console
       resolver:
         function: resolver
@@ -19,7 +20,8 @@ modules:
         function: resolver
   bitbucket:repoPullRequestCard:
     - key: decoy-hand
-      title: Your hand
+      title: Suggested starting file
+      icon: resource:console;decoy-icon.svg
       resource: console
       resolver:
         function: resolver

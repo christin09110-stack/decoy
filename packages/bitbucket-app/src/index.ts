@@ -173,9 +173,13 @@ resolver.define('panel', async ({ context }) => {
   const pr_id = pr_id_of(c);
   const link = await store.get<{ batch_id: string; tray: string }>(keys.pr(repo_uuid, pr_id));
   if (link) {
-    const b = await store.get<batch_record>(keys.batch(link.batch_id));
-    const r = await reveal(deps, link.batch_id, caller(c));
-    return { kind: 'drill', tray: link.tray, batch_id: link.batch_id, reveal: r, ready: b?.status === 'ready' };
+    const [b, r, repo] = await Promise.all([
+      store.get<batch_record>(keys.batch(link.batch_id)),
+      reveal(deps, link.batch_id, caller(c)),
+      store.get<repo_record>(keys.repo(ws)),
+    ]);
+    const mine = b && 'sealed' in r;
+    return { kind: 'drill', tray: link.tray, batch_id: link.batch_id, reveal: r, ready: b?.status === 'ready', batch: mine && b ? view_of(b, repo?.html ?? '') : null };
   }
   return { kind: 'real', card: await card_view(store, bb, ws, repo_uuid, repo_uuid, pr_id, caller(c)) };
 });

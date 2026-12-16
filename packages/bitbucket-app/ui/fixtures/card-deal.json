@@ -33,7 +33,8 @@
    1,
    3,
    4
-  ]
+  ],
+  "pr_url": "https://bitbucket.org/decoy-drills/kafka-sandbox/pull-requests/12"
  },
  "panel": {
   "kind": "real",
@@ -71,7 +72,8 @@
     1,
     3,
     4
-   ]
+   ],
+   "pr_url": "https://bitbucket.org/decoy-drills/kafka-sandbox/pull-requests/12"
   }
  }
 }

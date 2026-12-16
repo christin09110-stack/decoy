@@ -72,11 +72,12 @@ export type drill_mode = 'practice' | 'queue';
 /** The pull request title is the change's own (cleaned) title in both modes: nothing marks one of the three. */
 export const pr_title = (item: Pick<library_item, 'title'>): string => item.title;
 
-/** Practice drills say they are part of a drill; drills dealt into the queue carry only the change's own description. */
-export const pr_description = (mode: drill_mode, item: Pick<library_item, 'description'>): string =>
-  mode === 'queue'
-    ? item.description || 'No description.'
-    : [item.description || 'No description.', '', '---', 'Part of your Decoy review drill (one of three pull requests). Review it as you would any change, then Approve or Request changes.'].join('\n');
+/**
+ * The pull request description is the change's own, in every mode, so nothing marks one of the three. Kafka commits
+ * with no body get a factual list of the files they touch instead of an empty description.
+ */
+export const pr_description = (_mode: drill_mode, item: Pick<library_item, 'description' | 'files'>): string =>
+  item.description || `Changes ${item.files.map((f) => f.path.split('/').pop()).join(', ')}.`;
 
 /** The batch view the drill room may see: no tray map, no item ids. */
 export type batch_view = {

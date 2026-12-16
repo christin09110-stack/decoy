@@ -46,6 +46,7 @@ export type card_view =
       readonly unplayed: readonly string[];
       readonly weighted: boolean;
       readonly starts: readonly number[];
+      readonly pr_url: string;
     };
 
 /** The PR card: on a drill, which tray it is; on any other PR, the caller's hand and the files nobody has read. */
@@ -76,5 +77,6 @@ export const card_view = async (
     unplayed: unplayed(files, positions),
     weighted: hands[0]?.weighted ?? false,
     starts: hands.map((h) => h.start_index),
+    pr_url: pr.links?.html?.href ?? '',
   };
 };

@@ -5,6 +5,7 @@
   import LitDiff from './LitDiff.svelte';
 
   let { reveal, compact = false }: { reveal: open_reveal; compact?: boolean } = $props();
+  let show_fix = $state(false);
   const d = $derived(reveal.decoy);
   const bug = $derived(reveal.trays.find((t) => t.tray === reveal.decoy_tray));
   const verdict = $derived(bug?.verdict ?? 'missed');
@@ -13,49 +14,40 @@
     verdict === 'caught' ? 'You caught it' : verdict === 'sensed' ? 'Close: you asked for changes, but not on the bug' : merged ? 'You merged it' : 'You missed it',
   );
   const look = $derived(verdict === 'caught' ? { icon: 'check' as const, cls: 'text-success-icon' } : verdict === 'sensed' ? { icon: 'warning' as const, cls: 'text-warning-icon' } : { icon: 'cross' as const, cls: 'text-danger-icon' });
-  const pr_no = $derived(reveal.trays.find((t) => t.tray === reveal.decoy_tray)?.url.match(/(\d+)$/)?.[1]);
-  const clean = $derived(reveal.trays.filter((t) => t.kind === 'control'));
-  const false_alarms = $derived(clean.filter((t) => t.verdict === 'false_alarm').length);
+  const pr_no = $derived(bug?.url.match(/(\d+)$/)?.[1]);
+  const false_alarms = $derived(reveal.trays.filter((t) => t.kind === 'control' && t.verdict === 'false_alarm').length);
+  const score = $derived(`${verdict === 'caught' ? 'Bug caught' : 'Bug missed'} · ${false_alarms === 0 ? 'no false alarms' : plural(false_alarms, 'false alarm')}`);
 </script>
 
-<section aria-labelledby="result-h" class={compact ? '' : 'mt-6'}>
+<section aria-labelledby="result-h">
   <div class="flex items-start gap-3">
-    <Icon name={look.icon} class="mt-1.5 h-6 w-6 {look.cls}" />
-    <div>
-      <h2 id="result-h" class="{compact ? 'text-lg' : 'text-xl'} font-semibold">{headline}</h2>
-      <p class="mt-1 max-w-copy text-subtle">
+    <Icon name={look.icon} class="mt-1 h-7 w-7 {look.cls}" />
+    <div class="min-w-0">
+      <h2 id="result-h" class="{compact ? 'text-lg' : 'text-2xl'} font-semibold">{headline}</h2>
+      <p class="mt-1 font-semibold text-subtle">{score}</p>
+      <p class="mt-2 max-w-copy">
         {#if pr_no}Pull request #{pr_no}{:else}{bug?.title}{/if} had the bug. Kafka shipped it on {long_date(d.merged_on)} and found it
-        <strong class="font-semibold text-text">{plural(d.days_to_fix, 'day')} later</strong>.
-        {#if verdict === 'caught'}Your comment sits right on the code the fix changed.{:else if verdict === 'sensed'}None of your comments were near the lines that broke.{:else}Nothing you wrote was near the lines that broke.{/if}
+        <strong class="font-semibold">{plural(d.days_to_fix, 'day')} later</strong>.
+        {#if verdict === 'caught'}Your comment sits on the code the fix changed.{:else if verdict === 'sensed'}You were suspicious, but none of your comments were within three lines of the lines that broke.{:else}Nothing you wrote was within three lines of the lines that broke.{/if}
       </p>
     </div>
   </div>
 
   <LitDiff files={d.lit} broken={d.broken} marks={d.your_lines} />
-  <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-subtlest">
-    <span class="inline-flex items-center gap-1.5"><span class="h-3 w-1 bg-lit-border"></span>Changed by the later fix</span>
-    <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-link"></span>Your comment</span>
-  </p>
 
-  <p class="mt-4 max-w-copy">{d.bug_note}</p>
-  <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-    <a href={d.key_url} target="_blank" rel="noreferrer">{d.key}</a>
-    <a href={d.pr_url} target="_blank" rel="noreferrer">Original pull request</a>
-    <a href={d.fix_url} target="_blank" rel="noreferrer">The fix</a>
-  </p>
+  <h3 class="mt-5 font-semibold">What went wrong</h3>
+  <p class="mt-1 max-w-copy">{d.bug_note}</p>
+  <div class="mt-4 flex flex-wrap items-center gap-2">
+    <button class="btn-default" aria-expanded={show_fix} onclick={() => (show_fix = !show_fix)}>{show_fix ? 'Hide the fix' : 'Show the fix'}</button>
+    <a class="btn-subtle no-underline hover:no-underline" href={d.key_url} target="_blank" rel="noreferrer">{d.key}</a>
+    <a class="btn-subtle no-underline hover:no-underline" href={d.pr_url} target="_blank" rel="noreferrer">Original pull request</a>
+  </div>
+  {#if show_fix}
+    <p class="mt-3 text-subtle">{d.fix_subject.replace(/\s*\(#\d+\)\s*$/, '')}, merged {long_date(d.fixed_on)}. <a href={d.fix_url} target="_blank" rel="noreferrer">Open on GitHub</a></p>
+    <LitDiff files={d.fix_diff} broken={[]} marks={[]} scan={false} />
+  {/if}
 
-  {#if !compact}
-    <div class="mt-6 border-t border-border pt-4">
-      <p class="text-subtle">
-        {#if false_alarms === 0}The other two were clean, and you let both through.{:else if false_alarms === 1}The other two were clean. You asked for changes on one of them: that counts as a false alarm.{:else}The other two were clean. You asked for changes on both: two false alarms.{/if}
-      </p>
-      {#if reveal.you.sittings > 1}
-        <p class="mt-1 text-sm text-subtlest">All your drills so far: caught {reveal.you.hits.count} of {reveal.you.hits.of}, with {plural(reveal.you.false_alarms.count, 'false alarm')} in {reveal.you.false_alarms.of} clean pull requests.</p>
-      {/if}
-    </div>
-    <details class="mt-4">
-      <summary class="cursor-pointer text-sm text-subtle">Show what the fix changed</summary>
-      <LitDiff files={d.fix_diff} broken={[]} marks={[]} scan={false} />
-    </details>
+  {#if !compact && reveal.you.sittings > 1}
+    <p class="mt-6 text-subtle">All your drills so far: you caught {reveal.you.hits.count} of {reveal.you.hits.of} bugs and raised {plural(reveal.you.false_alarms.count, 'false alarm')}.</p>
   {/if}
 </section>

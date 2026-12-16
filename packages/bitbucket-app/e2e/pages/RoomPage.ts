@@ -13,4 +13,5 @@ export class RoomPage extends ConsolePage {
   result_heading() { return this.page.locator('#result-h'); }
   how_it_works() { return this.page.getByText('How it works'); }
   settings() { return this.page.getByRole('heading', { name: 'Team settings' }); }
+  next_button() { return this.page.getByRole('link', { name: 'Review next' }); }
 }

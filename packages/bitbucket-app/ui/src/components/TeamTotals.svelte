@@ -5,20 +5,27 @@
   let { team }: { team: team_view } = $props();
   const thirds = [
     { key: 'first', label: 'Bug in the first third of the files' },
-    { key: 'middle', label: 'Middle third' },
-    { key: 'last', label: 'Last third' },
+    { key: 'middle', label: 'Bug in the middle third' },
+    { key: 'last', label: 'Bug in the last third' },
   ] as const;
+  const people = $derived(Math.min(team.team_size, team.min_team));
 </script>
 
-<section class="mt-10" aria-labelledby="team-h">
-  <h2 id="team-h" class="text-md font-semibold">Team results</h2>
+<section aria-labelledby="team-h">
+  <h1 id="team-h" class="text-2xl font-semibold">Your team's review drills</h1>
   {#if team.team}
-    <p class="mt-2 max-w-copy">
-      This quarter your team caught <strong>{team.team.hits.count} of {team.team.hits.of}</strong> bugs and flagged
-      <strong>{team.team.false_alarms.count} of {team.team.false_alarms.of}</strong> clean pull requests by mistake.
-    </p>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      <div class="card p-5">
+        <p class="text-subtle">Bugs caught this quarter</p>
+        <p class="mt-1 text-[40px] font-semibold leading-[44px]">{team.team.hits.count} <span class="text-xl font-normal text-subtle">of {team.team.hits.of}</span></p>
+      </div>
+      <div class="card p-5">
+        <p class="text-subtle">Clean pull requests flagged by mistake</p>
+        <p class="mt-1 text-[40px] font-semibold leading-[44px]">{team.team.false_alarms.count} <span class="text-xl font-normal text-subtle">of {team.team.false_alarms.of}</span></p>
+      </div>
+    </div>
     {#if team.team.decoys >= 6}
-      <table class="card mt-4 w-full max-w-copy text-left">
+      <table class="card mt-4 w-full text-left">
         <caption class="sr-only">Catches by where the bug sat in the diff</caption>
         <tbody>
           {#each thirds as t (t.key)}
@@ -28,10 +35,20 @@
         </tbody>
       </table>
     {/if}
-    <p class="mt-2 text-sm text-subtlest">Totals only. Decoy keeps no names, and nobody can see another person's results.</p>
+    <p class="mt-3 text-subtle">These are team totals. Decoy keeps no names, and nobody can see another person's results.</p>
   {:else}
-    <p class="mt-2 max-w-copy text-subtle">
-      Team totals appear once three people have finished a drill{team.team_size > 0 ? ` (so far: ${plural(team.team_size, 'person', 'people')})` : ''}. Until then, each person sees only their own result. Nobody ever sees another person's.
-    </p>
+    <div class="card mt-5 p-5">
+      <h2 class="text-md font-semibold">No team results yet</h2>
+      <p class="mt-1 max-w-copy text-subtle">Team totals appear once three people have finished a drill. Until then, each person sees only their own result.</p>
+      <div class="mt-4 flex items-center gap-3">
+        <div class="flex gap-1.5" aria-hidden="true">
+          {#each [0, 1, 2] as i (i)}<span class="h-2.5 w-10 rounded-full {i < people ? 'bg-brand' : 'bg-neutral'}"></span>{/each}
+        </div>
+        <p class="font-medium">{people} of {team.min_team} people have finished a drill</p>
+      </div>
+    </div>
+  {/if}
+  {#if team.you.decoys > 0}
+    <p class="mt-4">You caught {team.you.hits.count} of {team.you.hits.of} bugs and raised {plural(team.you.false_alarms.count, 'false alarm')}.</p>
   {/if}
 </section>

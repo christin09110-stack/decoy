@@ -11,7 +11,8 @@ for (const m of MODES) {
     test(`first visit, ${w}px ${m}`, async ({ page }) => {
       const room = new RoomPage(page);
       await room.open('room-empty', m, w);
-      await expect(room.title()).toHaveText('Review drill');
+      await expect(room.title()).toHaveText('Would your review catch the bug?');
+      await expect(page.getByRole('heading', { name: 'Team settings' })).toHaveCount(0);
       await expect(room.sit_button()).toBeVisible();
       await expect(room.sit_button()).toHaveCount(1);
       await expect(room.how_it_works()).toBeVisible();
@@ -24,8 +25,10 @@ for (const m of MODES) {
       await room.open('room-ready', m, w);
       await expect(room.pull_requests()).toHaveCount(3);
       await expect(page.getByText('Approved', { exact: true })).toBeVisible();
-      await expect(page.getByText('To review', { exact: true })).toHaveCount(2);
-      await expect(room.result_button()).toBeVisible();
+      await expect(room.next_button()).toHaveCount(1);
+      await expect(page.getByText('To review', { exact: true })).toHaveCount(1);
+      await expect(room.result_button()).toBeDisabled();
+      await expect(page.getByText('1 of 3 reviewed')).toBeVisible();
       expect(await room.serious_axe_violations()).toEqual([]);
       await room.shoot(`room-ready-${w}-${m}`);
     });
@@ -34,7 +37,10 @@ for (const m of MODES) {
       const room = new RoomPage(page);
       await room.open('room-caught', m, w);
       await expect(room.result_heading()).toHaveText('You caught it');
-      await expect(page.locator('tr.bg-lit-bg').first()).toBeVisible();
+      await expect(page.getByText('Bug caught · 1 false alarm')).toBeVisible();
+      await page.getByRole('button', { name: 'Show the fix' }).click();
+      await expect(page.getByRole('button', { name: 'Hide the fix' })).toBeVisible();
+      await expect(page.getByText('fixed later').first()).toBeVisible();
       expect(await room.serious_axe_violations()).toEqual([]);
       await room.shoot(`room-caught-${w}-${m}`);
     });
@@ -50,7 +56,8 @@ for (const m of MODES) {
     test(`team page, ${w}px ${m}`, async ({ page }) => {
       const team = new TeamPage(page);
       await team.open('team-three', m, w);
-      await expect(page.getByRole('heading', { name: 'Review drills' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: "Your team's review drills" })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Team settings' })).toBeVisible();
       expect(await team.serious_axe_violations()).toEqual([]);
       await team.shoot(`team-${w}-${m}`);
     });
@@ -75,8 +82,8 @@ for (const m of MODES) {
   test(`PR panel, waiting, ${m}`, async ({ page }) => {
     const panel = new PanelPage(page);
     await panel.open('panel-sealed', m, 760);
-    await expect(panel.check_again()).toBeVisible();
-    await expect(page.getByText('(1 of 3 so far)')).toBeVisible();
+    await expect(panel.waiting_line()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Check again' })).toHaveCount(0);
     expect(await panel.serious_axe_violations()).toEqual([]);
     await panel.shoot(`panel-sealed-760-${m}`);
   });
@@ -90,9 +97,16 @@ for (const m of MODES) {
   });
 }
 
-test('sit a drill button calls the backend and shows progress', async ({ page }) => {
+test('first visit button is live', async ({ page }) => {
   const room = new RoomPage(page);
   await room.open('room-empty', 'light', 1280);
-  await page.evaluate(() => undefined);
   await expect(room.sit_button()).toBeEnabled();
+});
+
+test('workspace page with no team results offers a drill', async ({ page }) => {
+  const team = new TeamPage(page);
+  await team.open('room-empty', 'light', 1440);
+  await expect(page.getByText('No team results yet')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sit a 10-minute review drill' })).toBeVisible();
+  await team.shoot('team-empty-1440-light');
 });

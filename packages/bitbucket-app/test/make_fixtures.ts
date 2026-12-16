@@ -59,7 +59,7 @@ const main = async () => {
   const after = (await store.get<batch_record>(keys.batch(b.batch_id))) as batch_record;
   write('room-caught', { room: await room(after), reveal: caught });
   write('panel-reveal', { panel: { kind: 'drill', tray: t, batch_id: b.batch_id, reveal: caught, ready: true } });
-  write('panel-sealed', { panel: { kind: 'drill', tray: 'B', batch_id: b.batch_id, reveal: { sealed: true, decided: { A: true, B: false, C: false }, decisions: { A: 'approved', B: 'none', C: 'none' } }, ready: true } });
+  write('panel-sealed', { panel: { kind: 'drill', tray: 'B', batch_id: b.batch_id, reveal: { sealed: true, decided: { A: true, B: false, C: false }, decisions: { A: 'approved', B: 'none', C: 'none' } }, ready: true, batch: view_of(b, HTML) } });
 
   // Second batch, approved straight through: a miss.
   const s2 = await start_sitting(d, WS, ME);
@@ -82,6 +82,7 @@ const main = async () => {
     unplayed: unplayed(files, [{ path: files[0] as string }]),
     weighted: false,
     starts: hands.map((h) => h.start_index),
+    pr_url: 'https://bitbucket.org/decoy-drills/kafka-sandbox/pull-requests/12',
   };
   write('card-deal', { card, panel: { kind: 'real', card } });
   write('card-drill', { card: { kind: 'drill', tray: 'B', files: file_order(item_by_id(b.decoy)), batch_id: b.batch_id, revealed: false } });
@@ -96,7 +97,7 @@ const main = async () => {
     for (const x of TRAY_LETTERS) act(world, DRILL_REPO, bx.prs[x] as number, who, { decision: x === tx ? 'request-changes' : 'approve' });
     await reveal(d, bx.batch_id, who);
   }
-  write('team-three', { team: await team_view(store, WS, await me()) });
+  write('team-three', { team: await team_view(store, WS, await me()), room: await room(null) });
   console.log('fixtures written to', OUT);
 };
 

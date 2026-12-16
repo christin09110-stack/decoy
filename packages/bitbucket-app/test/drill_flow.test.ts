@@ -83,7 +83,8 @@ describe('sitting a drill on a fresh workspace', () => {
     await sit(d);
     for (const pr of world.repos.get(DRILL_REPO)!.prs) {
       expect(pr.title).not.toMatch(/tray/i);
-      expect(pr.description).toContain('Part of your Decoy review drill');
+      expect(pr.description.length).toBeGreaterThan(0);
+      expect(pr.description).not.toMatch(/drill|decoy/i);
       expect(`${pr.title} ${pr.description}`).not.toMatch(/KAFKA-\d+|later fix|decoy tray|\bcontrol\b/i);
     }
   });
@@ -303,8 +304,8 @@ describe('adapters', () => {
   });
   it('pull request copy', () => {
     expect(pr_title({ title: 'Fix it' })).toBe('Fix it');
-    expect(pr_description('practice', { description: '' })).toContain('No description.');
-    expect(pr_description('queue', { description: 'Body' })).toBe('Body');
+    expect(pr_description('practice', { description: '', files: [{ path: 'a/b/Utils.java', status: 'M', added: 1, deleted: 0 }] })).toBe('Changes Utils.java.');
+    expect(pr_description('queue', { description: 'Body', files: [] })).toBe('Body');
   });
 });
 

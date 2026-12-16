@@ -8,6 +8,7 @@
   import SectionMessage from './SectionMessage.svelte';
   import Settings from './Settings.svelte';
   import TeamTotals from './TeamTotals.svelte';
+  import Tiles from './Tiles.svelte';
 
   let { workspace = false }: { workspace?: boolean } = $props();
 
@@ -25,6 +26,7 @@
   const sealed = $derived(result && 'sealed' in result && result.sealed ? result : null);
   const decided = $derived(sealed ? Object.values(sealed.decided).filter(Boolean).length : 0);
   const step_text = $derived(!batch ? '' : batch.progress < 2 ? 'Creating the kafka-sandbox repository…' : `Opening pull request ${Math.min(3, Math.floor((batch.progress - 2) / 3) + 1)} of 3…`);
+  const decided_now = $derived(sealed ? decided : 0);
 
   // While a drill is loading, each `load` call sets up one more pull request; keep calling until it is ready.
   const poll = async (step = false) => {
@@ -101,22 +103,41 @@
 </script>
 
 <main class="mx-auto max-w-page px-4 pb-12 pt-6 sm:px-6">
+  {#if workspace && data?.team}<TeamTotals team={data.team} />{/if}
+
   {#if !data && !error}
-    <h1 class="text-xl font-semibold">Review drill</h1>
-    <p class="mt-2 max-w-copy text-md text-subtle">
-      Review three real pull requests from Apache Kafka. One of them later needed a bug fix. See whether you'd have caught it.
-    </p>
-    <div class="mt-5" aria-busy="true" aria-label="Loading"><div class="skeleton h-10 w-60"></div></div>
+    {#if !workspace}
+      <div class="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-copy">
+          <h1 class="text-2xl font-semibold">Would your review catch the bug?</h1>
+          <p class="mt-3 text-md text-subtle">Review three real pull requests from Apache Kafka. One of them later needed a bug fix.</p>
+          <div class="mt-5" aria-busy="true" aria-label="Loading"><div class="skeleton h-10 w-60"></div></div>
+        </div>
+        <Tiles />
+      </div>
+    {:else}
+      <div class="mt-8 space-y-3" aria-busy="true" aria-label="Loading"><div class="skeleton h-6 w-1/2"></div><div class="skeleton h-10 w-60"></div></div>
+    {/if}
   {:else if data}
     {#if !batch || batch.status === 'failed'}
-      <h1 class="text-xl font-semibold">Review drill</h1>
-      <p class="mt-2 max-w-copy text-md text-subtle">
-        Review three real pull requests from Apache Kafka. One of them later needed a bug fix. See whether you'd have caught it.
-      </p>
-      <div class="mt-5">
-        <button class="btn-primary h-10 px-4 text-md" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : 'Sit a 10-minute review drill'}</button>
+      <div class="{workspace ? 'mt-10' : ''} flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-copy">
+          {#if workspace}
+            <h2 class="text-xl font-semibold">Sit a review drill</h2>
+          {:else}
+            <h1 class="text-2xl font-semibold">Would your review catch the bug?</h1>
+          {/if}
+          <p class="mt-3 text-md text-subtle">
+            Review three real pull requests from Apache Kafka. One of them later needed a bug fix. Kafka's own reviewers approved
+            {data.headline.misses} of {data.headline.of} changes like these without a comment near the bug.
+          </p>
+          <div class="mt-5">
+            <button class="btn-primary h-10 px-4 text-md" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : 'Sit a 10-minute review drill'}</button>
+          </div>
+          <p class="mt-3 text-subtle">Decoy creates a private <span class="font-mono text-sm">kafka-sandbox</span> repository with the three pull requests. Setting up takes about a minute.</p>
+        </div>
+        {#if !workspace}<Tiles />{/if}
       </div>
-      <p class="mt-3 max-w-copy text-sm text-subtlest">In Kafka's own reviews, {data.headline.misses} of {data.headline.of} small changes that later needed a fix were approved with no comment near the bug.</p>
       {#if batch?.status === 'failed'}
         <div class="mt-4 max-w-copy">
           <SectionMessage appearance="error" title="The last drill didn't finish setting up">
@@ -124,30 +145,30 @@
           </SectionMessage>
         </div>
       {/if}
+      {#if !workspace}<HowItWorks />{/if}
     {:else if loading}
-      <h1 class="text-xl font-semibold">Setting up your drill</h1>
-      <div class="mt-4 max-w-copy" role="progressbar" aria-label="Setting up the drill" aria-valuemin="0" aria-valuemax={batch.of} aria-valuenow={batch.progress}>
+      <h1 class="{workspace ? 'mt-10 text-xl' : 'text-2xl'} font-semibold">Setting up your drill</h1>
+      <p class="mt-2 text-subtle">{step_text} This takes about a minute. If it stops moving for two minutes, reload the page and it picks up where it left off.</p>
+      <div class="mt-4" role="progressbar" aria-label="Setting up the drill" aria-valuemin="0" aria-valuemax={batch.of} aria-valuenow={batch.progress}>
         <div class="h-1.5 w-full overflow-hidden rounded-full bg-neutral"><div class="h-1.5 rounded-full bg-brand transition-[width] duration-500" style="width: {Math.round((100 * batch.progress) / batch.of)}%"></div></div>
-        <p class="mt-2 text-sm text-subtle">{step_text} This takes about a minute; the pull requests appear below as they're ready.</p>
       </div>
-      <div class="mt-6"><PrList {batch} /></div>
+      <div class="mt-4"><PrList {batch} /></div>
     {:else if open}
-      <h1 class="text-xl font-semibold">Your drill result</h1>
-      <Result reveal={open} />
-      <h3 class="mt-8 text-md font-semibold">The three pull requests</h3>
+      <div class={workspace ? 'mt-10' : ''}><Result reveal={open} /></div>
+      <h3 class="mt-8 font-semibold">The three pull requests</h3>
       <div class="mt-2"><PrList {batch} opened={open} /></div>
       <div class="mt-6"><button class="btn-primary" onclick={sit} disabled={busy}>{busy ? 'Setting up…' : 'Sit another drill'}</button></div>
+      {#if !workspace}<HowItWorks />{/if}
     {:else}
-      <h1 class="text-xl font-semibold">Your review drill</h1>
-      <div class="mt-4 max-w-copy">
-        <SectionMessage>
-          <p>Review these three pull requests as you normally would: comment on anything you'd question, then approve or request changes. One of them later needed a bug fix.</p>
-        </SectionMessage>
-      </div>
-      <div class="mt-4"><PrList {batch} decisions={sealed?.decisions ?? null} /></div>
+      <h1 class="{workspace ? 'mt-10 text-xl' : 'text-2xl'} font-semibold">Review the three pull requests</h1>
+      <p class="mt-2 text-md text-subtle">
+        Review each one as you normally would: comment on anything you'd question, then approve or request changes. One of them
+        later needed a bug fix. About ten minutes.
+      </p>
+      <div class="mt-4"><PrList {batch} decisions={sealed?.decisions ?? {}} /></div>
       <div class="mt-4 flex flex-wrap items-center gap-3">
-        <button class="btn-primary" onclick={check} disabled={checking || (sealed !== null && decided < 3)}>{checking ? 'Checking…' : 'Show my result'}</button>
-        {#if sealed}<p class="text-sm text-subtle" aria-live="polite">{decided} of 3 reviewed. Approve or request changes on {3 - decided === 1 ? 'the last one' : `the other ${3 - decided}`} and your result appears here.</p>{/if}
+        <button class="btn-primary" onclick={check} disabled={checking || decided_now < 3}>{checking ? 'Checking…' : 'Show my result'}</button>
+        <p class="text-subtle" aria-live="polite">{decided_now} of 3 reviewed{decided_now < 3 ? '. Your result appears here when all three are done.' : '.'}</p>
       </div>
     {/if}
 
@@ -155,9 +176,7 @@
       <div class="mt-4 max-w-copy"><SectionMessage appearance="error" title="Something went wrong"><p>{error}</p></SectionMessage></div>
     {/if}
 
-    {#if workspace && data.team}<TeamTotals team={data.team} />{/if}
-    {#if data.dealing && data.author && !loading}<Settings dealing={data.dealing} author={data.author} onchange={(r) => (data = r)} />{/if}
-    <HowItWorks />
+    {#if workspace && data.dealing && data.author && !loading}<Settings dealing={data.dealing} author={data.author} onchange={(r) => (data = r)} />{/if}
   {:else}
     <div class="max-w-copy"><SectionMessage appearance="error" title="Decoy couldn't open"><p>{error}</p></SectionMessage></div>
   {/if}
