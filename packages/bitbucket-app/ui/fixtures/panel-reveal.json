@@ -63,7 +63,7 @@
     "fix_subject": "KAFKA-17543: Improve and clarify the error message about generated broker IDs in migration (#17210)",
     "fixed_on": "2024-09-18",
     "days_to_fix": 4,
-    "bug_note": "B's new require() messages are wrong ('migration to ZK' for a migration from ZooKeeper, 'broker broker.id...'); F rewrites both messages and the check. Message defect, visible in B's diff.",
+    "bug_note": "Both new error messages are wrong: they say 'migration to ZK' for a migration away from ZooKeeper, and one says 'broker broker.id'. The fix rewrites both messages and the check.",
     "broken": [
      {
       "path": "core/src/main/scala/kafka/server/KafkaConfig.scala",

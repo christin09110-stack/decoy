@@ -15,7 +15,7 @@
   {#if card.mine && card.files.length > 1}
     <p class="mt-1 text-body">
       Start at <span class="font-mono text-small font-medium">{basename(card.mine.start)}</span>
-      <span class="text-muted num">(file {card.mine.start_index} of {card.files.length})</span>
+      <span class="whitespace-nowrap text-small text-muted [font-variant-numeric:tabular-nums]">(file {card.mine.start_index} of {card.files.length})</span>
     </p>
     <p class="mt-1 text-small text-muted">
       Each of the {card.reviewers} reviewers starts somewhere else, so every file is read early by someone.

@@ -132,7 +132,7 @@
    "fix_subject": "KAFKA-15429: catch+log errors from unsubscribe in streamthread shutdown (#14325)",
    "fixed_on": "2023-09-02",
    "days_to_fix": 946,
-   "bug_note": "B adds mainConsumer.unsubscribe() to StreamThread shutdown with no try/catch, while every neighbouring close in that method is wrapped; F wraps it and logs the error.",
+   "bug_note": "The change added mainConsumer.unsubscribe() to the stream thread's shutdown without a try/catch, although every other close in that method is wrapped. When unsubscribe threw, the error escaped the shutdown. The fix wraps it and logs the error.",
    "broken": [
     {
      "path": "streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamThread.java",

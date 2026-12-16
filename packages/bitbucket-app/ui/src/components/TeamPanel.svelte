@@ -22,7 +22,7 @@
     </p>
   {/if}
   {#if show_you && team.you.decoys > 0}
-    <Gauges title="You" gauges={team.you} decoys={team.you.decoys} />
+    <Gauges title="You" gauges={team.you} decoys={team.you.decoys} note={!team.team} />
   {/if}
   {#if !team.team}<PositionStrip positions={team.you.positions} />{/if}
 </section>

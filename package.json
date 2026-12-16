@@ -6,7 +6,7 @@
   "scripts": {
     "build": "pnpm -r run build",
     "test": "pnpm -r run test",
-    "library": "python3 data-pipeline/scripts/build_drill_library.py",
+    "library": "python3 data-pipeline/scripts/build_drill_library.py && pnpm --filter @decoy/core run build",
     "measure": "pnpm --filter @decoy/core run measure"
   },
   "devDependencies": {

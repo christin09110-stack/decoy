@@ -1,7 +1,7 @@
 <script lang="ts">
   // Hits and false alarms, always side by side. Counts until ten decoys, then rates.
   type gauge = { count: number; of: number; percent: number | null; label: string };
-  let { title, gauges, decoys }: { title: string; gauges: { hits: gauge; false_alarms: gauge; flags_everything: boolean }; decoys: number } = $props();
+  let { title, gauges, decoys, note = true }: { title: string; gauges: { hits: gauge; false_alarms: gauge; flags_everything: boolean }; decoys: number; note?: boolean } = $props();
 
   const fill = (g: gauge) => (g.of === 0 ? 0 : Math.round((100 * g.count) / g.of));
 </script>
@@ -23,7 +23,7 @@
       {/each}
     </div>
   </div>
-  <p class="max-w-sm text-small text-muted">
+  {#if note || gauges.flags_everything}<p class="max-w-sm text-small text-muted">
     {#if decoys === 0}
       Nothing sat yet.
     {:else if gauges.flags_everything}
@@ -31,5 +31,5 @@
     {:else}
       Two numbers, never one score: catching decoys only counts for much if clean changes get through.
     {/if}
-  </p>
+  </p>{/if}
 </div>
